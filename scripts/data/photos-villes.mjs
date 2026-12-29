@@ -766,6 +766,56 @@ export const PHOTOS_COMMONS = {
     "auteur": "Original uploader was Vendenesse at fr.wikipedia",
     "licence": "CC BY-SA 2.0 fr"
   },
+  "courchevel": {
+    "page": "https://commons.wikimedia.org/wiki/File:Courchevel_1850_le_15_d%C3%A9cembre_2019.JPG",
+    "auteur": "Florian Pépellin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "val-d-isere": {
+    "page": "https://commons.wikimedia.org/wiki/File:Val_d%27Isere_vue_aerienne.jpg",
+    "auteur": "Mmaconta",
+    "licence": "CC BY-SA 4.0"
+  },
+  "la-plagne": {
+    "page": "https://commons.wikimedia.org/wiki/File:2017.01.22.-09-Paradiski-La_Plagne-Plagne_Aime_2000--Plagne_Centre.jpg",
+    "auteur": "Andreas Eichler",
+    "licence": "CC BY-SA 4.0"
+  },
+  "chatel": {
+    "page": "https://commons.wikimedia.org/wiki/File:Rive_est_du_lac_de_Vonnes_%C3%A0_Ch%C3%A2tel_(automne_2021).JPG",
+    "auteur": "Florian Pépellin",
+    "licence": "CC BY-SA 4.0"
+  },
+  "les-contamines-montjoie": {
+    "page": "https://commons.wikimedia.org/wiki/File:00_Les-Contamines-Montjoie_-_village.jpg",
+    "auteur": "Jean-Pol GRANDMONT",
+    "licence": "CC BY 3.0"
+  },
+  "cancale": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cancale_-_Le_port_de_la_Houle_28.jpg",
+    "auteur": "Renhour48",
+    "licence": "CC0"
+  },
+  "ares": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bassin_d%27arcachon_%C3%A0_Ar%C3%A8s_-_2017s.jpg",
+    "auteur": "Nataloche",
+    "licence": "CC BY-SA 4.0"
+  },
+  "lorgues": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lorgues_-_%C3%A9glise.JPG",
+    "auteur": "Marianne Casamance",
+    "licence": "CC BY-SA 4.0"
+  },
+  "zonza": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zonza_-_Aiguilles_Bavella.jpg",
+    "auteur": "Philippe Dollé",
+    "licence": "CC BY 2.5"
+  },
+  "chatellerault": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2telerault_-_Pont_Henri_IV_-1.JPG",
+    "auteur": "MOSSOT",
+    "licence": "CC BY-SA 3.0"
+  },
   "besancon": {
     "page": "https://commons.wikimedia.org/wiki/File:Besan%C3%A7on_(Doubs)_-_Citadelle_-_Vue_sur_le_Doubs_(explore_03-05-22)_-_Flickr_-_Morio60.jpg",
     "auteur": "Patrick from Compiègne, France",
@@ -814,11 +864,6 @@ export const PHOTOS_COMMONS = {
   "chambery": {
     "page": "https://commons.wikimedia.org/wiki/File:Panorama_Chamb%C3%A9ry_-_Rotonde_%2B_TGV.JPG",
     "auteur": "Florian Pépellin",
-    "licence": "CC BY-SA 3.0"
-  },
-  "courchevel": {
-    "page": "https://commons.wikimedia.org/wiki/File:Altiport_de_Courchevel_et_panorama.jpg",
-    "auteur": "Piponwa",
     "licence": "CC BY-SA 3.0"
   },
   "dinard": {
@@ -964,11 +1009,6 @@ export const PHOTOS_COMMONS = {
   "troyes": {
     "page": "https://commons.wikimedia.org/wiki/File:Troyes_rue_Emile_Zola_maisons_pans_de_bois.jpg",
     "auteur": "Myrabella",
-    "licence": "CC BY-SA 4.0"
-  },
-  "val-d-isere": {
-    "page": "https://commons.wikimedia.org/wiki/File:Place_des_Dolomites_%C3%A0_Val-d%27Is%C3%A8re_en_%C3%A9t%C3%A9_(juillet_2022).JPG",
-    "auteur": "Florian Pépellin",
     "licence": "CC BY-SA 4.0"
   },
   "valence": {

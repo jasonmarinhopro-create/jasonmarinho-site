@@ -15612,6 +15612,767 @@
      "Tempête": 1
     }
    }
+  },
+  "la-plagne": {
+   "nom": "La Plagne",
+   "insee": "73150",
+   "eau": {
+    "med": 9.6,
+    "min": 2.3,
+    "max": 38.8,
+    "n": 93,
+    "premiere": "2023-01-26",
+    "derniere": "2025-12-16"
+   },
+   "climat": {
+    "gel": {
+     "station": "PEISEY NANCROIX (73)",
+     "num": "73197001",
+     "km": 5,
+     "gel": [
+      26.2,
+      23.1,
+      17.1,
+      8.8,
+      1.5,
+      0.1,
+      0,
+      0,
+      0.2,
+      3.5,
+      13.9,
+      22.9,
+      117.3
+     ],
+     "pluie": [
+      9,
+      8.3,
+      8.4,
+      8.5,
+      11.7,
+      10.6,
+      10.1,
+      9.3,
+      8.7,
+      9,
+      9.2,
+      10.2,
+      112.9
+     ]
+    },
+    "insol": {
+     "station": "BOURG ST MAURICE (73)",
+     "num": "73054001",
+     "km": 7,
+     "insol": [
+      109.6,
+      122,
+      169.5,
+      176.3,
+      200,
+      226,
+      249.4,
+      231.6,
+      188.9,
+      142.5,
+      99.2,
+      93.9,
+      2008.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Mouvement de terrain",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Phénomène lié à l'atmosphère",
+     "Neige et pluies verglaçantes",
+     "Radon",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses",
+     "Affaissement minier",
+     "Effondrements généralisés",
+     "Affaissements progressifs",
+     "Tassements",
+     "Glissements ou mouvements de pente",
+     "Echauffement des terrains de dépôts"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 9,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 5,
+     "Mouvement de Terrain": 2,
+     "Avalanche": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "chatel": {
+   "nom": "Châtel",
+   "insee": "74063",
+   "eau": {
+    "med": 16.2,
+    "min": 12.7,
+    "max": 26.4,
+    "n": 44,
+    "premiere": "2023-03-02",
+    "derniere": "2025-09-22"
+   },
+   "climat": {
+    "gel": {
+     "station": "LE PLENEY (74)",
+     "num": "74191003",
+     "km": 13,
+     "gel": [
+      25,
+      23.4,
+      20.8,
+      11.7,
+      3.1,
+      0.4,
+      0,
+      0,
+      0.8,
+      5.6,
+      15.4,
+      21.6,
+      127.7
+     ],
+     "pluie": [
+      12.3,
+      10.6,
+      11.6,
+      11.5,
+      14.7,
+      12.4,
+      12.1,
+      12.6,
+      10.1,
+      11.2,
+      11.3,
+      12.1,
+      142.5
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Par lave torrentielle (torrent et talweg)",
+     "Par remontées de nappes naturelles",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Radon",
+     "Risque industriel",
+     "Effet de surpression",
+     "Engins de guerre"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 12,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 9,
+     "Mouvement de Terrain": 2,
+     "Tempête": 1
+    }
+   }
+  },
+  "les-contamines-montjoie": {
+   "nom": "Les Contamines-Montjoie",
+   "insee": "74085",
+   "eau": {
+    "med": 2.8,
+    "min": 2,
+    "max": 4.3,
+    "n": 18,
+    "premiere": "2023-03-01",
+    "derniere": "2025-10-22"
+   },
+   "climat": {
+    "gel": {
+     "station": "CONTAMINES MJ (74)",
+     "num": "74085001",
+     "km": 4,
+     "gel": [
+      26.4,
+      23.5,
+      17.8,
+      9.4,
+      1.8,
+      0.2,
+      0,
+      0,
+      0.3,
+      4.3,
+      15,
+      23.8,
+      122.6
+     ],
+     "pluie": [
+      10,
+      9.2,
+      9.6,
+      10,
+      13.3,
+      12.6,
+      12.1,
+      11.2,
+      9.8,
+      10.5,
+      10,
+      11.1,
+      129.4
+     ]
+    },
+    "insol": {
+     "station": "BOURG ST MAURICE (73)",
+     "num": "73054001",
+     "km": 19,
+     "insol": [
+      109.6,
+      122,
+      169.5,
+      176.3,
+      200,
+      226,
+      249.4,
+      231.6,
+      188.9,
+      142.5,
+      99.2,
+      93.9,
+      2008.8
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Par lave torrentielle (torrent et talweg)",
+     "Par remontées de nappes naturelles",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Radon",
+     "Risque industriel",
+     "Effet de surpression",
+     "Rupture de barrage",
+     "Engins de guerre"
+    ],
+    "sismique": "4 - MOYENNE",
+    "catnat": 9,
+    "types": {
+     "Lave Torrentielle": 1,
+     "Inondations et/ou Coulées de Boue": 4,
+     "Secousse Sismique": 1,
+     "Avalanche": 2,
+     "Tempête": 1
+    }
+   }
+  },
+  "cancale": {
+   "nom": "Cancale",
+   "insee": "35049",
+   "eau": {
+    "med": 15.9,
+    "min": 14.3,
+    "max": 16.8,
+    "n": 49,
+    "premiere": "2023-01-30",
+    "derniere": "2025-11-27"
+   },
+   "climat": {
+    "gel": {
+     "station": "DINARD (35)",
+     "num": "35228001",
+     "km": 20,
+     "gel": [
+      5.9,
+      5.3,
+      2.5,
+      0.7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      1.5,
+      5.8,
+      21.8
+     ],
+     "pluie": [
+      11.8,
+      11.3,
+      10.1,
+      10.4,
+      9,
+      8.4,
+      7.6,
+      9,
+      9.4,
+      13.1,
+      14,
+      13.8,
+      127.9
+     ]
+    },
+    "insol": {
+     "station": "DINARD (35)",
+     "num": "35228001",
+     "km": 20,
+     "insol": [
+      68.7,
+      91.2,
+      132.7,
+      178.9,
+      202.6,
+      207.5,
+      220.7,
+      201.4,
+      170.1,
+      114.2,
+      79.6,
+      65.8,
+      1733.4
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par submersion marine",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Recul du trait de côte et de falaises",
+     "Séisme",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 6,
+    "types": {
+     "Glissement de Terrain": 2,
+     "Inondations et/ou Coulées de Boue": 2,
+     "Mouvement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "ares": {
+   "nom": "Arès",
+   "insee": "33011",
+   "eau": {
+    "med": 9.5,
+    "min": 8.9,
+    "max": 11.1,
+    "n": 27,
+    "premiere": "2023-02-08",
+    "derniere": "2025-11-06"
+   },
+   "climat": null,
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par submersion marine",
+     "Feu de forêt"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 14,
+    "types": {
+     "Sécheresse": 1,
+     "Inondations et/ou Coulées de Boue": 5,
+     "Inondations Remontée Nappe": 1,
+     "Chocs Mécaniques liés à l'action des Vagues": 5,
+     "Mouvement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
+  },
+  "lorgues": {
+   "nom": "Lorgues",
+   "insee": "83072",
+   "eau": {
+    "med": 39.8,
+    "min": 35.6,
+    "max": 48.9,
+    "n": 35,
+    "premiere": "2023-01-13",
+    "derniere": "2025-10-02"
+   },
+   "climat": {
+    "gel": {
+     "station": "LES ARCS_SAPC (83)",
+     "num": "83004004",
+     "km": 9,
+     "gel": [
+      13.9,
+      11,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.2,
+      3.4,
+      11,
+      43.6
+     ],
+     "pluie": [
+      5.6,
+      5.4,
+      5.8,
+      6.7,
+      5.6,
+      3.5,
+      1.9,
+      2.9,
+      4.6,
+      6.6,
+      8.3,
+      6.1,
+      63
+     ]
+    },
+    "insol": {
+     "station": "LE LUC (83)",
+     "num": "83031001",
+     "km": 10,
+     "insol": [
+      148.4,
+      165.7,
+      218.1,
+      231.9,
+      275.6,
+      320.2,
+      359.1,
+      324.8,
+      248.9,
+      179.1,
+      143.4,
+      137.2,
+      2752.4
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Glissement de terrain",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "2 - FAIBLE",
+    "catnat": 13,
+    "types": {
+     "Sécheresse": 6,
+     "Inondations et/ou Coulées de Boue": 6,
+     "Mouvement de Terrain": 1
+    }
+   }
+  },
+  "zonza": {
+   "nom": "Zonza",
+   "insee": "2A362",
+   "eau": {
+    "med": 2.8,
+    "min": 1.5,
+    "max": 11.5,
+    "n": 38,
+    "premiere": "2023-03-22",
+    "derniere": "2025-11-27"
+   },
+   "climat": {
+    "gel": {
+     "station": "CONCA (20)",
+     "num": "20092001",
+     "km": 6,
+     "gel": [
+      0.3,
+      0.8,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      1.4
+     ],
+     "pluie": [
+      8.6,
+      8,
+      8.3,
+      7.1,
+      5.4,
+      3.3,
+      1.7,
+      1.7,
+      4.8,
+      6.9,
+      10.3,
+      9,
+      75.1
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Feu de forêt",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "1 - TRES FAIBLE",
+    "catnat": 15,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 14,
+     "Tempête": 1
+    }
+   }
+  },
+  "chatellerault": {
+   "nom": "Châtellerault",
+   "insee": "86066",
+   "eau": {
+    "med": 11,
+    "min": 8.4,
+    "max": 15,
+    "n": 34,
+    "premiere": "2023-01-18",
+    "derniere": "2025-12-11"
+   },
+   "climat": {
+    "gel": {
+     "station": "LESIGNY (86)",
+     "num": "86129001",
+     "km": 16,
+     "gel": [
+      10.4,
+      11.9,
+      7.9,
+      3.6,
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      1.2,
+      5.8,
+      9.6,
+      50.6
+     ],
+     "pluie": [
+      11.3,
+      10.4,
+      9.8,
+      9.5,
+      9.8,
+      8.1,
+      7.2,
+      7.1,
+      7.4,
+      10.7,
+      11.7,
+      12,
+      114.9
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Mouvement de terrain",
+     "Affaissements et effondrements d'origine anthropique (anciennes carrières souterraines, hors mines)",
+     "Tassements différentiels",
+     "Séisme",
+     "Feu de forêt",
+     "Phénomène lié à l'atmosphère",
+     "Tempête et grains (vent)",
+     "Rupture de barrage",
+     "Transport de marchandises dangereuses"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 19,
+    "types": {
+     "Sécheresse": 10,
+     "Inondations et/ou Coulées de Boue": 7,
+     "Mouvement de Terrain": 2
+    }
+   }
+  },
+  "courchevel": {
+   "nom": "Courchevel",
+   "insee": "73227",
+   "eau": {
+    "med": 10.3,
+    "min": 5.2,
+    "max": 32.2,
+    "n": 105,
+    "premiere": "2023-01-10",
+    "derniere": "2025-12-15"
+   },
+   "climat": {
+    "gel": {
+     "station": "PRALOGNAN LA VANOISE (73)",
+     "num": "73206001",
+     "km": 7,
+     "gel": [
+      29.9,
+      27.4,
+      25.7,
+      15.4,
+      3.6,
+      0.4,
+      0,
+      0,
+      1.5,
+      8.2,
+      21.4,
+      29.5,
+      163.2
+     ],
+     "pluie": [
+      9.5,
+      9.3,
+      9.6,
+      9.6,
+      12.5,
+      12.2,
+      10.9,
+      10.5,
+      9.5,
+      9.5,
+      10,
+      10.6,
+      123.6
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Phénomène lié à l'atmosphère",
+     "Neige et pluies verglaçantes",
+     "Radon",
+     "Risque industriel",
+     "Affaissement minier",
+     "Effondrements généralisés"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 7,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 4,
+     "Avalanche": 2,
+     "Tempête": 1
+    }
+   }
+  },
+  "val-d-isere": {
+   "nom": "Val-d'Isère",
+   "insee": "73304",
+   "eau": {
+    "med": 15.1,
+    "min": 8,
+    "max": 21.1,
+    "n": 15,
+    "premiere": "2023-01-23",
+    "derniere": "2025-12-11"
+   },
+   "climat": {
+    "gel": {
+     "station": "VAL D'ISERE JOS (73)",
+     "num": "73304005",
+     "km": 4,
+     "gel": [
+      30.4,
+      27.8,
+      28.7,
+      20.8,
+      6.8,
+      1,
+      0.1,
+      0.3,
+      3.8,
+      12.3,
+      23.5,
+      29.7,
+      185.1
+     ],
+     "pluie": [
+      8.5,
+      8.5,
+      9,
+      8.8,
+      11.9,
+      12.1,
+      11.3,
+      10.6,
+      9.1,
+      8.8,
+      8.9,
+      10.3,
+      117.7
+     ]
+    }
+   },
+   "risques": {
+    "liste": [
+     "Inondation",
+     "Par une crue à débordement lent de cours d'eau",
+     "Par une crue torrentielle ou à montée rapide de cours d'eau",
+     "Par ruissellement et coulée de boue",
+     "Par lave torrentielle (torrent et talweg)",
+     "Mouvement de terrain",
+     "Eboulement ou chutes de pierres et de blocs",
+     "Glissement de terrain",
+     "Séisme",
+     "Avalanche",
+     "Phénomène lié à l'atmosphère",
+     "Neige et pluies verglaçantes",
+     "Radon",
+     "Rupture de barrage"
+    ],
+    "sismique": "3 - MODEREE",
+    "catnat": 14,
+    "types": {
+     "Inondations et/ou Coulées de Boue": 7,
+     "Avalanche": 5,
+     "Glissement de Terrain": 1,
+     "Tempête": 1
+    }
+   }
   }
  },
  "releve": "2026-12-29"

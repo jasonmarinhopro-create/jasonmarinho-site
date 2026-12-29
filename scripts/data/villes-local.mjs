@@ -7266,6 +7266,444 @@ export const VILLES_LOCAL = {
     marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Modane (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/modane/overview"}]},
   },
 
+  courchevel: {
+    ...ville({
+      "ville": "Courchevel",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Courchevel sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Du 4 décembre 2026 au 18 avril 2027 : la saison de ski annoncée",
+        "Du 14 au 16 janvier 2027 : une étape de la Coupe du monde de ski-alpinisme",
+        "Février : le festival d'art pyrotechnique, village par village",
+        "Début avril : le festival de théâtre Les 3 Coups (du 5 au 7 avril en 2027)"
+      ],
+      "menage": [
+        "<strong>Samedis de chassé-croisé :</strong> tous les chalets se libèrent le même jour : bloquez votre équipe avant l'hiver.",
+        "<strong>Village par village :</strong> du Praz à 1850, la route monte et la neige ralentit : regroupez les ménages.",
+        "<strong>Exigence élevée :</strong> à ce prix de nuit, un état des lieux en photos après chaque passage."
+      ],
+      "photo": [
+        "<strong>Le nom du village :</strong> 1850, Moriond, Village ou Le Praz : la légende doit le dire, le voyageur compare.",
+        "<strong>Les pistes :</strong> montrez la distance réelle jusqu'à la remontée, chaussures aux pieds.",
+        "<strong>Le salon au crépuscule :</strong> cheminée allumée et neige dehors, c'est la photo qui fait réserver."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Les 3 Vallées : les temps forts de l'hiver",
+          "url": "https://press.les3vallees.com/en/guide/highlights-and-events"
+        },
+        {
+          "label": "Courchevel Tourisme : le festival d'art pyrotechnique",
+          "url": "https://courchevel.com/en/festival-pyrotechnique-de-courchevel/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Courchevel (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/saint-bon-tarentaise/overview"}]},
+  },
+
+  'val-d-isere': {
+    ...ville({
+      "ville": "Val-d'Isère",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Val-d'Isère sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Du 28 novembre 2026 au 2 mai 2027 : la saison d'hiver annoncée",
+        "Mi-décembre : le Critérium de la Première Neige, Coupe du monde de ski (les 12 et 13 décembre en 2026)",
+        "Avril : le festival de films Aventure et Découverte (du 13 au 16 avril en 2026)",
+        "Juillet et août : la saison d'été, plus courte"
+      ],
+      "menage": [
+        "<strong>Saison longue :</strong> cinq mois sans pause : prévoyez un remplaçant pour votre équipe.",
+        "<strong>Neige à l'entrée :</strong> tapis, bac à chaussures et serpillière à chaque départ.",
+        "<strong>Accès en hiver :</strong> la route peut être chargée les samedis : le linge doit déjà être sur place."
+      ],
+      "photo": [
+        "<strong>Le local à skis :</strong> photographiez-le, avec les sèche-chaussures s'il y en a.",
+        "<strong>La vue sur Bellevarde ou Solaise :</strong> par temps clair, le matin.",
+        "<strong>Légendes en anglais :</strong> une partie de vos voyageurs ne lit pas le français."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Guide Ski : le Critérium de la Première Neige",
+          "url": "https://guide-ski.fr/?p=9972"
+        },
+        {
+          "label": "Val d'Isère Tourisme : le festival Aventure et Découverte",
+          "url": "https://www.valdisere.com/en/events-entertainment-calendar/27th-international-festival-of-adventure-and-discovery-films-val-disere-en-4383642"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Val-d'Isère (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/val-d-isere/overview"}]},
+  },
+
+  'la-plagne': {
+    ...ville({
+      "ville": "La Plagne",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à La Plagne Tarentaise sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Du 12 décembre 2026 au 24 avril 2027 : la saison d'hiver annoncée",
+        "Février : les vacances scolaires, la période la plus pleine",
+        "Fin juillet : le trail de la 6000D (du 30 juillet au 1er août en 2026)",
+        "L'été : le vélo, la randonnée et la piste de bobsleigh"
+      ],
+      "menage": [
+        "<strong>Petits studios :</strong> une personne en vient à bout si le linge arrive plié par logement.",
+        "<strong>Même jour pour tous :</strong> les départs tombent le samedi : deux équipes valent mieux qu'une.",
+        "<strong>Sites éloignés :</strong> Montchavin et Belle Plagne ne se font pas dans la même matinée."
+      ],
+      "photo": [
+        "<strong>Le couchage :</strong> montrez le lit déplié, dans un studio c'est la première question.",
+        "<strong>Le site exact :</strong> Plagne Centre, Belle Plagne ou Montchavin : écrivez-le.",
+        "<strong>Le balcon :</strong> une photo l'hiver, une autre l'été, pour vendre les deux saisons."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "France.fr : les dates d'ouverture des stations des Alpes",
+          "url": "https://www.france.fr/it/articolo/dates-ouverture-stations-ski-alpes/"
+        },
+        {
+          "label": "ITRA : la 6000D 2026",
+          "url": "https://itra.run/Races/RaceDetails/La6000D/2026/110751"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, La Plagne (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/macot-la-plagne/overview"}]},
+  },
+
+  chatel: {
+    ...ville({
+      "ville": "Châtel",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. La règle peut venir de la commune ou de l'intercommunalité. Je n'ai pas trouvé de règle propre à Châtel sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Mars : le festival Rock the Pistes, avec des concerts à Plaine Dranse (du 15 au 21 mars en 2026)",
+        "L'été : le VTT et la randonnée dans les Portes du Soleil",
+        "Fin août : la Belle Dimanche, la fête des alpages (le 23 août en 2026)",
+        "Vacances de Noël et de février : les semaines les plus demandées"
+      ],
+      "menage": [
+        "<strong>Boue de VTT :</strong> un point d'eau dehors et un local à vélos sauvent les sols l'été.",
+        "<strong>Chalets en bois :</strong> aspirateur doux et produit neutre, le bois brut marque vite.",
+        "<strong>Deux saisons :</strong> vérifiez le poêle à l'automne et la terrasse au printemps."
+      ],
+      "photo": [
+        "<strong>Le chalet entier :</strong> de l'extérieur, sous la neige puis fleuri l'été.",
+        "<strong>Le local skis et vélos :</strong> il décide les sportifs, montrez-le propre et rangé.",
+        "<strong>La navette :</strong> la distance à l'arrêt mérite une légende, elle évite la voiture."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Châtel Tourisme : la Belle Dimanche",
+          "url": "https://www.chatel.com/en/entertainment-and-events/la-belle-dimanche-the-mountain-pastures-festival-48th-edition-chatel"
+        },
+        {
+          "label": "Portes du Soleil : Rock the Pistes",
+          "url": "https://www.portesdusoleil.com/offres/festival-rock-the-pistes-chatel-fr-3902309"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Châtel (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/chatel/overview"}]},
+  },
+
+  'les-contamines-montjoie': {
+    ...ville({
+      "ville": "Les Contamines-Montjoie",
+      "usage": "<strong>Autorisation de changement d'usage délivrée par le maire</strong> : la commune a voté un règlement le 27 mars 2025, modifié le 17 juin 2026, avec un zonage. Pour un particulier, l'autorisation est temporaire. Lisez le règlement en vigueur et demandez à la mairie ce qui s'applique à votre adresse avant de publier l'annonce.",
+      "pics": [
+        "Fin juillet : la Fête au village (le 26 juillet en 2026)",
+        "Fin août : le passage de l'UTMB (départ le 28 août en 2026)",
+        "Du 19 au 21 décembre 2026 : le marché de Noël",
+        "Le 23 janvier 2027 : une étape du circuit national de biathlon"
+      ],
+      "menage": [
+        "<strong>Randonneurs d'une nuit :</strong> l'été, des départs à l'aube : le ménage peut commencer tôt.",
+        "<strong>Chaussures et bâtons :</strong> un coin à l'entrée, sinon la terre monte jusqu'aux chambres.",
+        "<strong>Hiver à la semaine :</strong> samedi chargé, équipe à réserver dès l'automne."
+      ],
+      "photo": [
+        "<strong>L'entrée du chalet :</strong> photographiez l'accès sous la neige et l'été, il rassure ceux qui arrivent de nuit.",
+        "<strong>La vue :</strong> les Dômes de Miage ou le val, le matin quand l'air est clair.",
+        "<strong>Le séchage :</strong> montrez où faire sécher vestes et chaussures."
+      ],
+      "sources": [
+        {
+          "label": "Mairie des Contamines-Montjoie : le règlement des meublés en vigueur (PDF)",
+          "url": "https://www.mairie-lescontamines.com/media/nouveau-reglement-en-vigueur-19.06.26.pdf"
+        },
+        {
+          "label": "Mairie des Contamines-Montjoie : les zones du règlement (PDF)",
+          "url": "https://www.mairie-lescontamines.com/media/zonages-reglement-lmt.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Haute-Savoie Mont-Blanc : la Fête au village",
+          "url": "https://hautesavoiemontblanc-tourisme.com/offres/fete-au-village-les-contamines-montjoie-fr-5867672/"
+        },
+        {
+          "label": "Haute-Savoie Tourisme : l'agenda des Contamines-Montjoie",
+          "url": "https://www.haute-savoie-tourisme.org/villes/les-contamines-montjoie/evenements"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Les Contamines-Montjoie (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/auvergne-rhone-alpes/les-contamines-montjoie/overview"}]},
+  },
+
+  cancale: {
+    ...ville({
+      "ville": "Cancale",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. À savoir aussi : depuis août 2025, le plan local d'urbanisme réserve certaines constructions neuves à la résidence principale, dans des secteurs précis. Je n'ai pas trouvé de règle propre à Cancale sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Toute l'année : le marché aux huîtres, au port",
+        "L'été : le marché du jeudi soir (du 9 juillet au 10 septembre en 2026)",
+        "Fin septembre : les Bordées de Cancale, chants de marins (du 25 au 27 septembre en 2026)",
+        "Grandes marées : la pêche à pied"
+      ],
+      "menage": [
+        "<strong>Retour de pêche à pied :</strong> bottes, seaux et sable : un robinet dehors change tout.",
+        "<strong>Odeur de coquillages :</strong> sortez la poubelle à chaque départ, même en semaine.",
+        "<strong>Week-ends courts :</strong> deux nuits le plus souvent : comptez le linge en double."
+      ],
+      "photo": [
+        "<strong>La baie :</strong> à marée haute, sinon la photo montre surtout la vase.",
+        "<strong>La marche jusqu'à la Houle :</strong> en minutes, et dites si ça remonte.",
+        "<strong>La table :</strong> dressée pour un plateau d'huîtres, simple et vraie."
+      ],
+      "sources": [
+        {
+          "label": "Weka : Cancale et la servitude de résidence principale (août 2025)",
+          "url": "https://www.weka.fr/actualite/?p=203279"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : les Bordées de Cancale",
+          "url": "https://www.festivalenfrance.com/festival/les-bordees-de-cancale"
+        },
+        {
+          "label": "Tourisme Bretagne : le marché aux huîtres",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/agenda/marche-aux-huitres-cancale-fr-2056174/"
+        },
+        {
+          "label": "Tourisme Bretagne : le marché d'été",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/agenda/marche-dete-a-cancale-cancale-fr-6661398/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Cancale (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/default/cancale/overview"}]},
+  },
+
+  ares: {
+    ...ville({
+      "ville": "Arès",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Arès figurait en mai 2024 dans la liste d'Airbnb des communes où un numéro d'enregistrement est obligatoire. Je n'ai pas pu lire de règlement communal sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Mi-août : la Fête de l'huître, sur l'esplanade Dartiguelongue (du 13 au 16 août en 2026)",
+        "Juillet et août : les familles, le plus souvent à la semaine",
+        "L'été : les balades au port ostréicole",
+        "Printemps et septembre : le vélo autour du bassin"
+      ],
+      "menage": [
+        "<strong>Sable et aiguilles de pin :</strong> aspirateur dehors aussi : terrasse et entrée avant le salon.",
+        "<strong>Grandes maisons :</strong> plusieurs lits à refaire, venez à deux les samedis d'été.",
+        "<strong>Vélos :</strong> un abri fermé évite de les retrouver dans le couloir."
+      ],
+      "photo": [
+        "<strong>L'extérieur :</strong> table, ombre et jardin : on y vit tout l'été.",
+        "<strong>Le bassin à vélo :</strong> donnez les minutes jusqu'au port et à la plage.",
+        "<strong>L'état de la marée :</strong> pour toute photo du bassin, choisissez la marée haute."
+      ],
+      "sources": [
+        {
+          "label": "Airbnb : les communes avec enregistrement obligatoire (mai 2024, PDF)",
+          "url": "https://news.airbnb.com/wp-content/uploads/sites/4/2024/06/Liste-des-communes-avec-enregistrement-obligatoire-sur-Airbnb-France-Mai-2024.pdf"
+        },
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : la Fête de l'huître d'Arès",
+          "url": "https://www.festivalenfrance.com/festival/fete-de-lhuitre-dares"
+        },
+        {
+          "label": "JDS : l'agenda d'Arès",
+          "url": "https://www.jds.fr/bordeaux/ares-17789_V/agenda/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Arès (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/ares/overview"}]},
+  },
+
+  lorgues: {
+    ...ville({
+      "ville": "Lorgues",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Lorgues sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Toute l'année : le grand marché, le mardi matin",
+        "L'été : les Nuitées artisanales, certains mercredis soir",
+        "Début août : la Fête de la Provence (le 2 août en 2026)",
+        "Mi-septembre : la fête de la Saint-Ferréol (du 18 au 20 septembre en 2026)"
+      ],
+      "menage": [
+        "<strong>Piscine :</strong> qui contrôle l'eau entre deux séjours ? Écrivez-le noir sur blanc.",
+        "<strong>Mardi matin :</strong> le centre est plein : évitez d'y prévoir un ménage à dix heures.",
+        "<strong>Grandes villas :</strong> comptez une demi-journée à deux, linge de piscine compris."
+      ],
+      "photo": [
+        "<strong>La piscine :</strong> le matin, sans bouée ni serviette, avec la vue derrière.",
+        "<strong>L'ombre :</strong> montrez la terrasse couverte, l'été on y passe la journée.",
+        "<strong>Le chemin d'accès :</strong> s'il est étroit ou en terre, une photo évite un appel le soir."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Château de Berne : le grand marché du mardi",
+          "url": "https://www.chateauberne.com/en/?p=10999"
+        },
+        {
+          "label": "Fréquence Sud : la fête de la Saint-Ferréol",
+          "url": "https://www.frequence-sud.fr/art-100476-fete_foraine__feu_d_artifice_et_bal___la_fete_votive_de_la_saint_ferreol_revient_ce_week-end_a_lorgues_lorgues"
+        },
+        {
+          "label": "Fréquence Sud : la Fête de la Provence",
+          "url": "https://www.frequence-sud.fr/art-111252-fete_de_la_provence_a_lorgues_le_2_aout__gardians__roussataio__marche_provencal_et_100_musiciens_en_centre-ville_lorgues"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Lorgues (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/provence-alpes-cote-d-azur/lorgues/overview"}]},
+  },
+
+  zonza: {
+    ...ville({
+      "ville": "Zonza",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Les règles de Porto-Vecchio, commune voisine, ne s'appliquent pas ici. Je n'ai pas trouvé de règle propre à Zonza sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Août : la fête patronale (du 17 au 19 août en 2026)",
+        "Le 21 août 2026 : le Mondial de l'Alta Rocca des boules carrées",
+        "Mai, juin et septembre : la randonnée à Bavella",
+        "Décembre : le marché de Noël (du 11 au 13 décembre en 2026)"
+      ],
+      "menage": [
+        "<strong>Mer ou montagne :</strong> de Pinarello au village, la route est longue : pas deux ménages enchaînés.",
+        "<strong>Sable et poussière :</strong> un tuyau d'arrosage et un tapis dehors, côté plage comme côté sentier.",
+        "<strong>Hors saison :</strong> une visite par mois, l'hiver est humide en altitude."
+      ],
+      "photo": [
+        "<strong>La localisation :</strong> village, Sainte-Lucie ou Pinarello : écrivez-le dans le titre.",
+        "<strong>Les aiguilles de Bavella :</strong> si vous les voyez, c'est votre première photo.",
+        "<strong>Le temps de route :</strong> en minutes jusqu'à la plage, les virages compris."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Porto-Vecchio Tourisme : le Mondial des boules carrées",
+          "url": "https://www.portovecchio-tourisme.corsica/agenda/mondial-de-lalta-rocca-des-boules-carrees-a-zonza/"
+        },
+        {
+          "label": "Porto-Vecchio Tourisme : le marché de Noël de Zonza",
+          "url": "https://www.portovecchio-tourisme.corsica/agenda/marche-de-noel-de-zonza/"
+        },
+        {
+          "label": "Festivals en France : les fêtes de Corse-du-Sud",
+          "url": "https://www.festivalenfrance.com/festivals/corse-du-sud/2"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Zonza (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/corsica"}]},
+  },
+
+  chatellerault: {
+    ...ville({
+      "ville": "Châtellerault",
+      "usage": "<strong>Résidence secondaire ou logement dédié : déclaration préalable en mairie</strong> avant de louer. Je n'ai pas trouvé de règle propre à Châtellerault sur le changement d'usage : demandez à la mairie si une autorisation est exigée, puis gardez sa réponse par écrit.",
+      "pics": [
+        "Début juin : le festival Jazzellerault (du 4 au 12 juin en 2026)",
+        "L'été : les expositions de la Manu, l'ancienne manufacture d'armes",
+        "Septembre : les Journées du patrimoine",
+        "Toute l'année : les missions en entreprise, du lundi au jeudi"
+      ],
+      "menage": [
+        "<strong>Séjours de semaine :</strong> beaucoup d'arrivées tardives le lundi : une boîte à clés est presque obligatoire.",
+        "<strong>Petit prix de nuit :</strong> gardez un forfait simple, un studio doit se faire en une heure.",
+        "<strong>Bleus de travail :</strong> un lave-linge et un étendoir font revenir les équipes."
+      ],
+      "photo": [
+        "<strong>Le bureau :</strong> une table, une prise et le wifi : montrez-les dans la même photo.",
+        "<strong>Le stationnement :</strong> une photo de la place, surtout pour un utilitaire.",
+        "<strong>Le pont Henri-IV :</strong> une vue de la ville suffit, vos voyageurs viennent d'abord pour dormir."
+      ],
+      "sources": [
+        {
+          "label": "Ministère de l'Économie : les meublés de tourisme",
+          "url": "https://www.entreprises.gouv.fr/fr/tourisme/conseils-strategie/meubles-de-tourisme"
+        }
+      ],
+      "evSources": [
+        {
+          "label": "Festivals en France : Jazzellerault",
+          "url": "https://www.festivalenfrance.com/festival/festival-jazzellerault"
+        },
+        {
+          "label": "Tourisme Châtellerault : foires et marchés",
+          "url": "https://www.tourisme-chatellerault.fr/en/profiter/agenda/foires-et-marches/"
+        }
+      ]
+    }),
+    verifie: "décembre 2026",
+    marche: {"releve":"décembre 2026","sources":[{"label":"AirDNA : marché de la location courte durée, Châtellerault (annonces, occupation, prix moyen)","url":"https://www.airdna.co/vacation-rental-data/app/fr/new-aquitaine/chatellerault/overview"}]},
+  },
+
   besancon: {
     ...ville({
       ville: 'Besançon',

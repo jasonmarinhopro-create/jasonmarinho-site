@@ -244,11 +244,19 @@ export const VILLES = [
   { slug: 'le-barcares', nom: "Le Barcarès", insee: '66017', pages: LES_4 },
   { slug: 'sallanches', nom: "Sallanches", insee: '74256', pages: LES_4 },
   { slug: 'modane', nom: "Modane", insee: '73157', pages: LES_4 },
+  { slug: 'la-plagne', nom: "La Plagne", insee: '73150', pages: LES_4 },
+  { slug: 'chatel', nom: "Châtel", insee: '74063', pages: LES_4 },
+  { slug: 'les-contamines-montjoie', nom: "Les Contamines-Montjoie", insee: '74085', pages: LES_4 },
+  { slug: 'cancale', nom: "Cancale", insee: '35049', pages: LES_4 },
+  { slug: 'ares', nom: "Arès", insee: '33011', pages: LES_4 },
+  { slug: 'lorgues', nom: "Lorgues", insee: '83072', pages: LES_4 },
+  { slug: 'zonza', nom: "Zonza", insee: '2A362', pages: LES_4 },
+  { slug: 'chatellerault', nom: "Châtellerault", insee: '86066', pages: LES_4 },
 
   // ── France : étude de revenus seulement ───────────────────────────
   { slug: 'cassis', nom: 'Cassis', insee: '13022', pages: LES_4, revenus: 'cassis' },
-  { slug: 'courchevel', nom: 'Courchevel', insee: '73227', pages: [], revenus: 'courchevel' },
-  { slug: 'val-d-isere', nom: "Val-d'Isère", insee: '73304', pages: [], revenus: 'val-d-isere' },
+  { slug: 'courchevel', nom: 'Courchevel', insee: '73227', pages: LES_4, revenus: 'courchevel' },
+  { slug: 'val-d-isere', nom: "Val-d'Isère", insee: '73304', pages: LES_4, revenus: 'val-d-isere' },
 
   // ── Hors de France ─────────────────────────────────────────────────
   { slug: 'quebec', nom: 'Québec', pays: 'CA', province: 'Québec', pages: ['photographe'] },
