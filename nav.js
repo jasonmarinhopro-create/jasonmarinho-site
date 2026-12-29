@@ -1468,12 +1468,24 @@
        la quitte ou qu'on change d'onglet : le total remplace le précédent. */
     var shownAt = document.visibilityState === 'visible' ? Date.now() : 0;
     var spent = 0, lastSent = 0;
+    /* Vitesse réelle (29/12/2026) : temps avant que le contenu principal soit
+       visible (LCP), un nombre joint au temps passé. Page ouverte dans un
+       onglet caché : pas de mesure (elle serait fausse). Navigateur sans
+       cette mesure (anciens iPhone) : rien n'est envoyé. */
+    var lcp = 0;
+    try {
+      if (shownAt && window.PerformanceObserver && (PerformanceObserver.supportedEntryTypes || []).indexOf('largest-contentful-paint') >= 0) {
+        new PerformanceObserver(function (l) {
+          l.getEntries().forEach(function (e) { lcp = Math.round(e.startTime); });
+        }).observe({ type: 'largest-contentful-paint', buffered: true });
+      }
+    } catch (err) { /* fail-silent */ }
     var sendLeave = function () {
       if (shownAt) { spent += Date.now() - shownAt; shownAt = 0; }
       var secs = Math.round(spent / 1000);
       if (secs < 1 || secs === lastSent) return;
       lastSent = secs;
-      var b = JSON.stringify({ visit_id: vid, seconds: Math.min(secs, 3600) });
+      var b = JSON.stringify({ visit_id: vid, seconds: Math.min(secs, 3600), lcp: lcp > 0 && lcp < 60000 ? lcp : undefined });
       if (navigator.sendBeacon) navigator.sendBeacon('/api/track/leave', new Blob([b], { type: 'application/json' }));
     };
     document.addEventListener('visibilitychange', function () {

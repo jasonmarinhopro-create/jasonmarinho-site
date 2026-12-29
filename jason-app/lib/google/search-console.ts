@@ -101,7 +101,7 @@ function googleErrorMessage(status: number, text: string): string {
 /** Validité et droits d'un jeton selon Google (tokeninfo) : durée restante et présence du droit Search Console */
 async function tokenDiagnostic(token: string): Promise<string> {
   try {
-    const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(token)}`, { cache: 'no-store' })
+    const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(token)}`, { cache: 'no-store', signal: AbortSignal.timeout(15_000) })
     const j = await r.json().catch(() => ({})) as { scope?: string; expires_in?: string; error?: string; error_description?: string }
     if (!r.ok) return `jeton inconnu de Google (${r.status} ${j.error ?? ''} ${j.error_description ?? ''})`.trim()
     const hasScope = (j.scope ?? '').includes('webmasters')
@@ -114,6 +114,7 @@ async function tokenDiagnostic(token: string): Promise<string> {
 async function inspectOnce(url: string, accessToken: string): Promise<Response> {
   return fetch(INSPECT_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(30_000),
     cache: 'no-store',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
     body: JSON.stringify({ inspectionUrl: url, siteUrl: SEARCH_CONSOLE_SITE_URL }),

@@ -4,7 +4,9 @@
 // donne un bloc « indisponible », jamais une page en erreur.
 import 'server-only'
 import { unstable_cache } from 'next/cache'
+import { allRows } from '@/lib/supabase/all-rows'
 import { slowPagesCheck } from './slow-pages'
+import { vitesseSiteCheck, type MesureVitesse } from './vitesse-reelle'
 import { parisMidnight } from '@/lib/outreach/service'
 import { getServiceClient } from '@/lib/supabase/service'
 import { storageUsage } from '@/lib/pros/fiche-vitrine-server'
@@ -442,7 +444,7 @@ async function migrationsCheckCached(): Promise<HealthCheck> {
 
 // Page entière gardée 2 minutes : revenir sur l'onglet ne relance rien.
 // Au-delà de 10 minutes, on recalcule plutôt que d'afficher un vieil état.
-const healthCached = unstable_cache(async () => ({ checks: await loadHealthFresh(), at: Date.now() }), ['sante-page-v2'], { revalidate: 600 })
+const healthCached = unstable_cache(async () => ({ checks: await loadHealthFresh(), at: Date.now() }), ['sante-page-v3'], { revalidate: 600 })
 const HEALTH_MAX_AGE_MS = 10 * 60_000
 
 export async function loadHealth(): Promise<{ checks: HealthCheck[]; at: number }> {
@@ -460,9 +462,19 @@ async function slowPagesHealth(): Promise<HealthCheck> {
   return slowPagesCheck(((data ?? []) as Array<{ message: string }>).map(r => r.message))
 }
 
+// Vitesse réelle du site vitrine : mesures des visiteurs (nav.js, site_visits.lcp_ms)
+async function vitesseSiteHealth(): Promise<HealthCheck> {
+  const since = new Date(Date.now() - 7 * 86400_000).toISOString()
+  const db = getServiceClient()
+  const { rows, error } = await allRows<MesureVitesse>((a, b) => db.from('site_visits').select('path, device, lcp_ms')
+    .gte('created_at', since).not('lcp_ms', 'is', null).order('created_at').order('id').range(a, b), 20_000)
+  if (error) throw new Error(error.message)
+  return vitesseSiteCheck(rows)
+}
+
 async function loadHealthFresh(): Promise<HealthCheck[]> {
   const guard = <T,>(key: string, title: string, p: Promise<T>) => p.catch(e => unavailable(key, title, e) as unknown as T)
-  const [payments, stripeC, ical, emails, workflows, migrations, quotas, slow] = await Promise.all([
+  const [payments, stripeC, ical, emails, workflows, migrations, quotas, slow, vitesse] = await Promise.all([
     guard('paiements', 'Paiements', paymentsCheck()),
     guard('stripe', 'Comptes Stripe des hôtes', stripeCheck()),
     guard('ical', 'Calendriers Airbnb / Booking', icalCheck()),
@@ -471,10 +483,11 @@ async function loadHealthFresh(): Promise<HealthCheck[]> {
     guard('migrations', 'Mises à jour de la base', migrationsCheckCached()),
     guard('quotas', 'Place des photos', quotasCheck()),
     guard('pages-lentes', 'Pages lentes (7 jours)', slowPagesHealth()),
+    guard('vitesse-site', 'Vitesse réelle du site (7 jours)', vitesseSiteHealth()),
   ])
   const flat = (x: HealthCheck | HealthCheck[]) => (Array.isArray(x) ? x : [x])
   const serveur = SUR_SERVEUR ? [await guard('serveur', 'Serveur', serverCheck())] : []
-  return [...serveur, ...flat(payments), stripeC, ...flat(ical), ...flat(emails), workflows, quotas, slow, migrations, configCheck()]
+  return [...serveur, ...flat(payments), stripeC, ...flat(ical), ...flat(emails), workflows, quotas, slow, vitesse, migrations, configCheck()]
 }
 
 // ── Serveur ──────────────────────────────────────────────────────────────

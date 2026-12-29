@@ -47,7 +47,7 @@ export function fusionnerSitemaps(lus: { xml: string; famille: FamilleSitemap }[
  *  ne rien vérifier que de travailler sur une liste incomplète. */
 export async function fetchSitemapEntries(): Promise<SitemapEntry[]> {
   const lus = await Promise.all(SITEMAPS.map(async ({ file, famille }) => {
-    const res = await fetch(`https://guidhote.fr/${file}`, { next: { revalidate: 3600 } })
+    const res = await fetch(`https://guidhote.fr/${file}`, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(15_000) })
     if (!res.ok) throw new Error(`${file} HTTP ${res.status}`)
     return { xml: await res.text(), famille }
   }))

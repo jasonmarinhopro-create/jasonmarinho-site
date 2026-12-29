@@ -33,6 +33,7 @@ export async function exchangeCodeForTokens(code: string, redirectUri: string): 
 
   const res = await fetch(TOKEN_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(15_000),
     // Jamais de cache Next.js sur l'échange de jetons (un jeton périmé resservi = 401)
     cache: 'no-store',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -56,6 +57,7 @@ export async function refreshAccessToken(refreshToken: string): Promise<{ access
 
   const res = await fetch(TOKEN_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(15_000),
     // Jamais de cache Next.js sur l'échange de jetons (un jeton périmé resservi = 401)
     cache: 'no-store',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

@@ -22,7 +22,7 @@ export class ThreadsMediaTimeoutError extends Error {
 }
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, { cache: 'no-store', ...init })
+  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(init?.method === 'POST' ? 90_000 : 30_000), ...init })
   const json = await res.json().catch(() => ({})) as T & { error?: { message?: string } }
   if (!res.ok || json.error) throw new Error(`Threads ${res.status} : ${json.error?.message ?? 'réponse inattendue'}`)
   return json

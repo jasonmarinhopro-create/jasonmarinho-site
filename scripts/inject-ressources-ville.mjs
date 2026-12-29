@@ -21,7 +21,8 @@ const CSS = '.links-row.lr{display:grid;grid-template-columns:minmax(0,1.25fr) r
   + '.lr .link-card{position:relative;padding:16px 18px 16px 70px;justify-content:center;border-radius:16px}'
   + '.lr .lc-ic{position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:#E8F0EC;color:#004C3F}'
   + '.lr .lc-ic.y{background:#FFF4D2;color:#6B5300}'
-  + '.lr .lc-une{grid-row:span 2;padding:20px;justify-content:flex-end;min-height:250px;color:#fff;border:none;background:#0B3A30 center/cover no-repeat;overflow:hidden}'
+  + '.lr .lc-une{isolation:isolate;grid-row:span 2;padding:20px;justify-content:flex-end;min-height:250px;color:#fff;border:none;background:#0B3A30 center/cover no-repeat;overflow:hidden}'
+  + '.lr .lc-une>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover}'
   + '.lr .lc-une:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,20,14,.85))}'
   + '.lr .lc-une span{position:relative}'
   + '.lr .lc-une .lc-t{color:#FFD56B}'
@@ -58,11 +59,12 @@ for (const dir of readdirSync(ROOT)) {
   // Remise à zéro (idempotent)
   row = row.replace('<div class="links-row lr">', '<div class="links-row">')
     .replace(/<span class="lc-ic[^"]*"><i class="[^"]*"><\/i><\/span>/g, '')
-    .replace(/ class="link-card lc-une" style="[^"]*"/g, ' class="link-card"')
+    .replace(/ class="link-card lc-une"(?: style="[^"]*")?/g, ' class="link-card"')
+    .replace(/<img class="lc-ph"[^>]*>/g, '')
   row = row.replace('<div class="links-row">', '<div class="links-row lr">')
   const photo = existsSync(join(ROOT, 'img/villes', `${m[2]}.webp`)) ? `/img/villes/${m[2]}.webp` : ''
   row = row.replace(/<a class="link-card" href="([^"]*)">/g, (t, href) => {
-    if (href.startsWith('/devenir-hote-airbnb-') && photo) return `<a class="link-card lc-une" style="background-image:url(${photo})" href="${href}">`
+    if (href.startsWith('/devenir-hote-airbnb-') && photo) return `<a class="link-card lc-une" href="${href}"><img class="lc-ph" src="${photo}" alt="" width="560" height="700" loading="lazy" decoding="async">`
     const [ic, c] = icone(href)
     return `<a class="link-card" href="${href}"><span class="lc-ic${c}"><i class="ph-bold ph-${ic}"></i></span>`
   })

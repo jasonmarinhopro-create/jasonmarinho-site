@@ -58,12 +58,16 @@ const SECTION_STYLE = {
 // Cartes photo (30/11/2026, Jason : « tu ne peux pas faire quelque chose de
 // plus beau et mis en avant » que la rangée de boutons) : même esprit que les
 // cartes de villes de l'accueil, photo de la ville, nom, distance, flèche.
+// Photo en <img loading="lazy"> et plus en fond CSS (29/12/2026, vitesse) : un
+// fond se charge tout de suite, même en bas de page (1,4 Mo d'un coup à Lyon).
+// z-index:-1 dans .vz-c isolé : la photo reste sous le dégradé, même rendu.
 const VZ_CSS = '.vz{background:#F7F5F0;border:1px solid rgba(0,76,63,.09);border-radius:22px;padding:clamp(20px,3vw,30px)}'
   + '.vz-k{display:block;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#4A6B3F;margin:0 0 6px}'
   + '.vz-h{font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:#0F1A0D;margin:0 0 16px}'
   + '.vz-h em{color:#004C3F}'
   + '.vz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}'
-  + '.vz-c{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0B3A30 center/cover no-repeat;text-decoration:none;color:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.5);transition:transform .2s}'
+  + '.vz-c{position:relative;isolation:isolate;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0B3A30 center/cover no-repeat;text-decoration:none;color:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.5);transition:transform .2s}'
+  + '.vz-c img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover}'
   + '.vz-c:hover{transform:translateY(-2px)}'
   + '.vz-c:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,20,14,.82))}'
   + '.vz-c span{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:3px}'
@@ -74,9 +78,9 @@ const VZ_CSS = '.vz{background:#F7F5F0;border:1px solid rgba(0,76,63,.09);border
 
 function carte(k, slug, km) {
   const v = villeDe.get(slug)
-  const img = existsSync(`${ROOT}img/villes/${slug}.webp`) ? ` style="background-image:url(/img/villes/${slug}.webp)"` : ''
+  const img = existsSync(`${ROOT}img/villes/${slug}.webp`) ? `<img src="/img/villes/${slug}.webp" alt="" width="560" height="700" loading="lazy" decoding="async">` : ''
   const dist = km != null ? ` · ${km < 10 ? 'tout près' : `${Math.round(km / 5) * 5} km`}` : ''
-  return `<a class="vz-c" href="/${k.prefix}${slug}"${img}><i class="ph-bold ph-arrow-right" aria-hidden="true"></i><span><b>${v.nom}</b><small>${k.court}${dist}</small></span></a>`
+  return `<a class="vz-c" href="/${k.prefix}${slug}">${img}<i class="ph-bold ph-arrow-right" aria-hidden="true"></i><span><b>${v.nom}</b><small>${k.court}${dist}</small></span></a>`
 }
 
 function block(k, region, others, depuis) {

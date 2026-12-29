@@ -8,8 +8,9 @@
 // - POST /api/track/click { session_id, path, url }
 //   → affiliate_clicks : clics sortants sur les liens rel="sponsored".
 //
-// - POST /api/track/leave { visit_id, seconds }
-//   → temps passé sur la page (site_visits.duration_s), envoyé quand on quitte.
+// - POST /api/track/leave { visit_id, seconds, lcp }
+//   → temps passé sur la page (site_visits.duration_s) et temps d'affichage du
+//   contenu principal (site_visits.lcp_ms), envoyés quand on quitte.
 //
 // Appelées en navigator.sendBeacon depuis nav.js. Aucune IP ni user-agent
 // stockés (RGPD-friendly par construction) : seulement le pays, la région et
@@ -123,13 +124,13 @@ async function insert(table, row, tag) {
   }
 }
 
-async function recordDuration(visitId, seconds) {
+async function recordDuration(visitId, seconds, lcp) {
   const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
   const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!SUPABASE_URL || !SERVICE_KEY) return
   // Seulement une visite des 6 dernières heures (on ne réécrit pas l'historique)
   const since = encodeURIComponent(new Date(Date.now() - 6 * 3600 * 1000).toISOString())
-  await fetch(`${SUPABASE_URL}/rest/v1/site_visits?id=eq.${visitId}&created_at=gte.${since}`, {
+  const patch = body => fetch(`${SUPABASE_URL}/rest/v1/site_visits?id=eq.${visitId}&created_at=gte.${since}`, {
     method: 'PATCH',
     headers: {
       apikey: SERVICE_KEY,
@@ -137,8 +138,14 @@ async function recordDuration(visitId, seconds) {
       'Content-Type': 'application/json',
       Prefer: 'return=minimal',
     },
-    body: JSON.stringify({ duration_s: seconds }),
-  }).catch(() => {})
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10_000),
+  })
+  try {
+    const r = await patch({ duration_s: seconds, ...(lcp ? { lcp_ms: lcp } : {}) })
+    // Migration 256 pas encore passée : la durée seule
+    if (!r.ok && lcp && r.status === 400) await patch({ duration_s: seconds })
+  } catch { /* mesure perdue, sans gravité */ }
 }
 
 module.exports = async function handler(req, res) {
@@ -166,7 +173,8 @@ module.exports = async function handler(req, res) {
     const visitId = String(body.visit_id || '')
     const seconds = Math.round(Number(body.seconds))
     if (!UUID.test(visitId) || !Number.isFinite(seconds) || seconds < 0) return res.status(400).json({ error: 'Paramètres invalides' })
-    await recordDuration(visitId, Math.min(seconds, 3600))
+    const lcp = Math.round(Number(body.lcp))
+    await recordDuration(visitId, Math.min(seconds, 3600), Number.isFinite(lcp) && lcp > 0 && lcp < 60000 ? lcp : null)
     return res.status(200).json({ ok: true })
   }
 

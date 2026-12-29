@@ -58,6 +58,7 @@ export async function exchangeLinkedInCode(code: string, redirectUri: string): P
   if (!secret) throw new Error('LINKEDIN_CLIENT_SECRET manquant')
   const res = await fetch(`${AUTH}/accessToken`, {
     method: 'POST',
+    signal: AbortSignal.timeout(20_000),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: redirectUri, client_id: clientId(), client_secret: secret }),
     cache: 'no-store',
@@ -76,6 +77,7 @@ export async function exchangeLinkedInCode(code: string, redirectUri: string): P
 export async function refreshLinkedInToken(refreshToken: string): Promise<{ accessToken: string; expiresIn: number; refreshToken: string | null }> {
   const res = await fetch(`${AUTH}/accessToken`, {
     method: 'POST',
+    signal: AbortSignal.timeout(20_000),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refreshToken, client_id: clientId(), client_secret: process.env.LINKEDIN_CLIENT_SECRET ?? '' }),
     cache: 'no-store',
@@ -90,7 +92,7 @@ function headers(token: string, extra: Record<string, string> = {}): Record<stri
 }
 
 async function api(token: string, path: string, init: RequestInit = {}): Promise<Response> {
-  const res = await fetch(`${API}${path}`, { ...init, headers: headers(token, (init.headers ?? {}) as Record<string, string>), cache: 'no-store' })
+  const res = await fetch(`${API}${path}`, { signal: AbortSignal.timeout(init.method && init.method !== 'GET' ? 90_000 : 30_000), ...init, headers: headers(token, (init.headers ?? {}) as Record<string, string>), cache: 'no-store' })
   if (!res.ok) {
     const text = await res.text().catch(() => '')
     throw new Error(`LinkedIn ${init.method ?? 'GET'} ${path.split('?')[0]} : ${res.status} ${text.slice(0, 300)}`)
@@ -136,10 +138,10 @@ async function uploadImage(token: string, owner: string, url: string): Promise<s
   const uploadUrl = init.value?.uploadUrl
   const image = init.value?.image
   if (!uploadUrl || !image) throw new Error('LinkedIn : envoi d’image non initialisé')
-  const file = await fetch(url, { cache: 'no-store' })
+  const file = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(30_000) })
   if (!file.ok) throw new Error(`Image introuvable (${file.status}) : ${url}`)
   const bytes = Buffer.from(await file.arrayBuffer())
-  const put = await fetch(uploadUrl, { method: 'PUT', headers: { Authorization: `Bearer ${token}` }, body: bytes, cache: 'no-store' })
+  const put = await fetch(uploadUrl, { method: 'PUT', headers: { Authorization: `Bearer ${token}` }, body: bytes, cache: 'no-store', signal: AbortSignal.timeout(60_000) })
   if (!put.ok) throw new Error(`LinkedIn : envoi d’image refusé (${put.status})`)
   return image
 }

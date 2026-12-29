@@ -20,9 +20,9 @@ const SKIP_DIRS = new Set(['node_modules', 'jason-app', '.git', '.vercel', 'font
 const SKIP_FILES = new Set(['index.html']) // accueil : réglage propre
 
 export const BLOCK = `${START}
-<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-normal-300-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-italic-300-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/outfit-normal-300-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-normal-site-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-italic-site-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/outfit-normal-site-latin.woff2" crossorigin>
 ${END}`
 
 const LINK = /<link[^>]*href="\/fonts\/site-fonts\.css[^"]*"[^>]*>/

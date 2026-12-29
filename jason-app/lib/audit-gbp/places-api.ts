@@ -92,6 +92,7 @@ export async function resolveMapsUrl(url: string): Promise<string> {
       res = await fetch(current, {
         method: 'GET',
         redirect: 'manual',
+        signal: AbortSignal.timeout(8_000),
         headers: { 'User-Agent': RESOLVE_UA },
       })
     } catch {
@@ -148,6 +149,7 @@ export async function searchPlaceByText(query: string, apiKey: string, includedT
   await takePlacesCall('text_search_ids')
   const res = await fetch(`${PLACES_API_BASE}/places:searchText`, {
     method: 'POST',
+    signal: AbortSignal.timeout(15_000),
     headers: {
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': apiKey,
@@ -179,6 +181,7 @@ export async function searchPlaceCandidates(query: string, apiKey: string): Prom
   await takePlacesCall('text_search_names')
   const res = await fetch(`${PLACES_API_BASE}/places:searchText`, {
     method: 'POST',
+    signal: AbortSignal.timeout(15_000),
     headers: {
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': apiKey,
@@ -214,6 +217,7 @@ export async function getPlaceDetails(placeId: string, apiKey: string): Promise<
   // languageCode=fr : nom de la catégorie en français (« Location de vacances », pas « Vacation rental »)
   const res = await fetch(`${PLACES_API_BASE}/places/${encodeURIComponent(placeId)}?languageCode=fr`, {
     method: 'GET',
+    signal: AbortSignal.timeout(15_000),
     headers: {
       'X-Goog-Api-Key': apiKey,
       'X-Goog-FieldMask': FIELD_MASK,

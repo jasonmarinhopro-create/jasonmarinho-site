@@ -97,6 +97,7 @@ export interface MigrationProbe {
 
 /** Migrations récentes à vérifier : une table ou une colonne qu'elles créent. */
 export const MIGRATION_PROBES: MigrationProbe[] = [
+  { file: '20261229_256_vitesse_reelle.sql', what: 'État de santé : vitesse réelle du site', table: 'site_visits', column: 'lcp_ms' },
   { file: '20261228_255_refontes.sql', what: 'Refonte d’annonce : commandes, photos et relecture', table: 'refontes', column: 'jeton' },
   { file: '20261228_254_notifications_reglages.sql', what: 'Notifications : réglages du téléphone, envois automatiques et relances', table: 'notification_reglages', column: 'auto_arrivee' },
   { file: '20261227_251_factures_auto.sql', what: 'Ventes : factures relevées dans Gmail et converties en euros', table: 'admin_factures_mails', column: 'message_id' },
@@ -438,7 +439,7 @@ export interface QuestionSante { question: string; reponse: string; level: Healt
 
 const SAUVEGARDE = 'Sauvegarde de la base'
 const QUESTIONS: Array<{ question: string; oui: string; cles: string[] }> = [
-  { question: 'L’app est ouverte et rapide ?', oui: 'Oui, rien à signaler', cles: ['serveur', 'erreurs', 'pages-lentes', 'config'] },
+  { question: 'L’app est ouverte et rapide ?', oui: 'Oui, rien à signaler', cles: ['serveur', 'erreurs', 'pages-lentes', 'vitesse-site', 'config'] },
   { question: 'L’argent circule ?', oui: 'Oui, loyers et cautions dans les temps', cles: ['paiements', 'loyers', 'cautions', 'stripe'] },
   { question: 'Les e-mails et calendriers partent ?', oui: 'Oui, les tâches automatiques aussi', cles: ['emails', 'ical', 'taches'] },
   { question: 'Tes données sont à l’abri ?', oui: 'Oui, la dernière copie est bonne', cles: ['sauvegarde', 'migrations', 'quotas'] },
