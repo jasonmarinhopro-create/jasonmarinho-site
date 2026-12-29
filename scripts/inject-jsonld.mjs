@@ -14,16 +14,6 @@ const MARKER_END   = '<!-- JSONLD-AUTO:END -->';
 
 // path relatif → { name, url, crumbs: [{name,item}], serviceType? }
 const PAGES = {
-  'blog/index.html': {
-    type: 'Blog',
-    name: 'Blog LCD : Jason Marinho',
-    url: 'https://guidhote.fr/blog',
-    description: 'Articles, conseils et ressources gratuites sur la location courte durée.',
-    crumbs: [
-      { name: 'Accueil', item: 'https://guidhote.fr/' },
-      { name: 'Blog',    item: 'https://guidhote.fr/blog' },
-    ],
-  },
   'services/formations/index.html': {
     type: 'CollectionPage',
     name: 'Formations LCD : Jason Marinho',

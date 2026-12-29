@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,6 +182,12 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
+        "name": "Automatisation",
+        "item": "https://guidhote.fr/blog/categorie/automatisation"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "Automatiser sa caution LCD : SwikLy vs Youka vs solution maison",
         "item": "https://guidhote.fr/blog/automatiser-caution-swikly-youka-test-terrain"
       }
@@ -213,60 +219,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       "@type": "WebPage",
       "@id": "https://guidhote.fr/blog/automatiser-caution-swikly-youka-test-terrain"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Pourquoi automatiser la caution voyageur ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Demander une caution en cash ou par chèque au check-in crée 3 problèmes : friction au moment de l arrivée donc mauvaise première impression, pas de couverture si check-in autonome car tu n es pas là pour récupérer le chèque, et complexité de remboursement post-séjour. Les solutions dématérialisées résolvent ces 3 points avec une autorisation de prélèvement avant l arrivée et un remboursement automatique 48 heures après le check-out."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Comment fonctionne SwikLy concrètement ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SwikLy basé en France et RGPD friendly est la solution la plus utilisée par les hôtes LCD français. Le voyageur reçoit un email avec un lien pour autoriser une empreinte CB avant son arrivée. Si dégât détecté après le séjour, tu prélèves directement depuis ton dashboard hôte. Si pas de problème, tu cliques simplement sur libérer et le voyageur récupère sa caution sous 24 heures sur sa carte."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelle différence entre SwikLy et Youka ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Youka est plus récent et propose une intégration directe avec Airbnb via API. Le lien de caution est envoyé automatiquement après chaque réservation, sans intervention de ta part. Si tu cherches du set and forget c est l option la plus pratique. SwikLy demande un peu plus de manipulation mais offre plus de souplesse pour les réservations directes ou multi-canaux et reste la référence française."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Peut-on faire sa propre caution avec Stripe ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui si tu as un site de réservation directe via Driing par exemple. Tu peux mettre en place ta propre solution de pré-autorisation Stripe sans passer par un tiers. Les avantages sont zéro coût par caution et contrôle total du processus. Les inconvénients sont la nécessité d un développement initial et la conformité PCI à respecter, qui demande un minimum de compétences techniques pour être implémentée correctement."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Faut-il choisir SwikLy ou la solution maison ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pour la plupart des hôtes, le rapport coût-temps-fiabilité penche clairement en faveur de SwikLy ou Youka. La solution maison via Stripe ne devient rentable qu au-delà de 100 cautions par an et nécessite des compétences techniques pour gérer le développement, la conformité PCI et la maintenance. En dessous de ce volume, payer une commission à SwikLy ou Youka reste la solution la plus pragmatique."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quel montant de caution demander ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Le montant standard se situe entre 200 et 500 euros pour un appartement classique en LCD. Pour des logements de valeur ou des biens premium, le montant peut monter jusqu à 1000 euros voire plus. Adapte le montant au profil de ton logement, à la valeur des équipements présents et au type de voyageurs accueillis. Trop bas tu n es pas couvert, trop haut tu freines la conversion à la réservation."
-        }
-      }
-    ]
   }
 ]
 </script>
@@ -281,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Automatisation</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/automatisation">Automatisation</a></div><!-- FIL:END -->
     <h1 class="art-title">Automatiser sa caution LCD : SwikLy vs Youka vs solution maison</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 5 min de lecture</span>
@@ -304,6 +253,9 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <h2 class="art-h2">2. SwikLy, le pure-player français</h2>
 <p class="art-p">SwikLy (basé en France, RGPD friendly) est la solution la plus utilisée par les hôtes LCD français. Le voyageur reçoit un email avec un lien pour autoriser une empreinte CB. Si dégât, tu prélèves directement depuis ton dashboard. Si pas de problème, tu cliques sur "libérer" et le voyageur récupère sa caution sous 24 h.</p>
 <ul class="art-ul"><li>Tarif : 1,90 € par caution + 1 % du montant prélevé (uniquement si dégât)</li><li>Cautions de 50 à 5 000 €</li><li>Email automatique au voyageur 48 h avant check-in</li><li>Pas d'intégration directe Airbnb : tu envoies le lien manuellement (ou via auto-message)</li><li>Très utilisé en France, peu de friction côté voyageur (interface en français)</li></ul>
+<!-- A-LIRE:START -->
+<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/serrure-connectee-igloohome-nuki-comparatif-2026" style="color:var(--g);font-weight:500">Serrure connectée LCD : Igloohome vs Nuki vs Master Lock : comparatif 2026</a> ; <a href="/blog/refacturer-degat-voyageur-airbnb-procedure" style="color:var(--g);font-weight:500">Refacturer un dégât voyageur : procédure Airbnb, Booking et direct (2026)</a></p>
+<!-- A-LIRE:END -->
 <h2 class="art-h2">3. Youka, l'option intégrée Airbnb</h2>
 <p class="art-p">Youka est plus récent mais propose une intégration directe avec Airbnb (via API). Le lien est envoyé automatiquement après réservation, sans intervention de ta part. Si tu cherches du "set & forget", c'est l'option.</p>
 <ul class="art-ul"><li>Tarif : 2,50 € par caution + 1,5 % en cas de prélèvement</li><li>Intégration Airbnb native : lien envoyé automatiquement</li><li>Cautions de 100 à 3 000 €</li><li>Dashboard plus moderne que SwikLy</li><li>Inconvénient : disponible en France uniquement, voyageurs étrangers peuvent avoir des erreurs sur certaines cartes</li></ul>
@@ -367,10 +319,24 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <section class="related-sec">
   <div class="related-in">
     <div class="lbl rv">Continuer la lecture</div>
-    <h2 style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(20px,2.2vw,24px);font-weight:400;color:var(--td);margin-bottom:0;letter-spacing:-.2px">Articles similaires</h2>
+    <h2 class="sim-h">À lire <em>ensuite</em></h2>
     <div class="rel-grid">
-      <a href="/blog/securiser-paiement-reservation-directe-sans-airbnb" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Sécuriser paiements réservation directe</p></div></a><a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Expérience</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Vérifier les voyageurs</p></div></a><a href="/blog/gerer-voyageurs-difficiles-location-courte-duree" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Expérience</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Gérer voyageurs difficiles</p></div></a>
+      <a href="/blog/securiser-paiement-reservation-directe-sans-airbnb" class="rel-card"><img src="/img/blog/securiser-paiement-reservation-directe-sans-airbnb-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Revenus</small><b>Réservation directe : comment sécuriser le paiement et protéger ton logement sans Airbnb</b></span></a><a href="/blog/verification-voyageurs-avant-accepter-reservation-lcd" class="rel-card"><img src="/img/blog/verification-voyageurs-avant-accepter-reservation-lcd-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Expérience</small><b>Comment vérifier un voyageur avant d'accepter sa réservation en LCD</b></span></a><a href="/blog/gerer-voyageurs-difficiles-location-courte-duree" class="rel-card"><img src="/img/blog/gerer-voyageurs-difficiles-location-courte-duree-600.webp" alt="" loading="lazy" width="600" height="315"><span class="rc-f"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span><span class="rc-t"><small>Expérience</small><b>Voyageurs difficiles en LCD : comment prévenir et gérer les situations problématiques</b></span></a>
     </div>
+<!-- SUITE:START --><style>.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}
+.related-sec h2.sim-h{font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;color:var(--td,#0F1A0D);margin:0;letter-spacing:-.3px}.sim-h em{color:var(--g,#004C3F)}
+.rel-grid .rel-card{position:relative;aspect-ratio:4/3;border:0;border-radius:18px;background:#0B3A30;color:#fff;box-shadow:0 12px 28px -18px rgba(0,0,0,.55)}
+.rel-card img{display:block;width:100%;height:100%;object-fit:cover}.rel-card img{position:absolute;inset:0;transition:transform .35s}.rel-card:hover img{transform:scale(1.04)}
+.rel-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,14,.05) 15%,rgba(0,20,14,.5) 55%,rgba(0,20,14,.9))}
+.rel-card .rc-t{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}.rc-t small{display:block;font-size:14px;color:rgba(255,255,255,.9);margin-bottom:4px}.rc-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:19px;font-weight:600;line-height:1.28}
+.rc-f{position:absolute;z-index:1;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#fff;color:#003329;display:flex;align-items:center;justify-content:center;font-size:16px}
+.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:30px}
+.sv{display:block;padding:4px 0;text-decoration:none;color:var(--td,#0F1A0D)}.sv small{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--g,#004C3F);margin-bottom:4px}.sv b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;line-height:1.4}.sv:hover b{text-decoration:underline;text-underline-offset:3px}
+.sv.v{text-align:right}.sv.v small{justify-content:flex-end}
+.sj{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px;background:#003329;border-radius:18px;padding:22px 26px;text-decoration:none;color:#fff}.sj:hover,.rel-grid .rel-card:hover{box-shadow:0 16px 32px -18px rgba(0,51,41,.55)}
+.sj small{display:block;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:2px}.sj b{display:block;font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(20px,2vw,25px);line-height:1.25}.sj .b{flex:none;display:inline-flex;align-items:center;gap:8px;background:#FFD56B;color:#003329;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600}
+@media(max-width:760px){.rel-grid{gap:10px}.rel-grid .rel-card{aspect-ratio:auto;display:grid;grid-template-columns:104px minmax(0,1fr);min-height:104px;background:#fff;color:var(--td,#0F1A0D);border:1px solid var(--bd,#E3E8E0);border-radius:16px;box-shadow:none}.rel-card:after,.rc-f{display:none}.rel-card img{width:104px}.rel-card .rc-t{position:static;grid-column:2;align-self:center;padding:12px 14px}.rc-t small{font-size:13.5px;color:var(--g,#004C3F);margin-bottom:2px}.rc-t b{font-size:16px;font-weight:500;line-height:1.35;-webkit-line-clamp:3}
+.art-suite{gap:0 20px;margin-top:24px}.sv b{font-size:15px;-webkit-line-clamp:3}.sj{flex-direction:column;align-items:flex-start;margin-top:24px;padding:22px}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a class="sv" href="/blog/hospitable-tarification-dynamique-incluse-pms-fin-outils-seuls"><small><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Précédent</small><b>Hospitable intègre la tarification dynamique : la fin des outils de pricing séparés pour les petits hôtes ?</b></a><a class="sv v" href="/blog/capteurs-iot-lcd-bruit-temperature-utile-ou-pas"><small>Suivant <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></small><b>Capteurs IoT pour LCD : bruit, température, ouverture : utile ou gadget ?</b></a><a class="sj" href="/blog/categorie/automatisation"><span class="x"><small>17 articles</small><b>Tous mes conseils pour gagner du temps</b></span><span class="b">Voir les articles <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></a></div><!-- SUITE:END -->
   </div>
 </section>
 

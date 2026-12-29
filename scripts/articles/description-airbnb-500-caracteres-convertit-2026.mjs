@@ -57,7 +57,7 @@ export default {
 
   related: [
     { slug: 'optimiser-annonce-airbnb',                         label: 'Optimiser son annonce Airbnb',          categoryLabel: 'Visibilité' },
-    { slug: 'photos-airbnb-computer-vision-ia-optimiser',       label: 'Photos Airbnb & Computer Vision',       categoryLabel: 'Visibilité' },
+    { slug: 'photos-airbnb-computer-vision-ia-optimiser',       label: 'IA et photos Airbnb : permis ou interdit',       categoryLabel: 'Visibilité' },
     { slug: 'titre-annonce-airbnb-optimiser-clics-visibilite',  label: 'Titre Airbnb qui fait cliquer',         categoryLabel: 'Visibilité' },
   ],
 }

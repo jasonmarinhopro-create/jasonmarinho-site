@@ -16,7 +16,7 @@ export const THEMES = [
       ['regles-maison-airbnb-2027-corriger-avant-mars', 'Corriger tes règles de la maison avant mars 2027'],
       ['annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort', '6 retouches pour bien démarrer 2027'],
       ['description-logement-convertit-reservation-directe', 'Décrire ton logement sur ton propre site'],
-      ['mots-cles-titre-annonce-airbnb-eviter-spam-detection', 'Les mots à éviter dans ton titre'],
+      ['mots-cles-titre-annonce-airbnb-eviter-spam-detection', '9 mots à éviter dans ton titre'],
     ] },
   { id: 'photos', icone: 'camera', court: 'Photos et vidéo', titre: 'Photos et vidéo,', em: 'la première impression',
     conseil: 'Photographie à l’horizontale, en plein jour, une vue large puis un détail. Et mets ta plus belle pièce à vivre en premier.', mots: /photo|video|shooting/,
@@ -29,7 +29,7 @@ export const THEMES = [
       ['commander-video-airbnb-6-points-caler-videaste-devis', 'Commander une vidéo : 6 points avant le devis'],
       ['photographe-hotel-conciergerie-7-points-avant-shooting', 'Hôtel ou conciergerie : préparer la séance'],
       ['photo-couverture-airbnb-7-criteres-algo-computer-vision', 'Choisir ta photo de couverture'],
-      ['photos-airbnb-computer-vision-ia-optimiser', 'L’IA et tes photos : ce qu’il faut revoir'],
+      ['photos-airbnb-computer-vision-ia-optimiser', 'IA et photos : ce qui est permis ou interdit'],
     ] },
   { id: 'avis', icone: 'star', court: 'Avis et confiance', titre: 'Avis et confiance,', em: 'ce qui rassure',
     conseil: 'Promets seulement ce que le voyageur trouvera. Une annonce fidèle évite les déceptions, donc les mauvaises notes.', mots: /avis|etoile|superhost|favorites|profil/,
@@ -49,7 +49,7 @@ export const THEMES = [
       ['reservation-instantanee-airbnb-activer-desactiver-2026', 'Réservation instantanée : l’activer ou non'],
       ['mettre-annonce-lcd-pause-hiver-6-regles-classement-airbnb', 'Mettre ton annonce en pause l’hiver'],
       ['recherches-voyageurs-airbnb-tendances-emergentes-2026', 'Ce que les voyageurs cherchent'],
-      ['algorithme-airbnb-2026-criteres-classement', 'Comprendre le classement Airbnb'],
+      ['algorithme-airbnb-2026-criteres-classement', 'Le classement Airbnb, selon Airbnb'],
     ] },
   { id: 'booking', icone: 'bed', court: 'Booking.com', titre: 'Booking.com,', em: 'l’autre vitrine',
     conseil: 'Compare les commissions, le paiement et l’annulation avant de t’inscrire, et relie tes calendriers pour éviter les doublons.', mots: /booking/,
@@ -76,10 +76,10 @@ export const THEMES = [
 ]
 
 // Ces articles n'ont pas de photo dans img/blog (photos de l'annonce fictive)
-const PHOTOS = {
+export const PHOTOS = {
   'refaire-annonce-airbnb-7-etapes': '/img/refonte/chambre.webp',
   'regles-maison-airbnb-2027-corriger-avant-mars': '/img/refonte/cuisine.webp',
-  'annonce-airbnb-sans-reservation-7-causes': '/img/refonte/sdb.webp',
+  'annonce-airbnb-sans-reservation-7-causes': '/img/refonte/salon.webp',
 }
 const VISIBLES = 5 // le premier en grand, quatre en lignes, le reste se déplie
 
@@ -95,7 +95,7 @@ export function ranger(arts, tous) {
 export const TITRE = 'Conseils annonce Airbnb : titre, photos, avis | Guidhôte'
 export const DESCRIPTION = 'Titre, photos, description, avis, visibilité : mes conseils pour améliorer ton annonce Airbnb, rangés par sujet, avec par où commencer.'
 
-const CSS = `
+export const CSS = `
 :root{--g:#004C3F;--gd:#003329;--y:#FFD56B;--td:#0F1A0D;--tl:#4A5A47;--bd:#E3E8E0}*{box-sizing:border-box}body{margin:0;font-family:'Outfit','Outfit Fallback',sans-serif;color:var(--td);background:#fff}h1,h2,h3{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;margin:0}p{margin:0}em{font-weight:300}
 .hero{background:radial-gradient(60% 70% at 85% 20%,#0a5a49,transparent 70%),linear-gradient(165deg,#00261e,#003329 60%,#004C3F);color:#fff}.brd{font-size:13px}.brd a{text-decoration:none}.hero h1 em,.vt h2 em{color:var(--y)}.lead{font-size:18px;line-height:1.6;color:rgba(255,255,255,.82);margin:20px 0 28px;max-width:560px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:600;font-size:15.5px;text-decoration:none}.bt.y{background:var(--y);color:var(--gd)}.bt.c{border:1px solid rgba(255,255,255,.4);color:#fff}.bts{display:flex;gap:12px;flex-wrap:wrap}

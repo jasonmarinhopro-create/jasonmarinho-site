@@ -1,63 +1,155 @@
+// Réécrit le 29/12/2026 à partir des pages officielles d'Airbnb (liste : docs/claude/refonte-annonce.md)
 export default {
-  slug: 'algorithme-airbnb-2026-criteres-classement',
-  title: 'Algorithme Airbnb 2026 : les 4 critères qui décident vraiment de ton classement',
-  seoTitle: 'Algorithme Airbnb 2026 : les 4 critères de classement',
-  description: 'Analyse des photos, annulations, délai de réponse, avis : comment fonctionne l\'algorithme Airbnb en 2026 et ce qu\'il faut changer pour remonter.',
-  keywords: 'algorithme Airbnb 2026, classement annonce Airbnb, référencement Airbnb, computer vision photos, visibilité Airbnb hôte',
-  date: '2026-04-24',
-  categorySlug: 'visibilite',
-  readTime: 8,
-
-  lead: 'L\'algorithme Airbnb a changé de logique en 2026 : il ne cherche plus à afficher les "meilleures" annonces, mais celles qui correspondent le mieux à chaque voyageur. Résultat : deux hôtes avec des annonces similaires peuvent voir des classements radicalement différents selon le profil du chercheur. Voici comment l\'algo fonctionne aujourd\'hui et ce que tu peux faire pour en tirer parti.',
-
-  sections: [
+  "slug": "algorithme-airbnb-2026-criteres-classement",
+  "title": "Algorithme Airbnb 2026 : les 4 critères de classement, selon Airbnb",
+  "seoTitle": "Algorithme Airbnb 2026 : les 4 critères, selon Airbnb",
+  "description": "Qualité, popularité, prix, emplacement : ce qu'Airbnb dit vraiment de son classement, ce que tu peux améliorer, et les idées reçues à oublier.",
+  "keywords": "algorithme Airbnb, classement annonce Airbnb, référencement Airbnb, critères Airbnb, visibilité annonce Airbnb",
+  "date": "2026-04-24",
+  "readTime": 4,
+  "lead": "On lit partout des pourcentages sur l'algorithme d'Airbnb. Aucun ne vient d'Airbnb. J'ai donc relu ce que la plateforme publie elle-même, et voici ce qu'on sait vraiment : quatre critères principaux, quelques réglages qui comptent, et beaucoup d'inconnu.",
+  "sections": [
     {
-      h2: '1. La rupture : de la "meilleure annonce" à la "bonne annonce pour ce voyageur"',
-      content: [
-        { type: 'p', text: 'Jusqu\'en 2024, l\'algorithme Airbnb fonctionnait principalement sur des signaux de qualité universels : nombre d\'avis, note moyenne, taux de réponse, prix compétitif. En 2026, le système intègre une personnalisation par profil voyageur : l\'historique de recherche, les préférences passées, le budget habituel, le type de séjour et même la saison de recherche influencent l\'ordre d\'affichage.' },
-        { type: 'p', text: 'Ce changement est une bonne nouvelle pour les hôtes nichés. Un logement adapté aux familles avec jardin peut se retrouver en première position pour une famille cherchant un bien précis, même s\'il n\'a que 15 avis. La personnalisation réduit l\'avantage absolu des annonces avec 500 avis.' },
-        { type: 'tip', text: 'Optimise ton annonce pour ta clientèle cible, pas pour "tout le monde". Une annonce précise et cohérente avec un profil de voyageur performe mieux qu\'une annonce générique avec une note globalement bonne.' },
-      ],
+      "h2": "Ce qu'Airbnb dit, et ce qu'il garde pour lui",
+      "content": [
+        {
+          "type": "p",
+          "text": "Airbnb explique tenir compte de près de 100 facteurs à chaque recherche, et précise que la liste exacte reste confidentielle (source : Airbnb, « Fonctionnement du site et classement des annonces »). Personne ne peut donc te donner le poids d'un critère. Si tu lis « 50 % du score », demande la source."
+        },
+        {
+          "type": "p",
+          "text": "Deux choses sont claires en revanche. On ne peut pas payer Airbnb pour monter dans les résultats. Et chaque voyageur voit un classement un peu différent, car Airbnb utilise aussi ce qu'il sait de lui : ses voyages passés, ses favoris, ses clics."
+        },
+        {
+          "type": "tip",
+          "text": "Ne juge pas ta place depuis ton propre compte. Ouvre une fenêtre de navigation privée et cherche avec des dates, comme un voyageur."
+        }
+      ]
     },
     {
-      h2: '2. Computer Vision : l\'IA qui scrute chaque pixel de tes photos',
-      content: [
-        { type: 'p', text: 'La grande nouveauté 2025 est l\'intégration de la Computer Vision dans l\'évaluation des annonces. L\'intelligence artificielle analyse les photos pour vérifier la cohérence entre ce qui est annoncé dans le titre et la description, et ce qui est réellement visible. Si tu mentionnes "vue mer" mais qu\'aucune photo ne montre la mer, l\'algo peut pénaliser l\'annonce.' },
-        { type: 'ul', items: [
-          'L\'IA détecte la présence ou l\'absence des équipements listés (lave-vaisselle, espace de travail, jacuzzi...)',
-          'Elle évalue la luminosité et la qualité visuelle globale de chaque pièce',
-          'Elle identifie les premières photos qui génèrent le plus de clics pour ajuster le tri',
-          'Les photos floues, sombres ou en portrait (vertical) sont déclassées automatiquement',
-        ]},
-        { type: 'p', text: 'Conséquence directe : mettre à jour tes photos régulièrement avec des images en lumière naturelle, en format paysage, qui montrent réellement ce que tu annonces, est maintenant une nécessité algorithmique et pas seulement esthétique.' },
-      ],
+      "h2": "1. La qualité de ton annonce et de ton accueil",
+      "content": [
+        {
+          "type": "p",
+          "text": "C'est le critère le plus large. Airbnb cite les photos et vidéos, les avis, les messages avec les voyageurs, les équipements, les annulations et les échanges avec l'assistance (source : centre d'aide Airbnb, article 39)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Montre chaque pièce et coche tous les équipements qui sont vraiment sur place.",
+            "Décris le logement tel qu'il est : une déception finit dans les avis.",
+            "Relis tes trois derniers avis moyens : ils disent souvent la même chose."
+          ]
+        }
+      ]
     },
     {
-      h2: '3. Les résultats réels comptent pour 50 % du score',
-      content: [
-        { type: 'p', text: 'C\'est le changement le plus structurant de 2026 : la moitié du poids algorithmique repose désormais sur les résultats réels de ton annonce. Cela comprend le taux de clics, le taux de conversion (clic → réservation), les avis laissés à l\'issue des séjours, et l\'absence de problèmes signalés pendant les séjours (messagerie de problème Airbnb).' },
-        { type: 'ul', items: [
-          'Taux de clics : tes photos de couverture et ton prix affiché sont les premiers leviers',
-          'Taux de conversion : ton profil, tes avis récents et ta politique d\'annulation influencent la décision finale',
-          'Avis post-séjour : la régularité compte plus que la perfection : 4,8 stable vaut mieux que 5,0 avec des trous',
-          'Signalements de problèmes : chaque incident horodaté (ampoule, Wi-Fi, propreté) impacte ton score de fiabilité',
-        ]},
-      ],
+      "h2": "2. La popularité",
+      "content": [
+        {
+          "type": "p",
+          "text": "Airbnb regarde combien de voyageurs ajoutent ton logement à leurs favoris, le réservent ou t'écrivent. Tu ne contrôles pas ces chiffres, mais tu peux aider : une photo de couverture qui donne envie, un titre qui dit ce que tu as de particulier, et des informations claires pour que le voyageur n'hésite pas."
+        },
+        {
+          "type": "p",
+          "text": "J'ai détaillé les deux premiers points dans <a href=\"/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision\" style=\"color:var(--g);font-weight:500\">le choix de la photo de couverture</a> et <a href=\"/blog/mots-cles-titre-annonce-airbnb-eviter-spam-detection\" style=\"color:var(--g);font-weight:500\">les mots à éviter dans ton titre</a>."
+        }
+      ]
     },
     {
-      h2: '4. Ce qui détruit ton classement : annulations et délai de réponse',
-      content: [
-        { type: 'p', text: 'En 2026, Airbnb a durci sa politique sur deux points qui semblaient anodins : les annulations hôte et le délai de réponse. Une seule annulation de ta part peut entraîner plusieurs mois de visibilité réduite. Le système ne fait pas de distinction entre une annulation "justifiée" et une annulation opportuniste.' },
-        { type: 'p', text: 'Sur le délai de réponse, le seuil critique est désormais de 4 heures en journée (entre 8h et 22h). Dépasser ce délai de façon répétée affecte ton score de fiabilité, visible par les voyageurs et pris en compte par l\'algorithme. Active les réponses automatiques pour les demandes fréquentes et utilise l\'application mobile avec les notifications activées.' },
-        { type: 'tip', text: 'Si tu dois absolument annuler une réservation, contacte d\'abord le voyageur pour qu\'il annule de son côté : avec un geste commercial si nécessaire. Une annulation voyageur n\'impacte pas ton classement. Une annulation hôte, si.' },
-        { type: 'cta', text: 'Tu veux un plan d\'action complet pour optimiser ta visibilité sur Airbnb et les autres plateformes ?', button: 'Voir les formations', href: '/#formations' },
-      ],
+      "h2": "3. Le prix total",
+      "content": [
+        {
+          "type": "p",
+          "text": "Airbnb compare ton prix total à celui de logements semblables, dans le même secteur et aux mêmes dates. Il ne s'agit pas d'être le moins cher : il s'agit de rester cohérent avec tes voisins."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Compare-toi à trois annonces proches de la tienne, une fois par mois.",
+            "Regarde le total, ménage compris, sur un séjour de deux nuits : c'est là que les frais pèsent le plus.",
+            "Adapte tes prix à la semaine et à la saison, pas seulement l'été."
+          ]
+        }
+      ]
     },
+    {
+      "h2": "4. L'emplacement",
+      "content": [
+        {
+          "type": "p",
+          "text": "Il compte beaucoup et tu ne peux pas le changer. Tu peux en revanche mieux l'expliquer. « Proche du centre » ne dit rien. « 8 min à pied du Capitole » permet au voyageur de se décider."
+        }
+      ]
+    },
+    {
+      "h2": "Les réglages qu'Airbnb cite aussi",
+      "content": [
+        {
+          "type": "ul",
+          "items": [
+            "Le calendrier : des dates ouvertes et à jour, sinon tu n'apparais pas dans la recherche.",
+            "La réservation instantanée : Airbnb écrit que ces annonces sont susceptibles d'être mieux classées. À toi de voir si elle te convient.",
+            "La réponse aux voyageurs : ton taux de réponse compte les messages auxquels tu réponds en moins de 24 heures, et Airbnb dit qu'il joue sur ta place dans la recherche (source : centre d'aide Airbnb, article 430).",
+            "Les annulations : elles font partie des critères de qualité. Annuler coûte aussi de l'argent, de 10 à 50 % du montant concerné selon la date, avec un minimum de 50 dollars (source : centre d'aide Airbnb, article 990)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pour la réservation instantanée, j'ai pesé le pour et le contre dans <a href=\"/blog/reservation-instantanee-airbnb-activer-desactiver-2026\" style=\"color:var(--g);font-weight:500\">cet article</a>."
+        }
+      ]
+    },
+    {
+      "h2": "Les idées reçues à oublier",
+      "content": [
+        {
+          "type": "ul",
+          "items": [
+            "« Certains mots du titre sont punis » : Airbnb ne publie aucune liste de ce genre.",
+            "« Une IA note tes photos sur 100 » : Airbnb parle d'un outil qui range les photos par pièce, pas d'une note.",
+            "« Il faut modifier son annonce chaque jour » : ce conseil n'apparaît dans aucune des pages que j'ai lues."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cet article a été entièrement réécrit en décembre 2026. L'ancienne version reprenait des chiffres qui circulent sans source : je les ai retirés."
+        }
+      ]
+    },
+    {
+      "h2": "Par quoi commencer",
+      "content": [
+        {
+          "type": "p",
+          "text": "Prends les critères dans l'ordre où tu peux agir. Cette semaine, le calendrier, les équipements et la photo de couverture. Ce mois-ci, le titre, la description et les prix. Toute l'année, tes réponses et ton accueil. Aucune méthode ne garantit la première place, mais une annonce claire et honnête travaille pour toi à chaque recherche."
+        },
+        {
+          "type": "cta",
+          "text": "Tu veux savoir quoi corriger en premier ? Colle le lien de ton annonce, c'est gratuit.",
+          "button": "Analyser mon annonce",
+          "href": "/services/analyse-annonce-airbnb"
+        }
+      ]
+    }
   ],
-
-  related: [
-    { slug: 'optimiser-annonce-airbnb',                        label: 'Optimiser son annonce Airbnb',           categoryLabel: 'Visibilité'  },
-    { slug: 'titre-annonce-airbnb-optimiser-clics-visibilite', label: 'Écrire un titre Airbnb qui fait cliquer', categoryLabel: 'Visibilité'  },
-    { slug: 'obtenir-avis-5-etoiles-airbnb',                   label: 'Obtenir plus d\'avis 5 étoiles',         categoryLabel: 'Expérience'  },
+  "related": [
+    {
+      "slug": "optimiser-annonce-airbnb",
+      "label": "Les 8 éléments qui font la différence",
+      "categoryLabel": "Visibilité"
+    },
+    {
+      "slug": "annonce-airbnb-sans-reservation-7-causes",
+      "label": "Annonce sans réservation : 7 causes",
+      "categoryLabel": "Visibilité"
+    },
+    {
+      "slug": "statistiques-annonce-airbnb-4-kpis-essentiels",
+      "label": "Les 4 statistiques utiles",
+      "categoryLabel": "Visibilité"
+    }
   ],
+  "categorySlug": "visibilite",
+  "modified": "2026-12-29"
 }

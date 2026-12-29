@@ -85,7 +85,7 @@ export default {
   ],
 
   related: [
-    { slug: 'algorithme-airbnb-2026-criteres-classement', categoryLabel: 'Visibilité', label: 'Algorithme Airbnb 2026 : les 4 critères qui décident vraiment de ton classement' },
+    { slug: 'algorithme-airbnb-2026-criteres-classement', categoryLabel: 'Visibilité', label: 'Algorithme Airbnb : les 4 critères de classement, selon Airbnb' },
     { slug: 'superhost-airbnb-criteres-methode-2026', categoryLabel: 'Visibilité', label: 'Devenir Superhost Airbnb : les 4 critères à valider et la méthode pour y arriver en 2026' },
     { slug: 'basse-saison-location-courte-duree-strategies-reservations', categoryLabel: 'Revenus', label: 'Basse saison en LCD : 7 stratégies concrètes pour remplir ton calendrier' },
   ],

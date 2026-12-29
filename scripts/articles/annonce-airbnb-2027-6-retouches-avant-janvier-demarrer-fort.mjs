@@ -8,13 +8,13 @@ export default {
   categorySlug: 'visibilite',
   readTime: 7,
   photo: 'bright scandinavian living room winter',
-  lead: "Le 2 janvier, ton annonce Airbnb va être comparée à des fiches qui ont, elles, été retouchées pendant les fêtes. Les voyageurs arrivent avec de nouvelles attentes de prix, l'analyse des photos par Airbnb a évolué toute l'année 2026, et ton calendrier d'hiver se joue sur deux ou trois réglages. Voici les 6 retouches à faire cette semaine sur ta fiche, dans l'ordre d'impact, pour démarrer 2027 avec un calendrier qui tient.",
+  lead: "Le 2 janvier, ton annonce Airbnb va être comparée à des fiches qui ont, elles, été retouchées pendant les fêtes. Les voyageurs arrivent avec de nouvelles attentes de prix, tes photos ont peut-être vieilli, et ton calendrier d'hiver se joue sur deux ou trois réglages. Voici les 6 retouches à faire cette semaine sur ta fiche, dans l'ordre d'impact, pour démarrer 2027 avec un calendrier qui tient.",
   sections: [
     {
       h2: '1. Ta photo de couverture : la seule vue par tous ceux qui scrollent',
       content: [
         { type: 'p', text: "Une seule image décide du clic : celle qui apparaît dans la recherche. Si elle date d'il y a trois saisons, elle te coûte des visiteurs qui ne verront jamais les autres. Airbnb recommande d'actualiser les photos pour fixer les bonnes attentes au voyageur (source : Airbnb, « Rafraîchissez votre annonce », 2025)." },
-        { type: 'p', text: "Avant le 2 janvier, pose-toi trois questions : la couverture montre-t-elle la saison qui arrive (lumière froide, intérieur chaleureux, décoration sobre) ? Montre-t-elle la pièce qui pèse le plus dans la décision (salon ou chambre, pas la salle de bain) ? Et respecte-t-elle les critères que l'algorithme d'analyse d'image d'Airbnb regarde depuis 2024 ? J'ai détaillé les 7 critères dans mon article sur les <a href=\"/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision\" style=\"color:var(--g);font-weight:500\">critères Computer Vision pour la couverture Airbnb</a>." },
+        { type: 'p', text: "Avant le 2 janvier, pose-toi trois questions : la couverture montre-t-elle la saison qui arrive (lumière froide, intérieur chaleureux, décoration sobre) ? Montre-t-elle la pièce qui pèse le plus dans la décision (salon ou chambre, pas la salle de bain) ? Et reste-t-elle belle une fois recadrée en carré, comme dans les résultats ? J'ai détaillé les 7 critères dans mon article sur les <a href=\"/blog/photo-couverture-airbnb-7-criteres-algo-computer-vision\" style=\"color:var(--g);font-weight:500\">critères d'une bonne photo de couverture</a>." },
         { type: 'tip', text: "Si ta couverture est bonne mais vieillit, ne la remplace pas par un cliché smartphone. Fais venir un pro une demi-journée en janvier, quand les plannings sont calmes : tu peux repérer un photographe de ta ville dans l'<a href=\"/annuaires/photographes\" style=\"color:var(--g);font-weight:500\">annuaire des photographes LCD</a>." },
       ],
     },
@@ -28,7 +28,7 @@ export default {
           "Un atout rare : terrasse, cheminée, piscine, parking privé, borne de recharge.",
           'Un signal de confiance : « classé 3 étoiles » si tu es classé meublé de tourisme.',
         ] },
-        { type: 'p', text: "Attention aux formulations qui déclenchent le filtre anti-spam d'Airbnb : les majuscules à répétition, les étoiles, les points d'exclamation, les termes commerciaux. Je liste les mots à éviter dans mon article sur les <a href=\"/blog/mots-cles-titre-annonce-airbnb-eviter-spam-detection\" style=\"color:var(--g);font-weight:500\">mots-clés à bannir du titre de ton annonce Airbnb</a>." },
+        { type: 'p', text: "Évite ce qu'Airbnb déconseille : les mots en majuscules, les emojis, les symboles répétés pour insister. Je liste les mots à éviter dans mon article sur les <a href=\"/blog/mots-cles-titre-annonce-airbnb-eviter-spam-detection\" style=\"color:var(--g);font-weight:500\">mots-clés à bannir du titre de ton annonce Airbnb</a>." },
       ],
     },
     {
