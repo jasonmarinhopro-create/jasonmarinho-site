@@ -7,12 +7,14 @@ import InlineStyle from '@/components/ui/InlineStyle'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { useToast } from '@/components/ui/Toast'
 import { HH_CSS } from '@/app/dashboard/hub-css'
-import { blocages, CHANGEMENTS, equipementsOublies, etapes, euros, jourDuPoint, jourLong, limiteLivraison, lireBrouillon, messageInvitation, notes, PLACES, PRIX, TITRE_MAX, type Brouillon, type Changement, type Photo, type Reponses, type Statut, type Tarif } from '@/lib/refonte/regles'
-import { enregistrer, envoyerInvitation, envoyerPoint, livrer, mettreEnLigne, ouvrirVentes, rembourser } from './actions'
+import { blocages, CHANGEMENTS, equipementsOublies, euros, jourDuPoint, jourLong, limiteLivraison, lireBrouillon, messageInvitation, notes, PLACES, PRIX, TITRE_MAX, type Brouillon, type Changement, type Photo, type Reponses, type Statut, type Tarif } from '@/lib/refonte/regles'
+import { avecParrainage, type Suivi } from '@/lib/refonte/suivi'
+import SuiviCommande from './SuiviCommande'
+import { enregistrer, enregistrerParrainage, envoyerInvitation, envoyerPoint, livrer, mettreEnLigne, ouvrirVentes, rembourser } from './actions'
 import { telechargerPlanches } from './planche'
 
-export interface Ligne { id: string; numero: number; prenom: string; creation: boolean; statut: Statut; paye_at: string; recu_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; point_at: string | null; retractation_at: string | null }
-export interface Detail { id: string; numero: number; creation: boolean; recu_at: string | null; invitation_at: string | null; statut: Statut; prenom: string; email: string; annonce: string; page: string; prix: number; reponses: Reponses | null; photos: Photo[]; urls: string[]; brouillon: Brouillon | null; coches: Record<string, boolean>; mot: string; point: string | null; point_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; retractation_at: string | null }
+export interface Ligne { id: string; numero: number; prenom: string; creation: boolean; demandes: number; statut: Statut; paye_at: string; recu_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; point_at: string | null; retractation_at: string | null }
+export interface Detail { id: string; numero: number; creation: boolean; recu_at: string | null; invitation_at: string | null; suivi: Suivi; statut: Statut; prenom: string; email: string; annonce: string; page: string; prix: number; reponses: Reponses | null; photos: Photo[]; urls: string[]; brouillon: Brouillon | null; coches: Record<string, boolean>; mot: string; point: string | null; point_at: string | null; livre_at: string | null; feu_vert_at: string | null; en_ligne_at: string | null; retractation_at: string | null }
 
 const CSS = `
 .re{padding:20px var(--dash-page-px) 48px;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
@@ -36,7 +38,10 @@ const CSS = `
 .re-ty{font-size:12px;font-weight:600;color:var(--accent-text);margin-right:6px}.re-ty.c{color:#8A6100}
 .re-et{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}.re-et li{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:5px 11px;border-radius:99px;background:var(--tile-bg);color:var(--text-3)}.re-et li.f{background:var(--accent-bg);color:var(--accent-text)}.re-et li.e{background:#FFD56B;color:#3A2C00;font-weight:600}
 .re-fi{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.re-fi button{border:0;cursor:pointer;font:500 13px var(--font-outfit),sans-serif;padding:8px 14px;border-radius:99px;background:var(--tile-bg);color:var(--text-2)}.re-fi button[aria-pressed=true]{background:#004C3F;color:#fff}
-@media(max-width:1100px){.re{grid-template-columns:repeat(2,minmax(0,1fr))}.re .w3,.re .w1{grid-column:1/-1}}
+.re-par{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;background:var(--tile-bg);border-radius:14px;padding:12px 14px}.re-par .hh-cta{margin-top:0}.re-par label.re-s{flex-basis:100%}.re-par input[type=text]{flex:1 1 260px;width:auto}.re-par-c{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--text);margin-right:auto;cursor:pointer}.re-par-c input{width:19px;height:19px;accent-color:#004C3F}
+.re-su{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}.re-su>div{min-width:0}.re-su h3{font:600 14px var(--font-outfit),sans-serif;color:var(--text);margin:0 0 4px}.re-ac{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-radius:14px;padding:13px 16px;margin-top:14px;background:var(--tile-bg);color:var(--text);font-size:15px}.re-ac.t{background:#FFD56B;color:#3A2C00}.re-ac b{font-weight:600}
+.re-li{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line-soft);font-size:14px;color:var(--text);line-height:1.45}.re-li>span{min-width:0;flex:1;overflow-wrap:anywhere;white-space:pre-line}.re-li small{display:block;font-size:12.5px;color:var(--text-3)}.re-li .re-k{flex-shrink:0}.re-li.ok>span{color:var(--text-3)}.re-su textarea{min-height:84px;margin-top:8px}.re-su .hh-cta{margin-top:8px}
+@media(max-width:1100px){.re-su{grid-template-columns:minmax(0,1fr)}.re{grid-template-columns:repeat(2,minmax(0,1fr))}.re .w3,.re .w1{grid-column:1/-1}}
 @media(max-width:700px){.re-fi{margin-left:0}.re{grid-template-columns:minmax(0,1fr)}.re .v,.re .w3,.re .w4,.re .w1{grid-column:1/-1}.re h1{font-size:34px}.re-l{grid-template-columns:26px minmax(0,1fr) 34px;row-gap:3px}.re-l .d{grid-column:2;grid-row:2}.re-l .p{grid-column:3;grid-row:2}.re-l .re-i{grid-column:3;grid-row:1}.re-ed{margin-left:0}.re-ph{grid-template-columns:22px 60px minmax(0,1fr) auto}.re-ph img{width:60px;height:46px}.re-ph .pi{grid-column:3}.re-ph .fl{grid-column:4;grid-row:1}.re-note{margin-left:0}}
 `
 const NOMS: Record<Changement, string> = { titre: 'Titre', description: 'Description', photos: 'Couverture et ordre', legendes: 'Légendes', equipements: 'Équipements', regles: 'Règles de la maison' }
@@ -44,6 +49,7 @@ const NOMS: Record<Changement, string> = { titre: 'Titre', description: 'Descrip
 function etat(l: Ligne, jour: string): { t: string; d: string; y?: boolean } {
   if (l.statut === 'remboursee') return { t: 'Remboursée', d: 'Rien à faire' }
   if (l.retractation_at) return { t: 'À rembourser', d: 'Le client a changé d’avis', y: true }
+  if (l.demandes) return { t: 'Demande reçue', d: l.demandes > 1 ? `${l.demandes} demandes attendent ta réponse` : 'Une demande attend ta réponse', y: true }
   if (l.statut === 'attend_client') return { t: 'Attend le client', d: 'Il doit envoyer ses réponses et ses photos' }
   if (l.statut === 'livree') {
     if (l.feu_vert_at && !l.en_ligne_at) return { t: 'À mettre en ligne', d: 'Le client t’invite comme co-hôte sur Airbnb', y: true }
@@ -55,7 +61,7 @@ function etat(l: Ligne, jour: string): { t: string; d: string; y?: boolean } {
   return l.statut === 'a_relire' ? { t: 'À relire', d, y: true } : { t: 'À préparer', d, y: true }
 }
 
-export default function RefontesView({ offre, lignes, depuisAnalyse, detail, aujourdhui }: { offre: { ouvert: boolean; tarif: Tarif; prix: number; restantes: number }; lignes: Ligne[] | null; depuisAnalyse: number; detail: Detail | null; aujourdhui: string }) {
+export default function RefontesView({ offre, lignes, depuisAnalyse, detail, parrainage, aujourdhui }: { parrainage: string | null; offre: { ouvert: boolean; tarif: Tarif; prix: number; restantes: number }; lignes: Ligne[] | null; depuisAnalyse: number; detail: Detail | null; aujourdhui: string }) {
   const toast = useToast(), { confirm, dialog } = useConfirm(), [occupe, setOccupe] = useState(false), [type, setType] = useState<'tout' | 'refaire' | 'creer'>('tout')
   const jour = aujourdhui.slice(0, 10)
   async function faire(f: () => Promise<{ ok: true } | { error: string }>, bien: string) {
@@ -84,7 +90,8 @@ export default function RefontesView({ offre, lignes, depuisAnalyse, detail, auj
       <section className="hh-c st"><p className="hh-lab">Places à {euros(PRIX.lancement)}</p><p className="hh-big">{offre.restantes}<small>restante{offre.restantes > 1 ? 's' : ''}</small></p><div className="re-p">{Array.from({ length: PLACES }, (_, i) => <i key={i} className={i < vendues ? 'on' : ''} />)}</div><p className="re-s">Commandes payées, remboursées exclues</p></section>
       <section className="hh-c st"><p className="hh-lab">Ventes</p><p className="hh-ct">{offre.ouvert ? 'Ouvertes' : 'Fermées'}</p>{valides > 0 && <p className="re-s" style={{ marginTop: 6 }}>{depuisAnalyse} sur {valides} {valides > 1 ? 'viennent' : 'vient'} du bloc après la note</p>}<button className={`hh-cta ${offre.ouvert ? 'l' : 'g'}`} onClick={basculer} disabled={occupe || lignes === null}>{offre.ouvert ? 'Fermer les ventes' : 'Ouvrir les ventes'}</button></section>
       {!!lignes?.length && <section className="hh-c w4"><div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}><h2>Les commandes</h2><div className="re-fi">{([['tout', 'Toutes'], ['refaire', 'À refaire'], ['creer', 'À créer']] as const).map(([k, t]) => <button key={k} aria-pressed={type === k} onClick={() => setType(k)}>{t} · {choisir(lignes, k).length}</button>)}</div></div><div style={{ marginTop: 8 }}>{!choisir(lignes, type).length && <p className="re-t" style={{ padding: '12px 0' }}>Aucune commande de ce type pour l’instant.</p>}{choisir(lignes, type).map(l => { const e = etat(l, jour); return <Link key={l.id} className={`re-r${l.id === detail?.id ? ' on' : ''}`} prefetch={false} href={`?n=${l.numero}`}><span className="n">{l.numero}</span><span className="x"><b>{l.prenom}</b><span className="re-s"><span className={`re-ty${l.creation ? ' c' : ''}`}>{l.creation ? 'À créer' : 'À refaire'}</span>{e.d}</span></span><span className={`re-g${e.y ? ' y' : ''}`}>{e.t}</span></Link> })}</div></section>}
-      {detail && <Commande d={detail} faire={faire} confirm={confirm} occupe={occupe} jour={jour} />}
+      {detail && <Commande d={detail} parrainage={parrainage} faire={faire} confirm={confirm} occupe={occupe} jour={jour} />}
+      <MonLien lien={parrainage} faire={faire} occupe={occupe} key={parrainage ?? ''} />
     </div>
   )
 }
@@ -92,9 +99,21 @@ export default function RefontesView({ offre, lignes, depuisAnalyse, detail, auj
 const choisir = (l: Ligne[], k: 'tout' | 'refaire' | 'creer') => (k === 'tout' ? l : l.filter(x => x.creation === (k === 'creer')))
 
 type Faire = (f: () => Promise<{ ok: true } | { error: string }>, bien: string) => Promise<boolean>
-function Commande({ d, faire, confirm, occupe, jour }: { d: Detail; faire: Faire; confirm: ReturnType<typeof useConfirm>['confirm']; occupe: boolean; jour: string }) {
+/** Lien de parrainage Airbnb de Jason : privé, à copier quand il veut */
+function MonLien({ lien, faire, occupe }: { lien: string | null; faire: Faire; occupe: boolean }) {
+  const toast = useToast(), [v, setV] = useState(lien ?? ''), [ouvert, setOuvert] = useState(!lien)
+  return <section className="hh-c w4"><h2>Ton lien de parrainage Airbnb</h2><p className="re-s" style={{ marginTop: 5 }}>Toi seul le vois ici. Il part seulement dans les messages que tu envoies, jamais sur le site.</p>
+    <div className="re-par">{ouvert ? <><input type="text" inputMode="url" autoComplete="off" aria-label="Ton lien de parrainage" placeholder="https://www.airbnb.fr/…" value={v} onChange={e => setV(e.target.value)} /><button className="hh-cta g" disabled={occupe || v.trim() === (lien ?? '')} onClick={() => faire(() => enregistrerParrainage(v), v.trim() ? 'Lien enregistré' : 'Lien retiré')}>Enregistrer</button>{lien && <button className="hh-cta l" onClick={() => { setV(lien); setOuvert(false) }}>Annuler</button>}</>
+      : <><span className="re-t" style={{ marginRight: 'auto', minWidth: 0 }}>{lien}</span><button className="hh-cta g" onClick={async () => { try { await navigator.clipboard.writeText(lien!); toast.success('Lien copié') } catch { toast.error('La copie n’a pas marché. Réessaie.') } }}><Copy size={15} />Copier</button><button className="hh-cta l" onClick={() => setOuvert(true)}>Changer</button></>}</div>
+  </section>
+}
+
+function Commande({ d, parrainage, faire, confirm, occupe, jour }: { d: Detail; parrainage: string | null; faire: Faire; confirm: ReturnType<typeof useConfirm>['confirm']; occupe: boolean; jour: string }) {
   const toast = useToast()
-  const [b, setB] = useState(d.brouillon), [coches, setCoches] = useState(d.coches), [mot, setMot] = useState(d.mot), [point, setPoint] = useState(d.point ?? ''), [lien, setLien] = useState(''), [message, setMessage] = useState(() => messageInvitation({ prenom: d.prenom, creation: d.creation, url: d.page }))
+  const [b, setB] = useState(d.brouillon), [coches, setCoches] = useState(d.coches), [mot, setMot] = useState(d.mot), [point, setPoint] = useState(d.point ?? ''), [lien, setLien] = useState(''), [message, setMessage] = useState(() => { const m = messageInvitation({ prenom: d.prenom, creation: d.creation, url: d.page }); return parrainage ? avecParrainage(m, parrainage, true) : m })
+  // Lien changé en bas de page : le message ouvert suit, sans perdre les retouches
+  const [lienVu, setLienVu] = useState(parrainage)
+  if (lienVu !== parrainage) { setLienVu(parrainage); setMessage(m => { const base = lienVu ? avecParrainage(m, lienVu, false) : m; return parrainage ? avecParrainage(base, parrainage, true) : base }) }
   const [ouvert, setOuvert] = useState<Changement | null>(null), [modifie, setModifie] = useState(false)
   useEffect(() => { if (!modifie) return; const f = (e: BeforeUnloadEvent) => e.preventDefault(); window.addEventListener('beforeunload', f); return () => window.removeEventListener('beforeunload', f) }, [modifie])
   const changer = (m: Partial<Brouillon>, c: Changement) => { setB(x => x && { ...x, ...m }); setCoches(x => ({ ...x, [c]: false })); setModifie(true) }
@@ -103,24 +122,24 @@ function Commande({ d, faire, confirm, occupe, jour }: { d: Detail; faire: Faire
   const r = d.reponses
   const remb = d.statut !== 'remboursee' && <button className="hh-cta l" disabled={occupe} onClick={async () => { if (await confirm({ title: 'Rembourser', message: `${euros(d.prix)} repartent sur la carte de ${d.prenom}. Un e-mail le prévient. On ne peut pas revenir en arrière.`, confirmLabel: `Rembourser ${euros(d.prix)}`, danger: true })) await faire(() => rembourser(d.id), 'Remboursement parti') }}>Rembourser {euros(d.prix)}</button>
   const infos = <><p className="re-s" style={{ marginTop: 6, overflowWrap: 'anywhere' }}>{d.email}</p><div className="re-bt">{d.annonce ? <a className="hh-cta l" href={d.annonce} target="_blank" rel="noopener noreferrer">Voir l’annonce en ligne</a> : <p className="re-g y" style={{ textAlign: 'center' }}>Annonce à créer</p>}<button className="hh-cta l" onClick={() => copier(d.page, 'Lien du client')}><Copy size={15} />Lien du client</button>{remb}</div></>
-  const pas = etapes(d), ici = pas.findIndex(p => !p.fait)
-  const suivi = <ul className="re-et" aria-label="Où en est la commande">{pas.map((p, i) => <li key={p.nom} className={p.fait ? 'f' : i === ici ? 'e' : ''}>{p.fait && <Check size={12} weight="bold" />}{p.nom}</li>)}</ul>
+  const suivi = <SuiviCommande d={d} faire={faire} occupe={occupe} />
   const tete = `Commande n° ${d.numero}, annonce à ${d.creation ? 'créer' : 'refaire'}`
   // Création : utile dès le paiement. Refonte : après l'envoi du rapport.
   const inviter = (d.creation || d.statut === 'livree') && !d.en_ligne_at && <section className="hh-c w4">
     <h2>{d.creation ? 'Son compte Airbnb et ton invitation' : 'Ton invitation comme co-hôte'}</h2>
     <p className="re-t" style={{ marginTop: 6 }}>{d.invitation_at ? `Message envoyé le ${jourLong(d.invitation_at.slice(0, 10))}. Tu peux le renvoyer.` : d.creation ? 'À envoyer dès maintenant : il crée son compte et son annonce, puis t’invite. Toi, tu fais le reste.' : 'À envoyer s’il ne t’a pas encore invité. Les mêmes étapes sont déjà sur sa page de commande.'}</p>
     <textarea aria-label="Message au client" style={{ marginTop: 12, minHeight: 420 }} maxLength={4000} value={message} onChange={e => setMessage(e.target.value)} />
-    {d.creation && <p className="re-s" style={{ marginTop: 8 }}>Le lien est celui d’Airbnb pour devenir hôte, pas ton parrainage : Airbnb réserve le parrainage à un usage personnel et non commercial, et peut fermer ton compte sinon.</p>}
+    {d.creation && <div className="re-par">{parrainage ? <label className="re-par-c"><input type="checkbox" checked={message.includes(parrainage)} onChange={e => setMessage(m => avecParrainage(m, parrainage, e.target.checked))} />Avec mon lien de parrainage</label> : <span className="re-s">Colle ton lien de parrainage en bas de cette page pour le mettre dans ce message.</span>}</div>}
     <div className="hh-chips"><button className="hh-cta g" disabled={occupe || message.trim().length < 30} onClick={async () => { if (await confirm({ title: 'Envoyer le message', message: `${d.prenom} le reçoit par e-mail à ${d.email}.`, confirmLabel: 'Envoyer' })) await faire(() => envoyerInvitation(d.id, message), 'Message envoyé') }}><PaperPlaneTilt size={15} />{d.invitation_at ? 'Renvoyer par e-mail' : 'Envoyer par e-mail'}</button><button className="hh-cta l" onClick={() => copier(message, 'Message')}><Copy size={15} />Copier</button></div>
   </section>
   const cote = (enfants?: React.ReactNode) => <section className="hh-c w1"><h2>{enfants ? 'Avant d’envoyer' : d.prenom}</h2>{enfants}{infos}</section>
 
-  if (!r || d.retractation_at || d.statut === 'remboursee') return <><section className="hh-c w3"><p className="hh-lab">{tete}</p><h2 style={{ marginTop: 6 }}>{d.statut === 'remboursee' ? 'Remboursée' : d.retractation_at ? 'Le client a changé d’avis : rembourse-le' : 'J’attends ses réponses et ses photos'}</h2><p className="re-t" style={{ marginTop: 8 }}>{d.statut === 'remboursee' ? 'Rien à faire.' : d.retractation_at ? 'La loi te donne 14 jours après sa demande. Le remboursement part de Stripe.' : 'Une relance part toute seule 3 jours après le paiement.'}</p>{d.statut !== 'remboursee' && !d.retractation_at && suivi}</section>{cote()}{d.statut !== 'remboursee' && !d.retractation_at && inviter}</>
+  if (!r || d.retractation_at || d.statut === 'remboursee') return <>{suivi}<section className="hh-c w3"><p className="hh-lab">{tete}</p><h2 style={{ marginTop: 6 }}>{d.statut === 'remboursee' ? 'Remboursée' : d.retractation_at ? 'Le client a changé d’avis : rembourse-le' : 'J’attends ses réponses et ses photos'}</h2><p className="re-t" style={{ marginTop: 8 }}>{d.statut === 'remboursee' ? 'Rien à faire.' : d.retractation_at ? 'La loi te donne 14 jours après sa demande. Le remboursement part de Stripe.' : 'Une relance part toute seule 3 jours après le paiement.'}</p></section>{cote()}{d.statut !== 'remboursee' && !d.retractation_at && inviter}</>
 
   const reponses = <dl className="re-q">{([...(r.creation ? [] : [['Titre actuel', r.titre], ['Description actuelle', r.description || 'Aucune']] as const), ['Où il est', r.lieu], ['Pièces et lits', r.couchages], ['Arrivée', r.arrivee], [r.creation ? 'Voyageurs qu’il aimerait accueillir' : 'Voyageurs', r.voyageurs], [r.creation ? 'Règles qu’il veut poser' : 'Règles affichées', r.regles || 'Pas données'], [r.creation ? 'Équipements sur place' : 'Équipements oubliés', equipementsOublies(r).join(', ') || 'Aucun']] as const).map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="re-t">{v}</dd></div>)}</dl>
   if (!b) return <>
-    <section className="hh-c w3"><p className="hh-lab">{tete}</p><h2 style={{ marginTop: 6 }}>À préparer avec Claude</h2>{suivi}<p className="re-t" style={{ marginTop: 8 }}>1. Télécharge les photos numérotées. 2. Copie la consigne. 3. Colle les deux dans une conversation Claude Code sur ton site. Le brouillon arrive ici, prêt à relire.</p>
+    {suivi}
+    <section className="hh-c w3"><p className="hh-lab">{tete}</p><h2 style={{ marginTop: 6 }}>À préparer avec Claude</h2><p className="re-t" style={{ marginTop: 8 }}>1. Télécharge les photos numérotées. 2. Copie la consigne. 3. Colle les deux dans une conversation Claude Code sur ton site. Le brouillon arrive ici, prêt à relire.</p>
       <div className="hh-chips"><button className="hh-cta g" onClick={() => telechargerPlanches(d.numero, d.urls).catch(() => toast.error('Les photos ne se téléchargent pas. Recharge la page et réessaie.'))}><DownloadSimple size={15} />Photos numérotées</button><button className="hh-cta l" onClick={() => copier(`Prépare la ${d.creation ? 'création' : 'refonte'} n° ${d.numero}. Suis docs/claude/refonte-annonce.md, partie « Préparer une commande ». Les photos numérotées sont jointes.`, 'Consigne')}><Copy size={15} />Copier la consigne</button></div>
       <h2 style={{ marginTop: 26 }}>Ses réponses</h2>{reponses}</section>{cote()}{inviter}</>
 
@@ -147,9 +166,9 @@ function Commande({ d, faire, confirm, occupe, jour }: { d: Detail; faire: Faire
     regles: b.regles.length ? b.regles.map((g, i) => <label key={i}><span>Avant : {g.avant}</span><input type="text" value={g.apres} onChange={e => changer({ regles: b.regles.map((y, j) => (j === i ? { ...y, apres: e.target.value } : y)) }, 'regles')} /></label>) : <p className="re-t">Aucune règle à corriger. Relis quand même ce que le client a collé.</p>,
   }
   return <>
+    {suivi}
     <section className="hh-c w3">
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 22px', alignItems: 'center', marginBottom: 12 }}><div><p className="hh-lab">{tete}</p><h2>{d.prenom}</h2></div><div className="re-note">{r.creation ? <em>{note}<span className="re-s"> / 100</span></em> : <>{n.avant.score} <em>→ {note}</em></>} {note !== n.apres.score && <span className="re-s" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>{n.apres.score} quand tout est coché</span>}</div></div>
-      <div style={{ margin: '0 0 14px' }}>{suivi}</div>
       {CHANGEMENTS.map(c => <div className="re-c" key={c}><div className="re-l"><button className="re-k" role="checkbox" aria-checked={!!coches[c]} aria-label={`${NOMS[c]} relu`} onClick={() => { setCoches({ ...coches, [c]: !coches[c] }); setModifie(true) }}>{coches[c] && <Check size={14} weight="bold" />}</button><b>{NOMS[c]}</b><span className="d">{!(r.creation && ['titre', 'description', 'photos', 'legendes'].includes(c)) && <span className="re-s" style={{ display: 'block' }}>{AV[c][0]}</span>}{AV[c][1]}</span><span className="p" style={n.points[c] ? undefined : { color: 'var(--text-3)', fontWeight: 400 }}>{n.points[c] ? `${n.points[c] > 0 ? '+' : ''}${n.points[c]}` : c === 'regles' ? 'hors note' : '0'}</span><button className="re-i" aria-label={`Modifier : ${NOMS[c]}`} aria-expanded={ouvert === c} onClick={() => setOuvert(ouvert === c ? null : c)}><PencilSimple size={15} /></button></div>{ouvert === c && <div className="re-ed">{editeur[c]}</div>}</div>)}
       <div className="re-mot"><label className="re-s" htmlFor="re-mot">Ton mot au client (obligatoire, jamais rempli par l’IA)</label><textarea id="re-mot" style={{ marginTop: 8 }} value={mot} maxLength={1500} onChange={e => { setMot(e.target.value); setModifie(true) }} placeholder="Ce que tu changerais en premier chez lui, et pourquoi." /></div>
       <details style={{ marginTop: 18 }}><summary className="re-t" style={{ cursor: 'pointer' }}>Relire ses réponses</summary>{reponses}</details>

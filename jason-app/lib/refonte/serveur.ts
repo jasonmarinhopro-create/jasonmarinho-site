@@ -10,6 +10,7 @@ import { sendAdminEmail } from '@/lib/email/admin'
 import { logger } from '@/lib/logger'
 import { addDaysIso, parisToday } from '@/lib/stripe/deposit-window'
 import { commandeEmail, enLigneEmail, invitationEmail, livraisonEmail, pointEmail, relanceEmail, remboursementEmail, renonciationEmail } from './emails'
+import { changerSuivi, ETAPES_CLIENT, lireParrainage, lireSuivi, type Changement, type Suivi } from './suivi'
 import { A_CREER, blocages, CONSERVATION_JOURS, euros, jourDuPoint, jourLong, limiteLivraison, limiteRetractation, lireBrouillon, lireLien, lirePhotos, lireReponses, offre, peutRenoncer, PHOTOS_MAX, PHOTOS_MIN, type Statut, type Tarif } from './regles'
 
 const log = logger('refonte')
@@ -247,6 +248,47 @@ export async function envoyerInvitation(id: string, brut: string): Promise<Res> 
   if (error) log.warn('date d’invitation non notée', { numero: r.numero, err: error.message })
   return { ok: true }
 }
+/** Suivi des clients, par commande. Lu à part : les pages marchent même sans la migration 258. */
+export async function suivis(ids: string[]): Promise<Map<string, Suivi>> {
+  const m = new Map<string, Suivi>()
+  if (!ids.length) return m
+  const { data, error } = await getServiceClient().from('refontes_clients').select('refonte_id, suivi').in('refonte_id', ids)
+  if (error) log.warn('suivi illisible', { err: error.message })
+  for (const x of data ?? []) m.set(x.refonte_id as string, lireSuivi(x.suivi))
+  return m
+}
+async function suivre(r: Refonte, c: Changement, qui: 'client' | 'jason'): Promise<Res> {
+  const db = getServiceClient(), { data, error } = await db.from('refontes_clients').select('suivi').eq('refonte_id', r.id).maybeSingle()
+  if (error || !data) return RATE
+  const s = changerSuivi(lireSuivi(data.suivi), c, qui, new Date().toISOString(), randomBytes(6).toString('hex'))
+  if ('erreur' in s) return { error: s.erreur }
+  const { error: e2 } = await db.from('refontes_clients').update({ suivi: s }).eq('refonte_id', r.id)
+  return e2 ? RATE : { ok: true }
+}
+export async function suivreJason(id: string, c: Changement): Promise<Res> {
+  const r = await parId(id)
+  return r?.paye_at ? suivre(r, c, 'jason') : { error: 'Commande inconnue.' }
+}
+/** Le client coche une étape ou écrit une demande depuis sa page */
+export async function suivreClient(jeton: string, c: Changement): Promise<Res> {
+  const r = await parJeton(jeton)
+  if (!r?.paye_at || r.statut === 'remboursee' || r.retractation_at) return { error: 'Cette commande est fermée. Écris à contact@guidhote.fr.' }
+  if (c.type === 'etape' && !c.fait) return { error: 'Écris-moi si tu t’es trompé.' }
+  const res = await suivre(r, c, 'client')
+  if ('ok' in res) await prevenir(r, c.type === 'demande' ? 'Nouvelle demande d’un client' : ETAPES_CLIENT[(c as { cle: keyof typeof ETAPES_CLIENT }).cle], c.type === 'demande' ? 'Le client t’a écrit depuis sa page de commande. Lis sa demande dans l’admin.' : 'Le client vient de le cocher sur sa page de commande.')
+  return res
+}
+/** Lien de parrainage Airbnb de Jason : privé, lu seulement par l'admin */
+export async function lienParrainage(): Promise<string | null> {
+  const { data, error } = await getServiceClient().from('refontes_reglages').select('lien_parrainage').eq('id', true).maybeSingle()
+  return error ? null : lireParrainage(data?.lien_parrainage)
+}
+export async function enregistrerParrainage(brut: string): Promise<Res> {
+  const lien = lireParrainage(brut)
+  if (brut.trim() && !lien) return { error: 'Colle ton lien Airbnb complet : il commence par « https://www.airbnb.fr/ ».' }
+  const { error } = await getServiceClient().from('refontes_reglages').update({ lien_parrainage: lien }).eq('id', true)
+  return error ? RATE : { ok: true }
+}
 export async function envoyerPoint(id: string, texte: string): Promise<Res> {
   const r = await parId(id), point = texte.trim().slice(0, 3000)
   if (!r || r.statut !== 'livree' || r.point_at || r.retractation_at) return { error: 'Le point est déjà parti ou la commande n’est pas livrée.' }
@@ -295,7 +337,11 @@ export async function tachesRefontes(now = new Date()): Promise<{ relances: numb
       if (!r.photos_supprimees_at && jour > addDaysIso(fin, CONSERVATION_JOURS)) {
         const { data: f, error: e1 } = await db.storage.from(BUCKET).list(r.id, { limit: 500 })
         const { error } = e1 || !f?.length ? { error: e1 } : await db.storage.from(BUCKET).remove(f.map(x => `${r.id}/${x.name}`))
-        if (!error) { await db.from('refontes').update({ photos_supprimees_at: now.toISOString() }).eq('id', r.id); out.purges++ }
+        if (!error) {
+          await db.from('refontes').update({ photos_supprimees_at: now.toISOString() }).eq('id', r.id)
+          await db.from('refontes_clients').update({ suivi: {} }).eq('refonte_id', r.id)
+          out.purges++
+        }
       }
     }
     if (r.statut === 'remboursee') continue

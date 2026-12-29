@@ -3,6 +3,7 @@
 import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { getClientIp, rateLimit } from '@/lib/security/rate-limit'
+import type { EtapeClient } from '@/lib/refonte/suivi'
 import * as S from '@/lib/refonte/serveur'
 
 const TROP = { error: 'Trop d’essais. Attends quelques minutes puis réessaie.' }
@@ -25,6 +26,12 @@ export async function envoyerReponses(jeton: string, reponses: unknown, photos: 
 export async function feuVert(jeton: string) {
   if (!(await passe('feu-vert', 10))) return TROP
   const r = await S.donnerFeuVert(String(jeton))
+  if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
+  return r
+}
+export async function suivreCommande(jeton: string, c: { type: 'etape'; cle: EtapeClient } | { type: 'demande'; texte: string }) {
+  if (!(await passe('suivi', 15))) return TROP
+  const r = await S.suivreClient(String(jeton), c.type === 'demande' ? { type: 'demande', texte: String(c.texte ?? '') } : { type: 'etape', cle: c.cle, fait: true })
   if ('ok' in r) revalidatePath(`/refonte/${jeton}`)
   return r
 }

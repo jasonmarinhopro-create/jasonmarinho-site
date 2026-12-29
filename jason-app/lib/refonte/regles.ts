@@ -32,7 +32,7 @@ export function lireLien(v: unknown): string | null {
   return m ? `https://www.airbnb.fr/rooms/${m[1]}` : null
 }
 
-/** Page publique d'Airbnb pour devenir hôte. Jamais le lien de parrainage de Jason : réservé par Airbnb à un usage personnel et non commercial (aide 3857) */
+/** Page publique d'Airbnb pour devenir hôte. Le lien de parrainage de Jason, privé, le remplace dans son message s'il le choisit (suivi.ts) */
 export const AIRBNB_HOTE = 'https://www.airbnb.fr/host/homes'
 
 /** Message que Jason relit puis envoie au client : son compte Airbnb, puis l'invitation comme co-hôte */
