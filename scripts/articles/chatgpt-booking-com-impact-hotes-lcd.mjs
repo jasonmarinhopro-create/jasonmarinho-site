@@ -10,7 +10,7 @@ export default {
   "modified": "2026-12-29",
   "categorySlug": "visibilite",
   "readTime": 4,
-  "lead": "Booking.com a son application dans ChatGPT depuis octobre 2025. On lit partout que tes voyageurs réservent déjà comme ça, et qu'il faut vite « optimiser pour l'IA ». En France, on n'en est pas là. Voici ce qui est confirmé, ce que personne ne sait, et ce qui vaut vraiment ton temps.",
+  "lead": "Booking.com a son application dans ChatGPT depuis octobre 2025. On lit partout que tes voyageurs réservent déjà comme ça, et qu'il faut vite « optimiser pour l'IA ». En France, rien ne le confirme. Voici ce qui est confirmé, ce que personne ne sait, et ce qui vaut vraiment ton temps.",
   "sections": [
     {
       "h2": "Peut-on réserver sur Booking.com depuis ChatGPT en France ?",
