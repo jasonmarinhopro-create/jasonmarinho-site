@@ -8,6 +8,7 @@ import { canResumePayment, founderSeatFilter, tierFor } from './founder-seats'
 import { checkoutCustomer } from '@/lib/stripe/customer'
 import { METIERS, type ProKind } from './metiers'
 import { remiseFilleul } from '@/lib/parrainage/serveur'
+import { PAGE_ABONNEMENT } from '@/lib/stripe/page-paiement'
 
 // Reprendre un paiement abandonné (14/10/2026, Jason : « une personne qui a
 // tout rempli, arrive au paiement et quitte : s'il revient, a-t-il un endroit
@@ -101,12 +102,13 @@ export async function resumeProCheckout(kind: ProKind, adminTargetId?: string): 
     // Double clic ou deux onglets : la même page de paiement (clé d'idempotence d'une minute)
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
+      ...PAGE_ABONNEMENT,
       ...client,
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${back}${preview ? '&' : ''}paid=1`,
       cancel_url: `${back}${preview ? '&' : ''}canceled=1`,
       locale: 'fr',
-      ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
+      ...(coupon ? { discounts: [{ coupon }] } : {}),
       metadata,
       subscription_data: { metadata },
     }, { idempotencyKey: `paiement-pro-${fiche.id}-${priceId}${coupon ? '-' + coupon : ''}-${Math.floor(Date.now() / 60_000)}` })

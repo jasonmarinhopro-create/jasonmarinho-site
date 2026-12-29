@@ -10,6 +10,7 @@ import { logger } from '@/lib/logger'
 import { normaliserTelephone, nettoyerSiret, siretCleValide, verifierSiret, MESSAGES_SIRET } from './identite'
 import { FOUNDER_QUOTA, founderSeatFilter } from './founder-seats'
 import { METIERS, type ProKind } from './metiers'
+import { PAGE_ABONNEMENT } from '@/lib/stripe/page-paiement'
 
 const log = logger('pros/offre-serveur')
 
@@ -209,12 +210,12 @@ export async function creerFicheAvecOffre(o: {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
+      ...PAGE_ABONNEMENT,
       ...(await checkoutCustomer({ email: o.user.email ?? undefined, userId: o.user.id })),
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `https://app.guidhote.fr${m.espace}?paid=1`,
       cancel_url: `https://app.guidhote.fr${m.espace}?canceled=1`,
       locale: 'fr',
-      allow_promotion_codes: true,
       metadata: meta,
       subscription_data: { metadata: meta },
     })
