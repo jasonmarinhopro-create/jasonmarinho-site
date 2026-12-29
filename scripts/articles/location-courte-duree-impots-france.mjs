@@ -131,7 +131,7 @@ export default {
         {
           "type": "ul",
           "items": [
-            "<b>Ton numéro SIRET.</b> L'inscription est gratuite, sur le guichet des formalités des entreprises, dans les 15 jours qui suivent ta première location. Tu le reportes sur ta déclaration.",
+            "<b>Ton numéro SIRET.</b> L'inscription est gratuite, sur le guichet des formalités des entreprises, dans les 15 jours qui suivent ta première location. Tu le reportes sur ta déclaration (source : <a href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F32744\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">Service Public, démarches du loueur en meublé</a>).",
             "<b>Ton numéro d'enregistrement.</b> Il est à part des impôts, mais tu en as besoin pour louer. Vois <a href=\"/blog/declarer-activite-location-courte-duree-france-demarches\" style=\"color:var(--g);font-weight:500\">toutes les démarches</a>.",
             "<b>Ton carnet de recettes.</b> Note chaque encaissement : la date, le voyageur et le montant. Un simple tableau suffit.",
             "<b>Ton plafond.</b> Si tu as commencé en cours d'année, il se calcule selon le nombre de jours, sauf pour une activité saisonnière. Exemple : non classé, début le 1er juillet 2026, soit 184 jours : 15 000 € x 184 / 365, donc environ 7 560 €."
@@ -139,7 +139,7 @@ export default {
         },
         {
           "type": "p",
-          "text": "Tu as un crédit ou de gros travaux ? Compare quand même avec le réel avant de choisir : c'est souvent là qu'il devient intéressant (source : <a href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F32744\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--g)\">Service Public, démarches du loueur en meublé</a>)."
+          "text": "Tu as un crédit ou de gros travaux ? Compare quand même avec le réel avant de choisir : c'est souvent là qu'il devient intéressant."
         }
       ]
     },
