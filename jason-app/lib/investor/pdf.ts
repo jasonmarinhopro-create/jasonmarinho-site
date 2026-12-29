@@ -17,9 +17,9 @@ const eur = (n: number) => `${n < 0 ? '- ' : ''}${Math.abs(Math.round(n)).toStri
 
 export interface OptionsPdf { porteur: string; financement: boolean; jour?: Date }
 
-export function construirePdf(b: Bien, s: Situation | null, m: Marche | null, o: OptionsPdf): jsPDF | null {
+export function construirePdf(bien: Bien, s: Situation | null, m: Marche | null, o: OptionsPdf): jsPDF | null {
   // Sans le financement : l'apport n'apparaît pas et le prêt couvre tout le projet
-  const sit = o.financement ? s : null
+  const sit = o.financement ? s : null, b: Bien = sit ? bien : { ...bien, pret: null }
   const r = revenus(b, sit, m), f = financer(b, sit, m)
   if (!r) return null
   const bas = revenus(b, sit, m, 'prudent')!, haut = revenus(b, sit, m, 'bon')!

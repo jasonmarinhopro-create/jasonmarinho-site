@@ -83,8 +83,8 @@ export function FenetreBien({ b, repris: r = null, onClose, onFait }: { b: Bien 
     if (!lire(f.prix)) { setErr('Indique le prix demandé.'); return }
     if (!lire(f.surface)) { setErr('Indique la surface : elle sert à comparer le prix et le loyer.'); return }
     start(async () => {
-      const r = await enregistrerBien({ id: b?.id, nom: f.nom.trim() || `${f.type === 'maison' ? 'Maison' : f.chambres ? `T${Number(f.chambres) + 1}` : 'Studio'} à ${ville}`, code_insee: insee, type: f.type, chambres: Number(f.chambres), surface: lire(f.surface), dpe: f.dpe || null, prix: lire(f.prix) ?? 0, travaux: lire(f.travaux) ?? 0, charges: lire(f.charges), loyer_lld: lire(f.loyer), prix_nuit: lire(f.nuit), nuits_an: b?.nuits_an ?? null })
-      if (r.error) setErr(r.error); else onFait()
+      const res = await enregistrerBien({ id: b?.id, nom: f.nom.trim() || `${f.type === 'maison' ? 'Maison' : f.chambres ? `T${Number(f.chambres) + 1}` : 'Studio'} à ${ville}`, code_insee: insee, type: f.type, chambres: Number(f.chambres), surface: lire(f.surface), dpe: f.dpe || null, prix: lire(f.prix) ?? 0, travaux: lire(f.travaux) ?? 0, charges: lire(f.charges), loyer_lld: lire(f.loyer), prix_nuit: lire(f.nuit), nuits_an: b?.nuits_an ?? null, pret: r?.pret ?? null })
+      if (res.error) setErr(res.error); else onFait()
     })
   }
   const retirer = async () => {
@@ -105,6 +105,7 @@ export function FenetreBien({ b, repris: r = null, onClose, onFait }: { b: Bien 
           <Ligne Icon={Wrench} label="Travaux et meubles" unite="€"><Nombre v={f.travaux} set={set('travaux')} placeholder="Rien" /></Ligne>
           <Ligne Icon={Wallet} label="Charges par mois" unite="€"><Nombre v={f.charges} set={set('charges')} placeholder="Voir dessous" /></Ligne>
           <p className="iv-p w" style={{ margin: 0 }}>Charges : copropriété, taxe foncière, assurance, énergie et internet, ramenés au mois.</p>
+          {r && <p className="iv-n w">Prêt repris de ta simulation : {r.pret.apport.toLocaleString('fr-FR')} € d’apport, {r.pret.duree} ans à {ecrire(r.pret.taux)} %. Tu pourras le changer en ajoutant ta situation.</p>}
           <EnPlus t="Préciser le nom et les loyers" ouvert={!!b}>
             <Ligne Icon={PencilSimple} label="Nom" large><input value={f.nom} onChange={e => set('nom')(e.target.value)} maxLength={80} placeholder="T2 rue des Lilas" /></Ligne>
             <Ligne Icon={Moon} label="Prix par nuit" unite="€"><Nombre v={f.nuit} set={set('nuit')} placeholder="Moyenne connue" /></Ligne>

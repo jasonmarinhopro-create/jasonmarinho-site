@@ -30,7 +30,11 @@ export interface Bien {
   prix: number; travaux: number; charges: number | null
   prix_nuit: number | null; nuits_an: number | null; loyer_lld: number | null
   points: Points; vise: boolean; logement_id: string | null
+  /** Prêt essayé sur guidhote.fr, utilisé tant que la situation n'est pas remplie */
+  pret?: PretEssaye | null
 }
+
+export interface PretEssaye { apport: number; duree: number; taux: number }
 
 export interface Marche {
   insee: string; nom: string; dep: string
@@ -81,11 +85,14 @@ export function ecartPrix(b: Pick<Bien, 'type' | 'prix' | 'surface'>, m: Marche 
   return { auM2: Math.round(auM2), marche: m.prixM2, pct: Math.round((auM2 / m.prixM2 - 1) * 100) }
 }
 
+/** Taux et durée retenus : la situation d'abord, sinon le prêt essayé sur le site */
+export const pretRetenu = (b: Bien, s: Situation | null) => ({ taux: (s ? s.taux : b.pret?.taux) ?? REGLES.taux, duree: (s ? s.duree : b.pret?.duree) ?? REGLES.dureeMax })
+
 export function financer(b: Bien, s: Situation | null, m: Marche | null) {
   const frais = b.prix * REGLES.frais, total = b.prix + frais + b.travaux
-  const apport = s ? Math.min(total, Math.max(0, s.epargne - s.a_garder)) : 0
+  const apport = Math.min(total, Math.max(0, s ? s.epargne - s.a_garder : b.pret?.apport ?? 0)), p = pretRetenu(b, s)
   const pret = total - apport
-  const mens = mensualite(pret, s?.taux ?? REGLES.taux, s?.duree ?? REGLES.dureeMax)
+  const mens = mensualite(pret, p.taux, p.duree)
   const lld = b.loyer_lld ?? loyerMarche(b, m)
   const revenus = s ? s.revenus + (lld ?? 0) * REGLES.partLoyer : 0
   return {

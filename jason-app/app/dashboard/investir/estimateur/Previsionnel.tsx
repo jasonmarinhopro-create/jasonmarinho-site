@@ -18,7 +18,8 @@ export default function Previsionnel({ situation, biens, indisponible }: { situa
     <Bloc t="Dans le PDF"><div style={{ marginTop: 8 }}>{[['Le coût complet', 'Prix, frais d’achat, travaux et prêt'], ['Les loyers et les frais', 'Mois par mois, année prudente ou bonne'], ['Le plan B', 'Ce que donne une location à l’année']].map(l => <div key={l[0]} className="iv-r"><span>{l[0]}<small>{l[1]}</small></span></div>)}</div></Bloc>
   </div>{fenetre}</Cadre>
 
-  const { bien: b, marche: m } = x, s = fin ? situation : null, r = revenus(b, s, m), f = financer(b, s, m)
+  // Sans situation affichée, le prévisionnel suppose tout emprunté, même si le bien vient du site
+  const { marche: m } = x, s = fin ? situation : null, b = s ? x.bien : { ...x.bien, pret: null }, r = revenus(b, s, m), f = financer(b, s, m)
   const telecharger = async () => {
     setErr(null); setAttente(true)
     try {
