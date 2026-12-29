@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,6 +182,12 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
+        "name": "Revenus",
+        "item": "https://guidhote.fr/blog/categorie/revenus"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "Budget annuel d'un hôte LCD : la grille de coûts complète pour anticiper",
         "item": "https://guidhote.fr/blog/budget-annuel-hote-lcd-grille-couts"
       }
@@ -216,46 +222,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   }
 ]
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Quels sont les postes de dépenses principaux d'un hôte LCD sur une année ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Les 6 postes principaux par ordre de poids : 1) Charges de copropriété et taxes (15-25% des revenus bruts), 2) Ménage et blanchisserie (12-20%), 3) Commissions plateformes Airbnb/Booking (15-20%), 4) Consommables et remplacement équipements (3-8%), 5) Assurance spécifique LCD (1-3%), 6) Comptabilité et frais administratifs (1-2%). La marge nette moyenne d'un hôte bien structuré oscille entre 40 et 60% des revenus bruts."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment construire un budget prévisionnel fiable pour une activité LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Méthode en 3 étapes : 1) Estimer les revenus bruts via Airdna ou des benchmarks locaux (taux d'occupation × tarif moyen × 365), 2) Appliquer les pourcentages de charges par poste selon votre structure (charges fixes vs variables), 3) Simuler 3 scénarios, optimiste, réaliste, pessimiste, avec -20% et -35% sur les revenus estimés. Le seuil de rentabilité (point mort) doit être atteint dans le scénario pessimiste pour valider le projet."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quel est le coût réel d'une rotation ménage en location courte durée ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le coût complet d'une rotation inclut : ménage professionnel (45-120€ selon la taille), blanchisserie externalisée (15-40€), consommables consommés (5-15€ de café, produits hygiène, papier), et temps de coordination (0 si conciergerie, 30-60 min si géré seul). Le coût total réel d'une rotation est souvent de 70-175€ pour un T2, soit 10-25% du prix moyen d'une nuitée, un poste à ne jamais sous-estimer."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment réduire ses charges fixes en LCD sans impacter la qualité de service ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Les leviers efficaces : négocier un contrat annuel avec son prestataire ménage (réduction de 10-15% vs tarif à la vacation), acheter les consommables en gros (Amazon Business, Metro), grouper la blanchisserie avec d'autres hôtes locaux pour négocier des tarifs de volume, et optimiser les abonnements (un seul PMS au lieu de plusieurs outils séparés). La digitalisation des process (messagerie automatique, check-in autonome) réduit aussi le temps personnel non facturé."
-      }
-    }
-  ]
-}
-</script>
 <script defer src="/nav.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
@@ -267,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Revenus</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/revenus">Revenus</a></div><!-- FIL:END -->
     <h1 class="art-title">Budget annuel d'un hôte LCD : la grille de coûts complète pour anticiper</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 7 min de lecture</span>
@@ -290,6 +253,9 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <h2 class="art-h2">2. Les coûts variables liés aux séjours</h2>
 <p class="art-p">Ces coûts augmentent avec ton nombre de nuits louées. Ils représentent 30-45 % du total selon ton taux d'occupation.</p>
 <ul class="art-ul"><li>Ménage (main-d'œuvre + produits) : 25-50 € par séjour, soit 600-2 400 €/an</li><li>Linge (rachat, nettoyage, location) : 200-1 000 €/an</li><li>Consommables (savon, papier, café, sel/poivre) : 100-300 €/an</li><li>Énergie variable (chauffage, clim) : 300-1 500 €/an</li><li>Provisions casse / dégâts (5 % du CA) : variable selon ton CA</li><li>Commissions plateformes (3-15 % du CA) : variable</li></ul>
+<!-- A-LIRE:START -->
+<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/saisonnalite-tarif-region-france-lcd-2026" style="color:var(--g);font-weight:500">Saisonnalité LCD par région française : la grille tarifaire 2026</a></p>
+<!-- A-LIRE:END -->
 <h2 class="art-h2">3. Les investissements et amortissements</h2>
 <p class="art-p">Trop d'hôtes oublient ces coûts en pensant rentabilité. Ils plombent pourtant la marge réelle.</p>
 <ul class="art-ul"><li>Mobilier amortissement (sur 7 ans) : 4 000-12 000 € initial = 570-1 700 €/an</li><li>Décoration et home staging : 200-600 €/an pour rester à jour</li><li>Petit électroménager (machines à café, aspirateurs) renouvellement : 150-400 €/an</li><li>Entretien préventif (peinture, joints, plomberie) : 300-1 200 €/an</li><li>Photographie pro tous les 2-3 ans : 100-200 €/an amorti</li></ul>
@@ -353,6 +319,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <div class="rel-grid">
       <a href="/blog/point-mort-lcd-calcul-rentabilite-hote" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Calculer son point mort LCD</p></div></a><a href="/blog/location-courte-duree-impots-france" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Fiscalité</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">LCD et impôts en France</p></div></a><a href="/blog/frais-menage-airbnb-combien-facturer-2026" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Frais de ménage Airbnb 2026</p></div></a>
     </div>
+<!-- SUITE:START --><style>.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.art-suite a{display:block;border:1px solid var(--bd,#E3E8E0);background:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--td,#0F1A0D);font-size:16px;line-height:1.4}.art-suite a:hover{border-color:var(--g,#004C3F)}.art-suite small{display:block;font-size:13.5px;color:var(--tl,#4A5A47);margin-bottom:4px}.art-suite .v{text-align:right}.art-suite .t{grid-column:1/-1;text-align:center;font-weight:600;color:var(--g,#004C3F)}.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}@media(max-width:640px){.art-suite{grid-template-columns:minmax(0,1fr)}.art-suite .v{text-align:left}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a href="/blog/airdna-mode-emploi-hote-lcd-debutant"><small>Article précédent</small>AirDNA mode d'emploi : utiliser les data marché pour optimiser ton tarif LCD</a><a class="v" href="/blog/diversifier-revenus-lcd-au-dela-nuitees"><small>Article suivant</small>Diversifier ses revenus LCD : 7 sources au-delà du tarif nuitée</a><a class="t" href="/blog/categorie/revenus">Tous les articles « Revenus »</a></div><!-- SUITE:END -->
   </div>
 </section>
 

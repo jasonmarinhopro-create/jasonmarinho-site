@@ -1,6 +1,5 @@
-// Page /blog. Proposition du 29/12/2026, même style que « Tous les conseils » (page-conseils.mjs).
-// PAS ENCORE EN LIGNE : rebuild-blog.mjs ne l'appelle pas tant que Jason n'a pas dit oui.
-// Aperçu : node scripts/apercu-blog.mjs <dossier de sortie>
+// Page /blog et pages de sujet /blog/categorie/<sujet> (29/12/2026), même style que « Tous les conseils »
+// (page-conseils.mjs). Appelées par rebuild-blog.mjs : ne jamais modifier le HTML à la main.
 //
 // Les articles restent TOUS dans le HTML (grille « Tous les articles ») : Google les lit, seul l'affichage est limité.
 import { CSS as BASE, PHOTOS } from './page-conseils.mjs'
@@ -47,7 +46,7 @@ const SUJETS = [
   ['experience', 'star', 'Tes voyageurs', 'Accueil, équipements, imprévus.', [
     ['obtenir-avis-5-etoiles-airbnb', 'Obtenir plus d’avis 5 étoiles'],
     ['livret-accueil-digital-creer-location-courte-duree', 'Créer ton livret d’accueil'],
-    ['galeres-location-courte-duree-comment-gerer-urgence', 'Gérer les galères les plus fréquentes']]],
+    ['arnaques-airbnb-2026-classement-types-arnaques-hotes', 'Reconnaître les arnaques']]],
   ['fiscalite', 'receipt', 'Tes impôts', 'Déclarer sans te tromper.', [
     ['location-courte-duree-impots-france', 'Ce que tout hôte doit savoir'],
     ['lmnp-2027-meuble-tourisme-5-changements-amortissement-reel', 'Ce qui change en 2027'],
@@ -58,7 +57,7 @@ const SUJETS = [
     ['droits-voisins-lcd-copropriete-litiges', 'Éviter les conflits de copropriété']]],
   ['automatisation', 'lightning', 'Gagner du temps', 'Messages, arrivées, calendriers.', [
     ['messages-airbnb-automatiser', 'Les 5 messages à automatiser'],
-    ['check-in-location-courte-duree-boite-a-cles-serrure-connectee', 'Accueil, boîte à clés ou serrure connectée'],
+    ['serrure-connectee-igloohome-nuki-comparatif-2026', 'Comparer les serrures connectées'],
     ['gerer-lcd-distance-7-piliers-hote-absent', 'Gérer ton logement à distance']]],
   ['conciergerie', 'key', 'Conciergerie', 'La choisir, ou créer la tienne.', [
     ['conciergerie-airbnb-faire-appel-choisir', 'Bien choisir une conciergerie'],
@@ -81,6 +80,7 @@ const CSS = BASE + `
 .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.ar{text-decoration:none;color:var(--td);display:block}.ar[hidden]{display:none}.ar img{display:block;width:100%;height:auto;aspect-ratio:600/315;object-fit:cover;border-radius:14px;background:#E8F1EC}.ar small{display:block;font-size:13.5px;color:var(--tl);margin:12px 0 4px}.ar h3{font:500 16.5px/1.4 'Outfit','Outfit Fallback',sans-serif}.ar p{display:none}.ar:hover h3{color:var(--g)}
 .pl{text-align:center;margin-top:34px}.pl button{border:1px solid var(--g);background:#fff;color:var(--g);font:600 15.5px 'Outfit','Outfit Fallback',sans-serif;border-radius:12px;min-height:50px;padding:0 26px;cursor:pointer}.pl[hidden],.vide[hidden]{display:none}.vide{font-size:16px;color:var(--tl)}
 .nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}.nl .ti2{margin:0}.nl .rech{max-width:none}.nl #brevo-msg{font-size:14px;color:var(--y);margin-top:10px}.nl .pt{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:10px}
+.aut{display:block;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:20px;text-decoration:none;color:var(--td)}.aut:hover{border-color:var(--g)}.aut i{font-size:24px;color:var(--g)}.aut b{display:block;font-weight:500;font-size:17px;margin:10px 0 3px}.aut small{font-size:14.5px;line-height:1.45;color:var(--tl)}
 body.cherche main>section:not(#tous){display:none}
 @media(max-width:1100px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.su,.dr,.nl{grid-template-columns:minmax(0,1fr)}.dr{gap:26px}.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.c4{grid-template-columns:minmax(0,1fr)}.saut.s8{grid-template-columns:repeat(2,minmax(0,1fr))}.sj{padding:22px 20px 10px}.gr{grid-template-columns:minmax(0,1fr);gap:0}.ar{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;border-top:1px solid var(--bd);padding:14px 0}.ar img{grid-row:1/3;height:70px;aspect-ratio:auto}.ar small{margin:0 0 3px}.fi{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.fi a{flex:none}}`
 
@@ -122,7 +122,42 @@ const JS = `
   });
 })();`
 
-export function pageBlog({ articles, categories, photo, esc, tete = '' }) {
+const SITE = 'https://guidhote.fr'
+const ld = o => `<script type="application/ld+json">\n${JSON.stringify(o)}\n</script>`
+const fil = l => ({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) })
+const EDITEUR = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Guidhôte', url: SITE }
+const AUTEUR = { '@type': 'Person', name: 'Jason Marinho', url: `${SITE}/qui-suis-je` }
+
+function tete({ titre, description, url, image, donnees, esc }) {
+  return `<title>${titre}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(titre)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Guidhôte">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${image}">
+<link rel="alternate" type="application/rss+xml" title="Blog Guidhôte" href="/rss.xml">
+<link rel="icon" href="/favicon.ico?v=2026-06" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png?v=2026-06">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2026-06">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2026-06">
+<link rel="manifest" href="/manifest.json?v=2026-06">
+<meta name="theme-color" content="#004C3F">
+<link rel="stylesheet" href="/fonts/site-fonts.css?v=0e0c369807">
+<link rel="stylesheet" type="text/css" href="/fonts/phosphor-bold-subset.css?v=29999e9550">
+<link rel="stylesheet" type="text/css" href="/fonts/phosphor-regular-subset.css?v=868073a0d4">
+${ld(donnees)}`
+}
+
+export function pageBlog({ articles, categories, photo, esc }) {
   const par = new Map(articles.map(a => [a.slug, a]))
   const tri = [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
   const nb = c => articles.filter(a => a.categorySlug === c).length
@@ -131,29 +166,29 @@ export function pageBlog({ articles, categories, photo, esc, tete = '' }) {
   const liens = l => l.filter(([s]) => par.has(s)).map(([s, t]) => `<a href="/blog/${s}">${t} <i class="ph-bold ph-arrow-right"></i></a>`).join('')
   const [un, ...suite] = tri.filter(a => a.slug !== DRIING)
   const nom = a => categories[a.categorySlug].label
+  const donnees = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Blog', '@id': `${SITE}/blog`, name: 'Blog Guidhôte', url: `${SITE}/blog`, description: DESCRIPTION, inLanguage: 'fr-FR', publisher: EDITEUR, author: AUTEUR,
+      blogPost: tri.slice(0, 10).map(a => ({ '@type': 'BlogPosting', headline: a.title, url: `${SITE}/blog/${a.slug}`, datePublished: a.date, author: AUTEUR })) },
+    fil([['Accueil', '/'], ['Blog', '/blog']]) ] }
 
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${TITRE}</title>
-<meta name="description" content="${esc(DESCRIPTION)}">
-${tete}<link rel="stylesheet" href="/fonts/site-fonts.css?v=4e4cb4c62f">
-<link rel="stylesheet" type="text/css" href="/fonts/phosphor-bold-subset.css?v=29999e9550">
-<link rel="stylesheet" type="text/css" href="/fonts/phosphor-regular-subset.css?v=868073a0d4">
+${tete({ titre: TITRE, description: DESCRIPTION, url: `${SITE}/blog`, image: `${SITE}/img/partage/blog.jpg`, esc, donnees })}
 <style>
 ${CSS}
 </style>
 </head>
 <body>
 <script defer src="/nav.js"></script>
-<header class="hero"><div class="s-in"><p class="brd" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Blog</p><h1>Le blog des hôtes, <em>sans blabla</em></h1><p class="lead">Des réponses claires pour louer ton logement, soigner tes voyageurs et rester en règle.</p>
+<header class="hero"><div class="s-in"><nav class="brd" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Blog</nav><h1>Le blog des hôtes, <em>sans blabla</em></h1><p class="lead">Des réponses claires pour louer ton logement, soigner tes voyageurs et rester en règle.</p>
 <form class="rech" id="rech" role="search"><i class="ph ph-magnifying-glass"></i><input type="search" id="blog-search-input" placeholder="Ménage, caution, taxe de séjour..." aria-label="Chercher un article" autocomplete="off"><button>Chercher</button></form>
 <nav class="saut s8" aria-label="Sujets">${SUJETS.map(([c, i, t]) => `<a href="/blog/categorie/${c}"><i class="ph ph-${i}"></i><span>${t}<small>${nb(c)} articles</small></span></a>`).join('')}</nav></div></header>
 <main>
 <section class="sec cr" id="depart"><div class="s-in"><div class="ti2"><p class="eyb">Par où commencer</p><h2>Où en es-tu <em>aujourd’hui ?</em></h2></div><div class="c4">
-${DEPART.map(([ph, t, p, l]) => `<div class="dp">${img600(ph, '')}<div><h3>${t}</h3><p>${p}</p><div class="lk">${liens(l)}</div></div></div>`).join('\n')}
+${DEPART.map(([ph, t, p, l]) => `<div class="dp">${img600(ph)}<div><h3>${t}</h3><p>${p}</p><div class="lk">${liens(l)}</div></div></div>`).join('\n')}
 </div></div></section>
 <section class="sec" id="nouveaux"><div class="s-in"><div class="ti2"><p class="eyb">Nouveau</p><h2>Les derniers <em>articles</em></h2></div><div class="th"><a class="gc" href="/blog/${un.slug}">${img600(un.slug)}<div><h3>${un.title}</h3><p>${un.description}</p><span>Lire l’article <i class="ph-bold ph-arrow-right"></i></span></div></a>
 <div class="li">${suite.slice(0, 5).map(a => `<a href="/blog/${a.slug}">${img(a.slug) ? `<img src="${img(a.slug)}" alt="" loading="lazy" width="104" height="70">` : '<span class="ic"><i class="ph ph-article"></i></span>'}<div><b>${a.title}</b><small>${nom(a)} · ${a.readTime} min</small></div><i class="ph-bold ph-arrow-right"></i></a>`).join('\n')}</div></div></div></section>
@@ -174,6 +209,65 @@ ${tri.map(a => `<a class="ar" data-cat="${a.categorySlug}" href="/blog/${a.slug}
 </main>
 <script defer src="/footer.js"></script>
 <script>${JS}</script>
+<script src="/cookie-banner.js" defer></script>
+</body>
+</html>
+`
+}
+
+// Pages de sujet : [titre Google, titre de page, partie en italique, phrase, description Google]
+const PAGES = {
+  revenus: ['Revenus Airbnb : prix, saisons et réservation directe', 'Gagner plus,', 'sans brader', 'Fixer tes prix, remplir les périodes creuses et louer en direct, sans dépendre d’une seule plateforme.', 'Fixer ses prix, remplir la basse saison, facturer le ménage, louer en direct : mes articles pour mieux gagner avec ta location courte durée.'],
+  experience: ['Accueillir ses voyageurs Airbnb : avis, équipement, imprévus', 'Des voyageurs contents,', 'de l’arrivée au départ', 'Bien équiper, bien accueillir, et savoir quoi faire quand quelque chose se passe mal.', 'Avis 5 étoiles, équipement, ménage, pannes, arnaques : mes articles pour bien accueillir tes voyageurs et gérer les imprévus.'],
+  ressources: ['Outils et modèles pour hôtes Airbnb et pros du ménage', 'Outils et métiers,', 'le concret', 'Des checklists, des modèles, et des conseils pour les pros qui travaillent avec des hôtes.', 'Checklists, modèles, outils gratuits et conseils aux photographes, équipes de ménage et artisans qui travaillent avec des hôtes.'],
+  automatisation: ['Automatiser sa location Airbnb : messages, clés, calendrier', 'Gagner du temps,', 'sans perdre l’humain', 'Les messages, les arrivées et les calendriers qui tournent sans toi.', 'Messages automatiques, serrures connectées, boîte à clés, calendriers synchronisés : mes articles pour gagner du temps en location courte durée.'],
+  reglementation: ['Réglementation Airbnb : mairie, voisins, assurance', 'Louer en règle,', 'l’esprit tranquille', 'Ce que demandent la mairie, la copropriété et l’assurance, expliqué simplement.', 'Numéro d’enregistrement, copropriété, caution, assurance, sécurité : les règles de la location courte durée, expliquées simplement.'],
+  conciergerie: ['Conciergerie Airbnb : la choisir ou créer la tienne', 'Conciergerie,', 'des deux côtés', 'Pour l’hôte qui veut déléguer, et pour celui qui veut en faire son métier.', 'Choisir une conciergerie Airbnb, ou créer la tienne : tarifs, contrat, premiers mandats, équipe de ménage et logiciels.'],
+  fiscalite: ['Impôts Airbnb : LMNP, micro-BIC, TVA, taxe de séjour', 'Tes impôts,', 'sans mal de tête', 'Choisir ton régime, déclarer, collecter la taxe de séjour : les règles, avec leurs sources.', 'LMNP, micro-BIC ou réel, TVA, taxe de séjour, attestations des plateformes : mes articles pour déclarer ta location courte durée.'],
+  driing: ['Driing : louer ses vacances en direct, sans commission', 'Driing,', 'la réservation en direct', 'Je suis co-fondateur de cette plateforme : le voyageur y réserve directement avec l’hôte.', 'Driing, la plateforme de réservation en direct dont je suis co-fondateur : comment elle marche et à qui elle convient.'],
+}
+export const DESCRIPTIONS = Object.fromEntries(Object.entries(PAGES).map(([k, v]) => [k, v[4]]))
+
+/** Page d'un sujet : fil d'Ariane, trois articles pour commencer, puis tous les articles avec photo. */
+export function pageSujet({ slug, categories, articles, photo, esc }) {
+  const [titre, h1, em, phrase, description] = PAGES[slug], url = `/blog/categorie/${slug}`, nom = categories[slug].label
+  const arts = articles.filter(a => a.categorySlug === slug).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+  const sujet = SUJETS.find(s => s[0] === slug), par = new Map(arts.map(a => [a.slug, a]))
+  const img = s => PHOTOS[s] || photo(s)
+  const im = s => img(s) ? `<img src="${img(s)}" alt="" loading="lazy" width="600" height="315">` : ''
+  const debut = (sujet?.[4] || []).filter(([s]) => par.has(s))
+  const donnees = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', name: titre, url: SITE + url, description, inLanguage: 'fr-FR', isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog`, name: 'Blog Guidhôte', url: `${SITE}/blog` }, publisher: EDITEUR,
+      mainEntity: { '@type': 'ItemList', numberOfItems: arts.length, itemListElement: arts.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/blog/${a.slug}`, name: a.title })) } },
+    fil([['Accueil', '/'], ['Blog', '/blog'], [nom, url]]) ] }
+  const autres = SUJETS.filter(s => s[0] !== slug)
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+${tete({ titre, description, url: SITE + url, image: `${SITE}/couverture-jason.webp`, esc, donnees })}
+<style>
+${CSS}
+</style>
+</head>
+<body>
+<script defer src="/nav.js"></script>
+<header class="hero"><div class="s-in"><nav class="brd" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › ${nom}</nav><h1>${h1} <em>${em}</em></h1><p class="lead">${phrase}</p></div></header>
+<main>
+${debut.length ? `<section class="sec cr" id="depart"><div class="s-in"><div class="ti2"><p class="eyb">Par où commencer</p><h2>À lire <em>en premier</em></h2></div><div class="c3">
+${debut.map(([s, t]) => `<a class="gc" href="/blog/${s}">${im(s)}<div><h3>${t}</h3><p>${par.get(s).description}</p><span>Lire l’article <i class="ph-bold ph-arrow-right"></i></span></div></a>`).join('\n')}
+</div></div></section>` : ''}
+<section class="sec" id="tous"><div class="s-in"><div class="ti2"><p class="eyb">${arts.length} article${arts.length > 1 ? 's' : ''}</p><h2>Tout sur <em>ce sujet</em></h2></div>
+<div class="gr">
+${arts.map(a => `<a class="ar" href="/blog/${a.slug}">${im(a.slug)}<small>${a.readTime} min de lecture</small><h3>${a.title}</h3></a>`).join('\n')}
+</div></div></section>
+<section class="sec cr" id="autres"><div class="s-in"><div class="ti2"><p class="eyb">Le blog</p><h2>Les autres <em>sujets</em></h2></div><div class="c4">
+${autres.map(([c, i, t, p]) => `<a class="aut" href="/blog/categorie/${c}"><i class="ph ph-${i}"></i><b>${t}</b><small>${p}</small></a>`).join('\n')}
+<a class="aut" href="/blog"><i class="ph ph-article"></i><b>Tout le blog</b><small>Chercher parmi tous les articles.</small></a>
+</div></div></section>
+</main>
+<script defer src="/footer.js"></script>
 <script src="/cookie-banner.js" defer></script>
 </body>
 </html>

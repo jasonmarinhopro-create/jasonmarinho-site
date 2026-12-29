@@ -102,6 +102,11 @@ Jason : « c'est que des articles, c'est très moche ». `/blog/categorie/visibi
 
 **Corrigés le 29/12/2026 (accord de Jason)** : quatre articles donnaient des chiffres d'algorithme sans source ; réécrits à partir des pages officielles d'Airbnb, mêmes adresses, date de mise à jour affichée (champ `modified` de la source de l'article). Phrases recopiées dans une dizaine d'autres articles corrigées aussi. **Reste à revoir** : `optimiser-annonce-booking-com-2026-classement` (pourcentages sans source sur Booking), et les questions-réponses cachées des lots `scripts/inject-faq-batch-*.mjs` (« CTR de 30-60 % », etc.).
 
-## Page /blog (proposition du 29/12/2026, PAS en ligne, oui de Jason attendu)
+## Page /blog et navigation des articles (29/12/2026)
 
-`scripts/lib/page-blog.mjs`, aperçu avec `node scripts/apercu-blog.mjs <dossier>`. Même style que « Tous les conseils » : recherche en haut, « Où en es-tu ? » (4 situations), derniers articles (automatique), 8 sujets avec 3 articles choisis, Driing (« je suis co-fondateur »), grille de tous les articles avec photo et filtres, lettre. Pour la mettre en ligne : l'appeler dans `rebuildIndex()` de `rebuild-blog.mjs`, garder l'en-tête actuel (canonical, partage, données structurées, rss) via `tete`, vérifier que `/blog#categorie` marche, puis relancer `inject-mise-en-page.mjs`.
+Demande de Jason : même style que « Tous les conseils », puis « SEO irréprochable, maillage interne, toutes les pages se suivent, un bon fil d'Ariane ».
+- `scripts/lib/page-blog.mjs`, appelé par `rebuild-blog.mjs` : page `/blog` et 8 pages `/blog/categorie/<sujet>` (visibilité = `page-conseils.mjs`). HTML généré, ne jamais le modifier à la main. Articles mis en avant choisis d'après les entrées Google des 60 derniers jours (`site_visits`) : arnaques, serrures connectées, algorithme.
+- `scripts/inject-blog-navigation.mjs` (build) : fil d'Ariane visible avec le sujet, même fil dans `BreadcrumbList`, « Article précédent / suivant » dans le sujet, et `FAQPage` retirée quand les questions ne sont pas visibles sur la page (103 articles le 29/12). Ne pas relancer `inject-faq-batch-*.mjs`. Dans un article, `<div role="navigation">`, jamais `<nav>` : leur CSS met tout `<nav>` en haut de l'écran.
+- `scripts/inject-a-lire-aussi.mjs` : ne compte pas « précédent / suivant », et donne deux liens aux articles dont le texte n'en contenait aucun.
+- Bouton « Trouver un pro » de la colonne : menait à `/annuaires` (404), corrigé en `/trouver-un-pro`.
+- Indexation relevée le 27/12 : 240 adresses du blog sur 253 dans Google, 5 inconnues, 8 « autre page choisie par Google » (probablement l'ancien domaine, à revérifier fin janvier).

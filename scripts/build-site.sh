@@ -14,6 +14,8 @@ node scripts/build-trouver-un-pro.mjs
 node scripts/build-derniers-articles.mjs
 # Bloc « À lire aussi » : relie chaque nouvel article depuis ses voisins (23/11/2026)
 node scripts/inject-a-lire-aussi.mjs
+# Articles : fil d'Ariane, précédent / suivant, données Google propres (29/12/2026)
+node scripts/inject-blog-navigation.mjs
 # Données Course des formations, tirées du contenu de l'app (24/11/2026)
 node scripts/inject-course-formations.mjs
 # Liens entre formations et blog (24/11/2026)

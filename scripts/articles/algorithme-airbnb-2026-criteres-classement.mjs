@@ -1,8 +1,8 @@
 // Réécrit le 29/12/2026 à partir des pages officielles d'Airbnb (liste : docs/claude/refonte-annonce.md)
 export default {
   "slug": "algorithme-airbnb-2026-criteres-classement",
-  "title": "Algorithme Airbnb : les 4 critères de classement, selon Airbnb",
-  "seoTitle": "Algorithme Airbnb : les 4 critères, selon Airbnb",
+  "title": "Algorithme Airbnb 2026 : les 4 critères de classement, selon Airbnb",
+  "seoTitle": "Algorithme Airbnb 2026 : les 4 critères, selon Airbnb",
   "description": "Qualité, popularité, prix, emplacement : ce qu'Airbnb dit vraiment de son classement, ce que tu peux améliorer, et les idées reçues à oublier.",
   "keywords": "algorithme Airbnb, classement annonce Airbnb, référencement Airbnb, critères Airbnb, visibilité annonce Airbnb",
   "date": "2026-04-24",

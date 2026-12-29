@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,7 +182,13 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Capteurs IoT pour LCD : bruit, température, ouverture, utile ou gadget ?",
+        "name": "Automatisation",
+        "item": "https://guidhote.fr/blog/categorie/automatisation"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Capteurs IoT pour LCD : bruit, température, ouverture : utile ou gadget ?",
         "item": "https://guidhote.fr/blog/capteurs-iot-lcd-bruit-temperature-utile-ou-pas"
       }
     ]
@@ -216,46 +222,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   }
 ]
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Les capteurs de bruit en location courte durée sont-ils légaux en France ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui, à condition de ne pas enregistrer les conversations. Les capteurs homologués pour la LCD (Minut, NoiseAware, Alertify) mesurent uniquement le niveau sonore en décibels, comme un sonomètre, sans microphone ni enregistrement. Vous devez en informer les voyageurs dans la description de l'annonce et dans le règlement intérieur. Ne jamais installer de micro ou de caméra à l'intérieur du logement, c'est interdit par la loi française."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Un capteur de bruit vaut-il vraiment l'investissement pour un hôte LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le retour sur investissement est positif si vous avez déjà eu un incident de bruit ou si votre logement est en immeuble avec voisins proches. Le Minut coûte 100-130€ et se rentabilise avec un seul incident évité (dépôt de plainte voisin = litige Airbnb = risque de suspension). Pour un logement isolé ou une maison individuelle, l'urgence est moindre. Le bénéfice indirect est aussi de rassurer les propriétaires en cas de sous-location mandatée."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quels capteurs IoT sont réellement utiles en dehors du bruit ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Par utilité décroissante : 1) Détecteur de fumée connecté (obligatoire légalement, version connectée envoie une alerte sur smartphone), 2) Thermostat connecté Nest ou Tado (économies d'énergie importantes sur les logements chauffés en continu), 3) Serrure connectée (igloohome, Nuki) pour le check-in autonome et la gestion à distance, 4) Capteur de fuite d'eau (sous-estimé mais évite les dégâts catastrophiques en cas de fuite non détectée pendant un séjour)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment configurer un capteur Minut pour un logement LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Configuration recommandée : seuil d'alerte à 75-80 dB (conversation normale = 60 dB, fête = 85-95 dB), plage horaire active de 22h à 8h uniquement pour éviter les fausses alertes de journée. Le Minut envoie une notification mobile si le seuil est dépassé pendant plus de 60 secondes consécutives. Vous pouvez envoyer un message automatique via l'intégration Airbnb/Minut. Positionnement idéal : couloir ou salon, jamais dans la chambre ou la salle de bain."
-      }
-    }
-  ]
-}
-</script>
 <script defer src="/nav.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
@@ -267,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Automatisation</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/automatisation">Automatisation</a></div><!-- FIL:END -->
     <h1 class="art-title">Capteurs IoT pour LCD : bruit, température, ouverture, utile ou gadget ?</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 6 min de lecture</span>
@@ -358,6 +321,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <div class="rel-grid">
       <a href="/blog/serrure-connectee-igloohome-nuki-comparatif-2026" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Automatisation</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Serrures connectées comparées</p></div></a><a href="/blog/gerer-voyageurs-difficiles-location-courte-duree" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Expérience</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Gérer voyageurs difficiles</p></div></a><a href="/blog/outils-gerer-location-courte-duree-2025" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Automatisation</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Outils gestion LCD</p></div></a>
     </div>
+<!-- SUITE:START --><style>.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.art-suite a{display:block;border:1px solid var(--bd,#E3E8E0);background:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--td,#0F1A0D);font-size:16px;line-height:1.4}.art-suite a:hover{border-color:var(--g,#004C3F)}.art-suite small{display:block;font-size:13.5px;color:var(--tl,#4A5A47);margin-bottom:4px}.art-suite .v{text-align:right}.art-suite .t{grid-column:1/-1;text-align:center;font-weight:600;color:var(--g,#004C3F)}.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}@media(max-width:640px){.art-suite{grid-template-columns:minmax(0,1fr)}.art-suite .v{text-align:left}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a href="/blog/automatiser-caution-swikly-youka-test-terrain"><small>Article précédent</small>Automatiser sa caution LCD : SwikLy vs Youka vs solution maison</a><a class="v" href="/blog/integration-calendrier-perso-airbnb-google"><small>Article suivant</small>Intégrer ton calendrier Airbnb dans Google Calendar perso : 5 minutes</a><a class="t" href="/blog/categorie/automatisation">Tous les articles « Automatisation »</a></div><!-- SUITE:END -->
   </div>
 </section>
 

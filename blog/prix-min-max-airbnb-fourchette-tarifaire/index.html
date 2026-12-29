@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,6 +182,12 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
+        "name": "Revenus",
+        "item": "https://guidhote.fr/blog/categorie/revenus"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "Prix min / prix max Airbnb : la fourchette tarifaire qui maximise ton revenu",
         "item": "https://guidhote.fr/blog/prix-min-max-airbnb-fourchette-tarifaire"
       }
@@ -216,46 +222,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   }
 ]
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Comment définir sa fourchette de prix min-max sur Airbnb ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "La fourchette optimale : prix minimum = votre coût variable par nuit + marge minimale acceptable (ne jamais louer à perte), prix maximum = le tarif le plus élevé constaté sur des logements comparables dans votre zone lors des pics de demande. Entre les deux, les outils de tarification dynamique (PriceLabs, Beyond) ajustent automatiquement selon la demande en temps réel. Configurer le max trop bas vous fait manquer des revenus en haute demande, le min trop bas vous expose à des pertes en basse saison."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quel écart de prix entre semaine et week-end est recommandé en LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En zones urbaines à demande mixte (touristique + business) : week-end +20 à +40% vs semaine. En zones à dominante touristique (balnéaire, montagne) : le week-end peut être similaire à la semaine hors saison, mais l'écart haute/basse saison est plus important. Les outils de tarification dynamique gèrent cet écart automatiquement en analysant la demande par jour de la semaine sur votre marché spécifique, plus précis qu'une règle fixe appliquée uniformément."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment tester si son prix est optimal sur Airbnb sans perdre de réservations ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Méthode de test progressif : augmenter le tarif de 10% pendant 2 semaines en comparant le taux d'occupation avec la période précédente. Si l'occupation baisse de moins de 5%, le nouveau tarif est viable. Si l'occupation chute de plus de 10%, le prix était déjà optimisé. Cette approche itérative permet de trouver le point de tarification optimal sans sacrifier brutalement des semaines entières de revenus sur un test A/B radical."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Les tarifs spéciaux pour les séjours longs impactent-ils le classement Airbnb ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui positivement. Airbnb favorise dans son algorithme les annonces qui proposent des réductions semaine (-10% minimum) et mois (-20% minimum) car elles correspondent à des préférences de recherche actives. Ces réductions sont visibles dans les résultats et améliorent le CTR. Elles réduisent aussi votre coût de rotation (moins de ménages pour le même revenu total), ce qui améliore la marge nette malgré le tarif apparemment moins élevé."
-      }
-    }
-  ]
-}
-</script>
 <script defer src="/nav.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
@@ -267,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Revenus</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/revenus">Revenus</a></div><!-- FIL:END -->
     <h1 class="art-title">Prix min / prix max Airbnb : la fourchette tarifaire qui maximise ton revenu</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 5 min de lecture</span>
@@ -291,7 +254,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <ul class="art-ul"><li>Coûts fixes mensuels / nuits que tu vises = coût fixe par nuit (ex. 350 € / 22 nuits = 16 €)</li><li>Coût variable par nuit (ménage, consommables, commission) : ex. 25 €</li><li>Marge minimum acceptable : ex. 15 € (à toi de définir le minimum vital)</li><li>Prix min = 16 + 25 + 15 = 56 €. Sous ce tarif, tu ne loues PAS</li><li>Pour la majorité des hôtes français : prix min entre 45 et 75 € selon zone</li></ul>
 <div class="art-tip"><i class="ph ph-lightbulb"></i> <span>Si l'algo ne trouve pas de réservation à ton prix min en basse saison, c'est OK. Mieux vaut un calendrier vide qu'un calendrier rempli à perte. Profite-en pour bloquer ces nuits pour toi-même ou pour des séjours longs (workation, étudiants).</span></div>
 <!-- A-LIRE:START -->
-<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/augmenter-tarifs-lcd-2027-6-regles-revaloriser-sans-perdre-voyageurs" style="color:var(--g);font-weight:500">Augmenter tes tarifs LCD en 2027 : 6 règles pour revaloriser sans perdre tes voyageurs fidèles</a> ; <a href="/blog/prolongation-sejour-voyageur-7-regles-accepter-refuser-prix" style="color:var(--g);font-weight:500">Prolongation de séjour voyageur : 7 règles pour accepter ou refuser au bon prix</a></p>
+<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/prolongation-sejour-voyageur-7-regles-accepter-refuser-prix" style="color:var(--g);font-weight:500">Prolongation de séjour voyageur : 7 règles pour accepter ou refuser au bon prix</a> ; <a href="/blog/augmenter-tarifs-lcd-2027-6-regles-revaloriser-sans-perdre-voyageurs" style="color:var(--g);font-weight:500">Augmenter tes tarifs LCD en 2027 : 6 règles pour revaloriser sans perdre tes voyageurs fidèles</a></p>
 <!-- A-LIRE:END -->
 <h2 class="art-h2">3. Fixer le prix max</h2>
 <p class="art-p">Le prix max doit te permettre de capturer les peaks événementiels sans saboter ton classement le reste du temps.</p>
@@ -360,6 +323,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <div class="rel-grid">
       <a href="/blog/fixer-prix-minimum-airbnb-lcd" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Fixer prix minimum Airbnb</p></div></a><a href="/blog/tarification-dynamique-lcd" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Tarification dynamique</p></div></a><a href="/blog/airdna-mode-emploi-hote-lcd-debutant" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">AirDNA mode d'emploi</p></div></a>
     </div>
+<!-- SUITE:START --><style>.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.art-suite a{display:block;border:1px solid var(--bd,#E3E8E0);background:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--td,#0F1A0D);font-size:16px;line-height:1.4}.art-suite a:hover{border-color:var(--g,#004C3F)}.art-suite small{display:block;font-size:13.5px;color:var(--tl,#4A5A47);margin-bottom:4px}.art-suite .v{text-align:right}.art-suite .t{grid-column:1/-1;text-align:center;font-weight:600;color:var(--g,#004C3F)}.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}@media(max-width:640px){.art-suite{grid-template-columns:minmax(0,1fr)}.art-suite .v{text-align:left}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a href="/blog/point-mort-lcd-calcul-rentabilite-hote"><small>Article précédent</small>Calculer son point mort en location courte durée : la méthode en 4 lignes</a><a class="v" href="/blog/refacturer-degat-voyageur-airbnb-procedure"><small>Article suivant</small>Refacturer un dégât voyageur : procédure Airbnb, Booking et direct (2026)</a><a class="t" href="/blog/categorie/revenus">Tous les articles « Revenus »</a></div><!-- SUITE:END -->
   </div>
 </section>
 

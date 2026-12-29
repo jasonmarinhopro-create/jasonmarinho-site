@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,6 +182,12 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
+        "name": "Réglementation",
+        "item": "https://guidhote.fr/blog/categorie/reglementation"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "RGPD et données voyageurs : conformité hôte LCD en 2026",
         "item": "https://guidhote.fr/blog/rgpd-donnees-voyageurs-airbnb-conformite"
       }
@@ -216,46 +222,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   }
 ]
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Quelles obligations RGPD s'appliquent à un hôte LCD en France ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En tant qu'hôte LCD qui collecte des données de voyageurs (noms, emails, données de paiement, fiches de police), vous êtes soumis au RGPD si vous traitez ces données de façon organisée. Obligations clés : informer les voyageurs de la collecte et de l'usage de leurs données (mention dans le règlement ou livret), ne conserver les données que le temps nécessaire (6 mois pour les fiches police, durée légale pour les données comptables), ne pas transmettre ces données à des tiers sans consentement, et répondre aux demandes d'accès ou de suppression sous 30 jours."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Peut-on utiliser les données des voyageurs Airbnb pour leur envoyer des emails marketing ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non directement, Airbnb masque les vraies adresses email des voyageurs dans leurs communications. Utiliser des données obtenues via Airbnb pour du marketing hors plateforme sans consentement explicite viole les CGU d'Airbnb ET le RGPD. La seule voie légale : demander explicitement pendant ou après le séjour si le voyageur souhaite recevoir vos offres directes (opt-in explicite), avec une case à cocher dans votre livret digital ou un lien d'inscription dans votre email post-séjour personnalisé."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment sécuriser les données des voyageurs pour être conforme RGPD en LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Mesures pratiques : stocker les fiches de police dans un dossier protégé par mot de passe (pas dans un dossier partagé ouvert), utiliser un gestionnaire de mots de passe pour accéder aux plateformes (évite les accès non autorisés), chiffrer les disques durs contenant des données voyageurs, et définir une politique de rétention claire (supprimer les données 6 mois après le séjour sauf obligation légale plus longue). Un simple document Word ou tableur non protégé n'est pas une mesure de sécurité suffisante."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Faut-il nommer un DPO (Délégué à la Protection des Données) pour une activité LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non, la nomination d'un DPO n'est obligatoire que pour les organisations qui traitent des données à grande échelle ou des données sensibles de façon systématique. Un hôte LCD individuel ou une petite conciergerie gérant quelques dizaines de logements n'y est pas soumis. Il est cependant recommandé de tenir un registre simple des traitements de données (quel type de données, pour quel usage, durée de conservation), ce document prouve votre démarche de conformité en cas de contrôle de la CNIL."
-      }
-    }
-  ]
-}
-</script>
 <script defer src="/nav.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
@@ -267,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Réglementation</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/reglementation">Réglementation</a></div><!-- FIL:END -->
     <h1 class="art-title">RGPD et données voyageurs : conformité hôte LCD en 2026</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 5 min de lecture</span>
@@ -354,6 +317,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <div class="rel-grid">
       <a href="/blog/formulaire-fiche-police-lcd-obligatoire" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Ressources</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Fiche de police LCD</p></div></a><a href="/blog/reglementation-lcd-france-2026" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Réglementation</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Réglementation LCD 2026</p></div></a><a href="/blog/declarer-activite-location-courte-duree-france-demarches" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Réglementation</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Déclarer son activité LCD</p></div></a>
     </div>
+<!-- SUITE:START --><style>.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.art-suite a{display:block;border:1px solid var(--bd,#E3E8E0);background:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--td,#0F1A0D);font-size:16px;line-height:1.4}.art-suite a:hover{border-color:var(--g,#004C3F)}.art-suite small{display:block;font-size:13.5px;color:var(--tl,#4A5A47);margin-bottom:4px}.art-suite .v{text-align:right}.art-suite .t{grid-column:1/-1;text-align:center;font-weight:600;color:var(--g,#004C3F)}.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}@media(max-width:640px){.art-suite{grid-template-columns:minmax(0,1fr)}.art-suite .v{text-align:left}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a href="/blog/numero-enregistrement-lcd-obtenir-etapes-pratiques"><small>Article précédent</small>Numéro d'enregistrement LCD : 8 étapes pratiques pour l'obtenir avant mai 2026</a><a class="v" href="/blog/travaux-energetiques-lcd-aides-maprimerenov-2026"><small>Article suivant</small>Travaux énergétiques en LCD : MaPrimeRénov 2026 et autres aides pour ton DPE</a><a class="t" href="/blog/categorie/reglementation">Tous les articles « Réglementation »</a></div><!-- SUITE:END -->
   </div>
 </section>
 

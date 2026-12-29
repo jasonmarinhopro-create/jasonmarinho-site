@@ -171,7 +171,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
         "@type": "ListItem",
         "position": 1,
         "name": "Accueil",
-        "item": "https://guidhote.fr"
+        "item": "https://guidhote.fr/"
       },
       {
         "@type": "ListItem",
@@ -182,6 +182,12 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
       {
         "@type": "ListItem",
         "position": 3,
+        "name": "Revenus",
+        "item": "https://guidhote.fr/blog/categorie/revenus"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "Tarif hebdomadaire vs nuitée : quand préférer chaque modèle (avec calculs)",
         "item": "https://guidhote.fr/blog/tarif-hebdomadaire-vs-nuitee-quand-preferer"
       }
@@ -216,46 +222,6 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   }
 ]
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Quand proposer un tarif hebdomadaire plutôt qu'une nuitée en LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le tarif hebdomadaire (avec réduction 15-25 %) est avantageux en basse saison pour remplir le calendrier, pour les logements de type maison entière avec coûts ménage élevés, et dans les zones où les voyageurs cherchent des séjours de 7+ nuits (montagne, campagne, workation)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quelle réduction hebdomadaire appliquer sur Airbnb pour rester compétitif ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Une réduction de 15 à 20 % pour 7 nuits est dans la norme du marché. En dessous de 10 %, les voyageurs cherchant une semaine préféreront une autre annonce. Au-dessus de 25 %, vous diminuez trop votre RevPAR. Analysez les offres hebdomadaires de vos concurrents locaux."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Un séjour d'une semaine coûte-t-il vraiment moins cher à gérer en LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Oui : un seul ménage au lieu de 7, un seul check-in/check-out, moins d'usure du linge et des équipements, moins de communication voyageur. Pour un appartement en ville, le coût réel par nuit est bien inférieur en séjour 7 nuits vs 7 séjours d'une nuit."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment comparer tarif nuitée et tarif hebdomadaire pour mon logement LCD ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Calculez votre seuil de rentabilité : (coût ménage + linge + consommables) ÷ nombre de nuits du séjour = coût par nuit. Un séjour d'une semaine avec réduction de 20 % doit rester au-dessus de ce seuil. Utilisez un tableau de bord LCD ou PriceLabs pour modéliser les scénarios."
-      }
-    }
-  ]
-}
-</script>
 <script defer src="/nav.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://guidhote.fr/#organization","name":"Guidhôte","url":"https://guidhote.fr","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp","width":1600,"height":1600},"sameAs":["https://www.instagram.com/guidhote","https://www.linkedin.com/in/jason-driing-location-sanscommission"]}
@@ -267,10 +233,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
   <div class="ah-g"></div>
   <div class="ah-g2"></div>
   <div class="art-hero-in">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:20px;transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">
-      <i class="ph ph-arrow-left"></i> Retour au blog
-    </a>
-    <div class="art-cat">Revenus</div>
+    <!-- FIL:START --><style>.art-hero .brd{font-size:14px}.art-hero .brd a{text-decoration:none;display:inline-block;padding:4px 0}.art-hero .brd a:hover{text-decoration:underline}</style><div class="brd" role="navigation" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <a href="/blog/categorie/revenus">Revenus</a></div><!-- FIL:END -->
     <h1 class="art-title">Tarif hebdomadaire vs nuitée : quand préférer chaque modèle (avec calculs)</h1>
     <div class="art-meta">
       <span><i class="ph ph-clock"></i> 5 min de lecture</span>
@@ -291,7 +254,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
 <ul class="art-ul"><li>Sur un séjour 7 nuits sans remise : revenu = 7×90 + 35 = 665 €. Coûts = 7×25 + 35 + 7×3 = 231 €. Marge nette = 434 €. Marge/nuit = 62 €</li><li>Sur un séjour 7 nuits à -15 % : revenu = 7×76,5 + 35 = 570,5 €. Coûts = 231 €. Marge nette = 339,5 €. Marge/nuit = 48,5 €</li><li>Sur un séjour 7 nuits à -25 % : revenu = 7×67,5 + 35 = 507,5 €. Coûts = 231 €. Marge nette = 276,5 €. Marge/nuit = 39,5 €</li></ul>
 <p class="art-p">Conclusion : une remise de 15 % à la semaine reste plus rentable par nuit qu'un séjour court (48,5 € vs 44,5 € de marge nette). Une remise de 25 % à la semaine fait baisser ta marge par nuit (39,5 €) mais te permet de remplir 7 nuits d'un coup. Tout dépend de ton taux d'occupation.</p>
 <!-- A-LIRE:START -->
-<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/diversifier-revenus-lcd-au-dela-nuitees" style="color:var(--g);font-weight:500">Diversifier ses revenus LCD : 7 sources au-delà du tarif nuitée</a></p>
+<p class="art-p" style="border-left:3px solid var(--g);padding-left:14px"><strong>À lire aussi :</strong> <a href="/blog/regime-reel-vs-micro-bic-decision-2026" style="color:var(--g);font-weight:500">Micro-BIC ou régime réel en LCD : la décision avec calculs en 2026</a> ; <a href="/blog/diversifier-revenus-lcd-au-dela-nuitees" style="color:var(--g);font-weight:500">Diversifier ses revenus LCD : 7 sources au-delà du tarif nuitée</a></p>
 <!-- A-LIRE:END -->
 <h2 class="art-h2">3. La matrice de décision</h2>
 <p class="art-p">Pour chaque profil d'hôte, la stratégie tarifaire optimale diffère. Voici la matrice simplifiée.</p>
@@ -361,6 +324,7 @@ footer{background:var(--gd);padding:clamp(48px,7vw,72px) clamp(16px,5vw,60px) 28
     <div class="rel-grid">
       <a href="/blog/sejours-longs-lcd-strategie-revenus-basse-saison" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Séjours longs en LCD</p></div></a><a href="/blog/tarification-dynamique-lcd" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Tarification dynamique</p></div></a><a href="/blog/point-mort-lcd-calcul-rentabilite-hote" class="rel-card"><div style="height:6px;background:var(--ol);border-radius:6px 6px 0 0"></div><div style="padding:16px"><div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);margin-bottom:6px">Revenus</div><p style="font-family:'Fraunces','Fraunces Fallback',serif;font-size:15px;font-weight:400;color:var(--td);line-height:1.35;margin:0">Calculer son point mort LCD</p></div></a>
     </div>
+<!-- SUITE:START --><style>.art-suite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.art-suite a{display:block;border:1px solid var(--bd,#E3E8E0);background:#fff;border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--td,#0F1A0D);font-size:16px;line-height:1.4}.art-suite a:hover{border-color:var(--g,#004C3F)}.art-suite small{display:block;font-size:13.5px;color:var(--tl,#4A5A47);margin-bottom:4px}.art-suite .v{text-align:right}.art-suite .t{grid-column:1/-1;text-align:center;font-weight:600;color:var(--g,#004C3F)}.related-sec .related-in{max-width:calc(var(--pg-max,1240px) - 2*var(--pg-px,40px))}@media(max-width:640px){.art-suite{grid-template-columns:minmax(0,1fr)}.art-suite .v{text-align:left}}</style><div class="art-suite" role="navigation" aria-label="Articles du même sujet"><a href="/blog/saisonnalite-tarif-region-france-lcd-2026"><small>Article précédent</small>Saisonnalité LCD par région française : la grille tarifaire 2026</a><a class="v" href="/blog/demande-reduction-prix-airbnb-7-reponses-hote"><small>Article suivant</small>Demande de réduction de prix Airbnb : 7 réponses pour préserver tes marges</a><a class="t" href="/blog/categorie/revenus">Tous les articles « Revenus »</a></div><!-- SUITE:END -->
   </div>
 </section>
 

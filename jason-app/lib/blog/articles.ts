@@ -112,7 +112,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   { slug: 'trousse-premier-secours-lcd-equipement-obligatoire', categorySlug: 'ressources', date: '2026-04-25', readTime: 4, title: 'Trousse de premier secours LCD : la liste obligatoire et les bonus à ajouter' },
   { slug: 'tva-petit-dejeuner-lcd-seuil-37500-2026-detail', categorySlug: 'fiscalite', date: '2026-04-25', readTime: 7, title: 'TVA et petit-déjeuner en LCD : le vrai seuil en 2026 (85 000 €, pas 37 500 €)' },
   { slug: 'welcome-bag-lcd-12-idees-marquantes-budget', categorySlug: 'experience', date: '2026-04-25', readTime: 5, title: 'Welcome bag LCD : 12 idées qui marquent les voyageurs (avec budget)' },
-  { slug: 'algorithme-airbnb-2026-criteres-classement', categorySlug: 'visibilite', date: '2026-04-24', readTime: 8, title: 'Algorithme Airbnb : les 4 critères de classement, selon Airbnb' },
+  { slug: 'algorithme-airbnb-2026-criteres-classement', categorySlug: 'visibilite', date: '2026-04-24', readTime: 8, title: 'Algorithme Airbnb 2026 : les 4 critères de classement, selon Airbnb' },
   { slug: 'chatgpt-booking-com-impact-hotes-lcd', categorySlug: 'visibilite', date: '2026-04-24', readTime: 7, title: 'Booking.com x ChatGPT : ce que l\'intégration IA change concrètement pour ton annonce' },
   { slug: 'cybevasion-rachetee-holidu-impact-hotes-alternatives', categorySlug: 'revenus', date: '2026-04-24', readTime: 6, title: 'Cybevasion rachetée par Holidu : ce que ça change pour les hôtes et les meilleures alternatives' },
   { slug: 'dpe-location-courte-duree-obligations-2025-2034', categorySlug: 'reglementation', date: '2026-04-24', readTime: 7, title: 'DPE en location courte durée : ce qui est déjà interdit et l\'horizon 2034 que tu ne peux pas ignorer' },

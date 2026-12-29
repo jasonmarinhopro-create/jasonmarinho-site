@@ -38,7 +38,9 @@ const nu = new Map([...html].map(([s, h]) => [s, h.replace(BLOC, '')]))
 
 // Liens existants entre articles (hors blocs A-LIRE)
 const lie = new Map(liste.map(a => [a.slug, new Set()])) // cible → sources
-for (const [src, h] of nu) {
+// (« Précédent / suivant » ne compte pas : ce n'est pas un lien choisi pour le sujet)
+for (const [src, brut] of nu) {
+  const h = brut.replace(/<!-- SUITE:START -->[\s\S]*?<!-- SUITE:END -->/, '')
   for (const m of h.matchAll(/href="(?:https:\/\/guidhote\.fr)?\/blog\/([a-z0-9-]+)\/?"/g)) {
     if (m[1] !== src && lie.has(m[1])) lie.get(m[1]).add(src)
   }
@@ -97,6 +99,17 @@ for (const t of cibles) {
     ajouts.get(h.slug).push(t)
     manque--
   }
+}
+
+// Troisième passe (29/12/2026) : un article dont le texte ne mène à aucun autre article reçoit
+// deux liens vers les plus proches, même s'ils sont déjà bien reliés.
+const texte = h => (h.split('<div class="art-body">')[1] || '').split(/<section class="related-sec">|<!-- COLONNE:START -->/)[0]
+for (const h of liste) {
+  if (ajouts.get(h.slug)?.length || /href="(?:https:\/\/guidhote\.fr)?\/blog\/(?!categorie)[a-z0-9]/.test(texte(nu.get(h.slug)))) continue
+  const p = liste.filter(t => t.slug !== h.slug && !EXCLUS.has(`${h.slug}|${t.slug}`))
+    .map(t => ({ t, s: proche(t.slug, h.slug) + (t.categorySlug === h.categorySlug ? 3 : 0) }))
+    .filter(c => c.s >= SEUIL_AUTRES).sort((a, b) => b.s - a.s || a.t.slug.localeCompare(b.t.slug)).slice(0, MAX_HOTE)
+  if (p.length) ajouts.set(h.slug, p.map(c => c.t))
 }
 
 const parSlug = new Map(liste.map(a => [a.slug, a]))
