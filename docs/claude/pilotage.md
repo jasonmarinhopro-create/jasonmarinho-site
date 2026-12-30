@@ -78,11 +78,11 @@ En continu : villes, études, première commande de refonte.
 
 ## 4. Conversations et tâches programmées
 
-**Une équipe, pas une conversation par écran** (Jason, 30/12/2026 : « il y en a trop pour rien »). Jason parle surtout au chef d'orchestre, qui répartit. Titres : « Guidhôte : rôle ». Pas de nouvelle conversation pour une page : elle va au membre de l'équipe concerné. Une conversation devenue trop longue se remplace par une neuve du même nom : tout ce qui compte est dans `docs/claude/`.
+**Une équipe, pas une conversation par écran** (Jason, 30/12/2026 : « il y en a trop pour rien »). **Jason ne parle qu'au chef d'orchestre, qui donne les missions aux autres** (30/12/2026) : la méthode est dans `chef-orchestre.md`. Titres : « Guidhôte : rôle ». Pas de nouvelle conversation pour une page : elle va au membre de l'équipe concerné. Une conversation devenue trop longue se remplace par une neuve du même nom : tout ce qui compte est dans `docs/claude/`.
 
 | Conversation | S'occupe de | Lit d'abord |
 |---|---|---|
-| Guidhôte : chef d'orchestre | Priorités, rappels, site public, villes, études, SEO, blog, serveur ; répartit le travail | ce fichier |
+| Guidhôte : chef d'orchestre | Priorités, rappels, site public, villes, études, SEO, blog, serveur ; répartit le travail | ce fichier, puis `chef-orchestre.md` |
 | Guidhôte : hôtes | Tout l'espace hôte de l'app : accueil, réservations, Mes finances, Trouver des voyageurs, formations (et formations obligatoires), plusieurs logements et conciergeries, commandes d'annonces Airbnb | `espace-hote.md`, `design-app.md`, puis `formations.md` ou `refonte-annonce.md` |
 | Guidhôte : pros | Photographes, ménage, dépannage : espace pro, annuaires, fiches à revendiquer, prospection, réponses aux pros | `pros-annuaire.md`, `prospection.md`, `fiches-non-revendiquees.md` |
 | Guidhôte : investisseurs | Espace investisseur, « Analyser un bien », prêt et dossier | `espace-hote.md` (parties investisseur) |
