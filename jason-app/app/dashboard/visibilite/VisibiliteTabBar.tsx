@@ -12,7 +12,7 @@ export default function VisibiliteTabBar() {
     <HubTabBar
       label="Onglets Trouver des voyageurs"
       tabs={[
-        { href: '/dashboard/visibilite', label: 'Cette semaine', hint: 'Les nuits à remplir et ton message', Icon: CalendarCheck, active: pathname === '/dashboard/visibilite' },
+        { href: '/dashboard/visibilite', label: 'Cette semaine', hint: 'Tes nuits libres et où publier', Icon: CalendarCheck, active: pathname === '/dashboard/visibilite' },
         { href: '/dashboard/visibilite/facebook', label: 'Groupes', hint: 'Publier là où des voyageurs cherchent', Icon: UsersThree, active: on('/dashboard/visibilite/facebook') },
         { href: '/dashboard/visibilite/google', label: 'Google', hint: 'Ta fiche Google, un point à la fois', Icon: MagnifyingGlass, active: on('/dashboard/visibilite/google') },
       ]}

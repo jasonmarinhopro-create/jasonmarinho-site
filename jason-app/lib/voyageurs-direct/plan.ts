@@ -34,7 +34,7 @@ export function anciensAInviter(voyageurs: VoyageurLu[], today: string): Ancien[
 
 export type Etape = { cle: string; type: 'voyageur' | 'groupe'; id: string; fait: boolean; rejoint?: boolean }
 
-/** Au plus un ancien voyageur et deux groupes par semaine (lundi à dimanche) */
+/** Deux groupes Facebook d'abord, puis au plus un ancien voyageur, chaque semaine (Jason, 30/12/2026 : « c'est les groupes qu'il faut mettre en avant ») */
 export function planSemaine(o: { actions: ActionFaite[]; anciens: Array<{ id: string }>; rejoints: string[]; proposes: string[]; today: string; premierPas: boolean }): Etape[] {
   const lundi = lundiDe(o.today)
   const semaine = o.actions.filter(a => a.jour >= lundi)
@@ -45,12 +45,12 @@ export function planSemaine(o: { actions: ActionFaite[]; anciens: Array<{ id: st
 
   const out = [...faits]
   const place = () => out.length < (o.premierPas ? 1 : 3)
-  if (!o.premierPas && !faits.some(f => f.type === 'voyageur') && o.anciens[0] && place()) out.push({ cle: `voyageur:${o.anciens[0].id}`, type: 'voyageur', id: o.anciens[0].id, fait: false })
   // Ses groupes d'abord, puis un groupe à découvrir
   const pris = new Set(o.rejoints)
   const file = [...o.rejoints.map(id => ({ id, rejoint: true })), ...o.proposes.filter(id => !pris.has(id)).map(id => ({ id, rejoint: false }))].filter(g => peutPublier(dernier.get(g.id), o.today) && !vus.has(`groupe:${g.id}`))
   let nG = faits.filter(f => f.type === 'groupe').length
   for (const g of file) { if (nG >= 2 || !place()) break; out.push({ cle: `groupe:${g.id}`, type: 'groupe', id: g.id, fait: false, rejoint: g.rejoint }); nG++ }
+  if (!o.premierPas && !faits.some(f => f.type === 'voyageur') && o.anciens[0] && place()) out.push({ cle: `voyageur:${o.anciens[0].id}`, type: 'voyageur', id: o.anciens[0].id, fait: false })
   return out
 }
 

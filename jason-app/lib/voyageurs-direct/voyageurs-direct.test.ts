@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { duAuCourt, ilYA, joursAffiches, lundiDe, moment, nuitsPrises, periodesLibres, propositionDans, propositionDuMoment, toucher } from './nuits'
+import { duAuCourt, glisser, ilYA, joursAffiches, lundiDe, moment, nuitsPrises, periodesLibres, propositionDans, propositionDuMoment, toucher } from './nuits'
 import { libelleStyles, lienPropre, message, messageAncien, morceaux, villeDeLAdresse, venuEn, type LogementMessage } from './message'
 import { enRegion, groupeEntreHotes, groupesPour, lieuxDe, nomPropre, peutPublier } from './groupes'
 import { anciensAInviter, planSemaine, provenance, type ActionFaite, type VoyageurLu } from './plan'
@@ -17,7 +17,9 @@ describe('nuits', () => {
     const p = nuitsPrises([{ arrivee: '2026-12-20', depart: '2027-01-08' }, { arrivee: '2027-01-11', depart: '2027-01-30' }], T)
     expect(periodesLibres(p, T)).toEqual([{ du: '2027-01-08', au: '2027-01-11' }])
     expect(propositionDuMoment(p, T)).toEqual({ du: '2027-01-08', au: '2027-01-11' })
-    expect(toucher('2027-01-09', null, p, T)).toEqual({ arrivee: null, sel: { du: '2027-01-08', au: '2027-01-11' } })
+    // Même dans une suite courte : l'arrivée, puis le départ (le jour du départ peut être déjà loué)
+    expect(toucher('2027-01-09', null, p, T)).toEqual({ arrivee: '2027-01-09', sel: null })
+    expect(toucher('2027-01-11', '2027-01-09', p, T).sel).toEqual({ du: '2027-01-09', au: '2027-01-11' })
     expect(toucher('2027-01-12', null, p, T).sel).toBeNull()
   })
   it('sur une longue suite, propose le week-end puis laisse choisir arrivée et départ', () => {
@@ -29,6 +31,19 @@ describe('nuits', () => {
     expect(toucher('2027-01-02', a.arrivee, [], T)).toEqual({ arrivee: '2027-01-02', sel: null })
     // Ce soir et le passé ne se choisissent pas
     expect(toucher(T, null, [], T)).toEqual({ arrivee: null, sel: null })
+  })
+  it('une nuit isolée se prend en une fois', () => {
+    const p = nuitsPrises([{ arrivee: '2026-12-20', depart: '2027-01-08' }, { arrivee: '2027-01-09', depart: '2027-01-30' }], T)
+    expect(toucher('2027-01-08', null, p, T).sel).toEqual({ du: '2027-01-08', au: '2027-01-09' })
+  })
+  it('glisse d’un jour à l’autre, sans passer sur une nuit prise', () => {
+    const p = nuitsPrises([{ arrivee: '2027-01-12', depart: '2027-01-15' }], T)
+    expect(glisser('2027-01-07', '2027-01-10', p, T)).toEqual({ du: '2027-01-07', au: '2027-01-10' })
+    expect(glisser('2027-01-10', '2027-01-07', p, T)).toEqual({ du: '2027-01-07', au: '2027-01-10' })
+    expect(glisser('2027-01-10', '2027-01-20', p, T)).toEqual({ du: '2027-01-10', au: '2027-01-12' })
+    expect(glisser('2027-01-16', '2027-01-05', p, T)).toEqual({ du: '2027-01-15', au: '2027-01-16' })
+    expect(glisser('2027-01-07', '2027-01-07', p, T)).toBeNull()
+    expect(glisser('2027-01-13', '2027-01-16', p, T)).toBeNull()
   })
   it('rien de libre : rien à proposer', () => {
     expect(propositionDuMoment(nuitsPrises([{ arrivee: '2026-12-01', depart: '2027-03-01' }], T), T)).toBeNull()
@@ -112,8 +127,8 @@ describe('plan', () => {
   const a = (groupId: string, jour: string): ActionFaite => ({ type: 'groupe', groupId, voyageurId: null, logementId: null, du: null, au: null, jour })
   const base = { anciens: [{ id: 'claire' }], rejoints: ['g1', 'g2', 'g3'], proposes: ['g4'], today: T, premierPas: false }
   it('trois choses au plus, groupes reposés', () => {
-    expect(planSemaine({ ...base, actions: [] }).map(e => e.cle)).toEqual(['voyageur:claire', 'groupe:g1', 'groupe:g2'])
-    expect(planSemaine({ ...base, actions: [a('g1', '2026-12-29'), a('g2', '2026-12-25')] }).map(e => [e.cle, e.fait])).toEqual([['groupe:g1', true], ['voyageur:claire', false], ['groupe:g3', false]])
+    expect(planSemaine({ ...base, actions: [] }).map(e => e.cle)).toEqual(['groupe:g1', 'groupe:g2', 'voyageur:claire'])
+    expect(planSemaine({ ...base, actions: [a('g1', '2026-12-29'), a('g2', '2026-12-25')] }).map(e => [e.cle, e.fait])).toEqual([['groupe:g1', true], ['groupe:g3', false], ['voyageur:claire', false]])
     expect(planSemaine({ ...base, actions: [], premierPas: true }).map(e => e.cle)).toEqual(['groupe:g1'])
     expect(planSemaine({ ...base, actions: [a('g1', T)], premierPas: true })).toHaveLength(1)
   })

@@ -47,7 +47,7 @@ export function propositionDuMoment(prises: string[], today: string): Nuits | nu
   return p ? propositionDans(p) : null
 }
 
-/** Touche sur le calendrier : l'arrivée puis le départ. Une suite courte se prend en une fois. */
+/** Touche sur le calendrier : toujours l'arrivée puis le départ. Une nuit isolée se prend en une fois. */
 export function toucher(d: string, arrivee: string | null, prises: string[], today: string): { arrivee: string | null; sel: Nuits | null } {
   const periodes = periodesLibres(prises, today)
   if (arrivee) {
@@ -56,7 +56,16 @@ export function toucher(d: string, arrivee: string | null, prises: string[], tod
   }
   const p = periodes.find(x => x.du <= d && d < x.au)
   if (!p) return { arrivee, sel: null }
-  return nbNuits(p) <= 7 && !arrivee ? { arrivee: null, sel: p } : { arrivee: d, sel: null }
+  return nbNuits(p) === 1 ? { arrivee: null, sel: p } : { arrivee: d, sel: null }
+}
+
+/** Glissé d'un jour à l'autre, dans les deux sens : arrivée le premier, départ le dernier, sans passer sur une nuit prise */
+export function glisser(de: string, a: string, prises: string[], today: string): Nuits | null {
+  const p = periodesLibres(prises, today).find(x => x.du <= de && de < x.au)
+  if (!p || de === a) return null
+  const du = a < de ? (a < p.du ? p.du : a) : de
+  const au = a < de ? de : a > p.au ? p.au : a
+  return du < au ? { du, au } : null
 }
 
 const fr = (d: string, o: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { ...o, timeZone: 'UTC' })
