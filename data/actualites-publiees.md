@@ -64,3 +64,4 @@ depuis l'admin, masquées comprises. Ne pas éditer à la main.
 - 2026-12-24 · fiscalite · Mise à jour : budget 2027 adopté le 18 décembre, l'amortissement LMNP plafonné (https://cms.law/en/fra/legal-updates/le-projet-de-loi-de-finances-pour-2027-definitivement-adopte-par-l-assemblee-nationale)
 - 2026-12-27 · reglementation · DPE : l'électricité compte moins dans le calcul dès le 1er janvier 2027 (https://www.quechoisir.org/actualite-dpe-le-mode-de-calcul-va-encore-changer-n178006/)
 - 2026-12-27 · entreprise · Travaux aidés : dès le 1er janvier 2027, l'entreprise qui facture doit être RGE · pour depannage (https://www.ffbatiment.fr/actualites-batiment/actualite/renovation-energetique-nouvelles-precisions-sur-signes-qualite-en-cas-de-sous-traitance)
+- 2026-12-30 · photo-video · Mise à jour : drone pro, la formation de maintien est requise dès le 1er janvier · pour photographe (https://legifrance.gouv.fr/jorf/id/JORFTEXT000053435245)
