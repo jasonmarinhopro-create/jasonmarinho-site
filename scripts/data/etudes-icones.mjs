@@ -3,6 +3,8 @@
 // correspond au titre, puis au texte. Une nouvelle étude marche sans rien ajouter,
 // mais une icône choisie pour ses trois idées est toujours mieux.
 export const IDEES = {
+  'Place tes 90 jours sur les bons mois': 'calendar-check', 'Écris le trajet jusqu\'à Clisson': 'car', 'Prépare la neuvième année': 'timer',
+  'Vise la semaine avant le week-end': 'briefcase', 'Pense à l\'étudiant de septembre à mai': 'student', 'Propose Saint-Malo sans dormir à Saint-Malo': 'map-trifold',
   'Vérifie le plan avant la visite': 'map-trifold', 'Affiche le temps jusqu\'à Eurexpo': 'timer', 'Garde le 8 décembre pour la fin': 'lamp',
   'Choisis tes 90 jours comme un vigneron': 'wine', 'Fais travailler l\'hiver autrement': 'snowflake', 'Dis où poser la voiture': 'car',
   'Colle au calendrier de Bruxelles': 'calendar-check', 'Mets un minimum de trois nuits en décembre': 'moon-stars', 'Compte les logements touristiques de l\'immeuble': 'buildings',
@@ -75,6 +77,8 @@ const RETENIR = [
 export const iconeRetenir = x => (RETENIR.find(r => r[0].test(x)) ?? [0, 'lightbulb'])[1]
 // Titre d'un point à retenir : le passage en gras, sauf quand il ne tient pas seul
 const TITRES = {
+  '90 jours par an pour ta résidence principale': '90 jours, plus 120', 'À quelques nuits près, c\'est pareil': 'Presque égal au loyer', 'un premier logement sans compensation': 'Un logement sans compenser',
+  'le loyer classique gagne largement': 'Le loyer gagne largement', 'un seul logement par foyer fiscal': 'Un logement par foyer',
   'ne donne plus de licence': 'Plus aucune licence', 'compenser': 'Compensation exigée', 'annoncés': 'Des quotas annoncés', 'CIN': 'Le code CIN',
   'étalée': 'Une saison étalée', 'recule': 'Un marché qui recule', 'régulière': 'Une demande régulière', 'légèrement baissé': 'Un peu moins de nuits',
   'baissé de 4 % en 2025': '- 4 % de nuits en 2025', 'nouvelle location courte': 'Le centre est gelé', 'déborde sur d\'autres zones': 'Le gel s\'étend',

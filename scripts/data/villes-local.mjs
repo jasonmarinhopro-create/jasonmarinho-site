@@ -351,9 +351,9 @@ export const VILLES_LOCAL = {
 
   nantes: ville({
     ville: 'Nantes',
-    plafond: "<strong>Résidence principale : 120 nuits par an maximum</strong> : Nantes a choisi de ne pas abaisser le plafond à 90 à ce jour.",
-    usage: "<strong>Résidence secondaire : autorisation de changement d'usage préalable</strong> auprès de Nantes Métropole.",
-    faqPlafond: "À Nantes, une résidence principale peut être louée en meublé de tourisme <strong>120 nuits par an maximum</strong> : la Ville n'a pas abaissé ce plafond à 90 à ce jour. Pour une résidence secondaire, une autorisation de changement d'usage est nécessaire avant de louer.",
+    plafond: "<strong>Résidence principale : 90 jours par an maximum</strong>, au lieu de 120, depuis le vote du conseil municipal du 4 décembre 2026.",
+    usage: "<strong>Résidence secondaire : autorisation de changement d'usage préalable</strong>. Un particulier peut l'obtenir sans compensation pour un seul logement (4 ans, renouvelable une fois).",
+    faqPlafond: "À Nantes, une résidence principale peut être louée en meublé de tourisme <strong>90 jours par an maximum</strong> : le conseil municipal a abaissé le plafond de 120 jours le 4 décembre 2026. Pour une résidence secondaire, une autorisation de changement d'usage est nécessaire avant de louer.",
     pics: [
       "Le Voyage à Nantes, parcours d'art de juillet à fin août",
       "La Folle Journée, festival de musique classique fin janvier ou début février",
@@ -518,7 +518,7 @@ export const VILLES_LOCAL = {
 
   rennes: ville({
     ville: 'Rennes',
-    usage: "<strong>Résidence secondaire : autorisation de changement d'usage</strong> à demander à la Ville de Rennes avant de louer.",
+    usage: "<strong>Résidence secondaire : autorisation de changement d'usage</strong> à demander à la Ville de Rennes avant de louer. Une seule par foyer fiscal, pour 4 ans, et pas pour une SCI.",
     faqSuite: "Pour une résidence secondaire, une autorisation de changement d'usage est nécessaire à Rennes.",
     pics: [
       "Trans Musicales, début décembre",

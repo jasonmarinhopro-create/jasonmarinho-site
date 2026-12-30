@@ -917,6 +917,20 @@ export const CITIES = [
     legalNote: 'Résidence principale : 120 nuits par an au plus, ou 90 si la commune l\'a voté. Autre logement : autorisation de changement d\'usage obligatoire, limitée à une par personne à Chamonix. Vérifie la règle en vigueur auprès de la mairie avant d\'acheter ou de louer. Taxe de séjour d\'un meublé non classé : 5 % du prix de la nuit hors taxes par personne, taxe additionnelle comprise, dans la limite du plafond voté.',
   },
 
+  // Nantes : tout le contenu vient de scripts/data/etudes-villes-4.mjs (30/12/2026)
+  {
+    slug: 'revenu-lcd-nantes', urlSegment: 'revenu-lcd-nantes', maj: '2026-12-30',
+    ville: 'Nantes', pays: 'FR', flag: '🇫🇷',
+    saisonDetails: [], quartiers: [], legalNote: '',
+  },
+
+  // Rennes : tout le contenu vient de scripts/data/etudes-villes-4.mjs (30/12/2026)
+  {
+    slug: 'revenu-lcd-rennes', urlSegment: 'revenu-lcd-rennes', maj: '2026-12-30',
+    ville: 'Rennes', pays: 'FR', flag: '🇫🇷',
+    saisonDetails: [], quartiers: [], legalNote: '',
+  },
+
   {
     slug: 'revenu-lcd-toulouse', urlSegment: 'revenu-lcd-toulouse',
     ville: 'Toulouse', pays: 'FR', flag: '🇫🇷',

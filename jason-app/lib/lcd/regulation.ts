@@ -148,11 +148,12 @@ const R: CityRegulation[] = [
     source: { label: 'Toulouse Métropole', url: 'https://metropole.toulouse.fr/demarches/louer-un-local-meuble-pour-du-tourisme-ou-de-courtes-durees' },
   },
   {
-    ville: 'Nantes', pays: 'FR', niveau: 'encadre', plafondRP: 120,
-    resume: "Résidence principale à 120 nuits ; un logement d'investissement exige une autorisation de changement d'usage préalable.",
+    ville: 'Nantes', pays: 'FR', niveau: 'restrictif', plafondRP: 90,
+    resume: "Résidence principale à 90 jours depuis le vote du 4 décembre 2026 ; un logement d'investissement exige une autorisation de changement d'usage.",
     points: [
-      "Résidence principale : 120 nuits par an (plafond non abaissé à ce jour).",
-      "Résidence secondaire : autorisation de changement d'usage préalable.",
+      "Résidence principale : 90 jours par an (120 avant le vote du 4 décembre 2026).",
+      "Autre logement : autorisation de changement d'usage, sans compensation pour le premier d'un particulier (4 ans, renouvelable une fois).",
+      "Compensation à partir du deuxième logement, et pour toute société.",
     ],
     source: { label: 'Nantes Métropole', url: 'https://metropole.nantes.fr/mes-services-mon-quotidien/connaitre-les-demarches-relatives-au-changement-d-usage-d-un-logement' },
   },
@@ -166,9 +167,13 @@ const R: CityRegulation[] = [
     source: { label: 'Strasbourg.eu', url: 'https://www.strasbourg.eu/activite-pro-ou-meuble-de-tourisme' },
   },
   {
-    ville: 'Rennes', pays: 'FR', niveau: 'encadre',
-    resume: "Un logement d'investissement exige une autorisation de changement d'usage.",
-    points: ["Résidence secondaire : autorisation de changement d'usage à demander à la Ville."],
+    ville: 'Rennes', pays: 'FR', niveau: 'restrictif', plafondRP: 120,
+    resume: "Résidence principale à 120 jours ; un seul autre logement par foyer fiscal, avec autorisation, et pas en SCI.",
+    points: [
+      "Résidence principale : 120 jours par an.",
+      "Autre logement : une autorisation par foyer fiscal, pour 4 ans, réservée aux personnes physiques.",
+      "Au plus 50 % de la surface de l'immeuble en location touristique.",
+    ],
     source: { label: 'Rennes Métropole', url: 'https://economie.metropole.rennes.fr/collecter-la-taxe-de-sejour-et-declarer-un-meuble-de-tourisme-ou-une-chambre-dhotes/' },
   },
   {
