@@ -52,7 +52,7 @@ Ce que les autres fichiers ne disent pas. Dépôt public : aucun accès ici, seu
 - Prochain sujet : `declarer-revenus`, sortie le 14/01, à écrire le lundi 04/01.
 
 ## Pièges
-- La tâche « Guide YouTube de la semaine » (lundi 9 h 36) se lance dans la conversation d'origine, parce qu'une session neuve ne pouvait pas pousser sur le dépôt. La remplaçante doit vérifier son droit d'écrire (`git push --dry-run`), puis recréer cette tâche dans sa propre conversation et désactiver l'ancienne.
+- La tâche « Guide YouTube de la semaine » (lundi 9 h 36) est liée à la conversation « Guidhôte : community manager » ouverte le 30/12/2026, dont le droit d'écrire a été vérifié. La déplacer avant toute nouvelle relève. Toujours aligner sa copie sur `origin/main` avant de travailler.
 - Les secrets Make et YouTube sont dans l'environnement GitHub `guidhote` : un job qui en a besoin déclare `environment: guidhote`.
 - Une vidéo déjà envoyée ne se relance pas sans regarder la chaîne : risque de doublon.
 - Make gratuit : fichiers de 5 Mo au plus, deux scénarios actifs au plus. Ne jamais mettre en pause « Short YouTube ».
