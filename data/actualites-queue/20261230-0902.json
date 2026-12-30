@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Mise à jour : drone pro, la formation de maintien est requise dès le 1er janvier",
+    "summary": "À partir du 1er janvier 2027, tout télépilote dont le certificat ou l'attestation d'aptitude théorique a été délivré il y a plus de 5 ans doit suivre une formation théorique de maintien des compétences. Elle porte notamment sur les règles de l'air et les évolutions de la réglementation. Cela concerne les photographes et vidéastes qui filment des logements en drone pour leurs clients hôtes.",
+    "action": "Regarde la date de ton certificat. S'il a plus de 5 ans, réserve ta formation avant de reprendre des vols pour tes clients.",
+    "category": "photo-video",
+    "audience": ["photographe"],
+    "source_url": "https://legifrance.gouv.fr/jorf/id/JORFTEXT000053435245",
+    "read_time_minutes": 2,
+    "is_update": true,
+    "sujet": "drone-formation-maintien-competences-2027",
+    "deadline_date": "2027-01-01",
+    "deadline_texte": "Vérifie la date de ton certificat drone",
+    "deadline_note": "Si ton certificat a plus de 5 ans",
+    "detail": {
+      "accroche": "La formation de maintien des compétences pour les télépilotes devient obligatoire le 1er janvier 2027, c'est-à-dire dans deux jours.",
+      "chiffres": [
+        { "valeur": "5 ans", "texte": "âge du certificat concerné" }
+      ],
+      "points": [
+        { "icone": "calendrier", "titre": "La règle s'applique dès le 1er janvier 2027", "texte": "Elle vient d'un arrêté du 23 janvier 2026, publié au Journal officiel le 4 février 2026." },
+        { "icone": "document", "titre": "Seuls les certificats de plus de 5 ans sont visés", "texte": "Si ton certificat d'aptitude théorique ou ton attestation date d'il y a plus de 5 ans, tu dois suivre la formation." },
+        { "icone": "loi", "titre": "Le programme reprend les règles de l'air", "texte": "Il couvre aussi les changements de réglementation. Vérifie sur Légifrance les détails qui touchent ton type de certificat." }
+      ],
+      "oui": "Tu fais des prises de vue par drone et ton certificat a plus de 5 ans.",
+      "non": "Tu ne voles pas en drone, ou ton certificat est plus récent.",
+      "etapes": [
+        "Retrouve la date de ton certificat ou de ton attestation",
+        "Lis l'arrêté sur Légifrance",
+        "Réserve ta formation de maintien si ton certificat est concerné"
+      ],
+      "date": {
+        "pourquoi": "C'est le jour où la formation devient requise.",
+        "aide": "Garde ton certificat à portée de main pour vérifier sa date."
+      }
+    }
+  }
+]
