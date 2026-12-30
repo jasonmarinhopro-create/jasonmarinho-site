@@ -117,6 +117,26 @@ export function cleanDemande(body: Record<string, unknown>): { value: DemandeInp
   }
 }
 
+// ── Même demande envoyée deux fois ───────────────────────────────────
+
+/** Une demande identique renvoyée dans ce délai rejoint la première (30/12/2026) */
+export const DOUBLON_JOURS = 7
+const pareil = (a: string | null | undefined, b: string | null | undefined) => villeKey(a ?? '') === villeKey(b ?? '')
+
+export type DemandeComparable = Pick<DemandeInput, 'metier' | 'etablissement' | 'ville' | 'logement' | 'quand' | 'frequence' | 'budget' | 'message' | 'email'>
+
+/**
+ * Un hôte qui visite deux fiches et décrit deux fois le même besoin : tout doit
+ * être identique, message compris. Au moindre écart (autre logement, autre
+ * délai), c'est une autre demande, jamais fusionnée.
+ */
+export function memeDemande(a: DemandeComparable, b: DemandeComparable): boolean {
+  return a.metier === b.metier && a.email.trim().toLowerCase() === b.email.trim().toLowerCase()
+    && (a.etablissement ?? 'lcd') === (b.etablissement ?? 'lcd')
+    && pareil(a.ville, b.ville) && pareil(a.logement, b.logement) && pareil(a.quand, b.quand)
+    && pareil(a.frequence, b.frequence) && pareil(a.budget, b.budget) && pareil(a.message, b.message)
+}
+
 // ── Rapprochement avec les pros ─────────────────────────────────────
 
 export interface ProCandidat {

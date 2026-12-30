@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { cleanDemande, cleanAutresVilles, proximite, choisirPros, messagePourPro, anonymizedNeed, prochaineAction, type DemandeInput } from './rules'
+import { cleanDemande, cleanAutresVilles, proximite, choisirPros, messagePourPro, anonymizedNeed, prochaineAction, memeDemande, type DemandeInput } from './rules'
 
 const base = { metier: 'photographe', ville: 'Lyon', nom: 'Paul Martin', email: 'Paul@Exemple.fr', consent: true }
 
@@ -18,6 +18,17 @@ describe('formulaire', () => {
     const r = cleanDemande({ ...base, metier: 'menage', logement: 'Château', frequence: 'Des ménages réguliers entre deux voyageurs' })
     expect('value' in r && r.value.logement).toBe(null)
     expect('value' in r && r.value.frequence).toBe('Des ménages réguliers entre deux voyageurs')
+  })
+})
+
+describe('même demande envoyée deux fois', () => {
+  const d = { metier: 'photographe' as const, etablissement: 'lcd' as const, ville: 'Grenoble', logement: 'T2 ou T3', quand: 'Au plus vite', frequence: 'Des photos', budget: null, message: 'Un T2 refait à neuf', email: 'paul@exemple.fr' }
+  it('identique : accents, casse et espaces ignorés', () => {
+    expect(memeDemande(d, { ...d, ville: 'grenoble ', email: 'Paul@exemple.fr', etablissement: null, message: 'Un T2  refait a neuf' })).toBe(true)
+  })
+  it('au moindre écart, une autre demande', () => {
+    for (const x of [{ message: 'Mon autre T2' }, { logement: 'Maison' }, { ville: 'Lyon' }, { quand: 'Dans le mois' }, { frequence: 'Une vidéo' }, { email: 'lea@exemple.fr' }, { metier: 'menage' as const }])
+      expect(memeDemande(d, { ...d, ...x })).toBe(false)
   })
 })
 

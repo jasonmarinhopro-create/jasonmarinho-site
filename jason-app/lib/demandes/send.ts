@@ -23,6 +23,7 @@ import { sendAdminEmail } from '@/lib/email/admin'
 import { proEmail, apercuProEmail, hoteEmail, hoteMultiEmail, hoteManuelEmail, adminEmail, adminMultiEmail, type ProMail } from './emails'
 import {
   choisirPros, messagePourPro, anonymizedNeed, prochaineAction, prosARelayer, CONSERVATION_MOIS,
+  memeDemande, DOUBLON_JOURS,
   besoinPhoto, convientAuBesoin, pourquoiCePro, manquesDuPro, adequationLabel,
   droitDuPro, peutRepondre, apercuDemande as apercuDuBesoin, APERCUS_MAX, PROS_MAX_PAR_DEMANDE, PROS_PAR_VAGUE, DEBLOCAGE_JOURS,
   type DemandeInput, type DemandeMetier, type ProCandidat, type DemandeEtat, type EnvoiPro, type AbonnementPro,
@@ -276,7 +277,7 @@ async function majDemande(id: string, patch: Record<string, unknown>) {
 }
 
 /** Nouvelle demande : enregistrement, première vague, e-mails. */
-type DemandeCreee = { ok: true; envoyes: number; suivi: string | null; pros: CartePro[] }
+type DemandeCreee = { ok: true; envoyes: number; suivi: string | null; pros: CartePro[]; deja?: true }
 /** Ce qu'il faut pour les e-mails regroupés d'une demande en plusieurs villes (jamais renvoyé au navigateur) */
 type Interne = { id: string; token: string | null; pros: Pro[]; prosNoms: string[] }
 
@@ -290,6 +291,7 @@ export async function creerDemandeMultiVilles(d: DemandeInput, acquisition: unkn
   const groupe = villes.length > 1 ? randomUUID() : null
   const out: Array<{ ville: string; envoyes: number; suivi: string | null; pros: CartePro[] }> = []
   const internes: Interne[] = []
+  let deja = false
   for (const ville of villes) {
     // Une seule ville : e-mails habituels. Plusieurs : les pros de chaque ville reçoivent
     // leur e-mail tout de suite ; l'hôte et Jason reçoivent un seul e-mail regroupé (plus bas).
@@ -301,10 +303,11 @@ export async function creerDemandeMultiVilles(d: DemandeInput, acquisition: unkn
       continue
     }
     out.push({ ville, envoyes: r.envoyes, suivi: r.suivi, pros: r.pros })
+    if (r.deja) deja = true
     if (r.interne) internes.push(r.interne)
   }
   if (villes.length > 1 && internes.length) await emailsRegroupes(d, out.map((v, i) => ({ ville: v.ville, ...internes[i] })))
-  return { ok: true, envoyes: out.reduce((n, v) => n + v.envoyes, 0), suivi: out[0].suivi, pros: out[0].pros, villes: out }
+  return { ok: true, ...(deja ? { deja: true as const } : {}), envoyes: out.reduce((n, v) => n + v.envoyes, 0), suivi: out[0].suivi, pros: out[0].pros, villes: out }
 }
 
 async function emailsRegroupes(d: DemandeInput, villes: Array<{ ville: string } & Interne>) {
@@ -322,8 +325,31 @@ async function emailsRegroupes(d: DemandeInput, villes: Array<{ ville: string } 
   })
 }
 
+/**
+ * La même demande déjà envoyée il y a moins de 7 jours et encore ouverte
+ * (30/12/2026 : un hôte l'avait envoyée depuis les fiches de deux pros, le QG
+ * en montrait deux et le pro recevait un aperçu à débloquer d'un hôte qu'il
+ * avait déjà). En cas de doute (lecture impossible), la demande part normalement.
+ */
+async function demandeDejaEnvoyee(d: DemandeInput): Promise<DemandeRow | null> {
+  const { data, error } = await getServiceClient().from('demandes_hotes').select('*')
+    .eq('email', d.email).eq('metier', d.metier).in('status', ['envoyee', 'elargie', 'sans_pro'])
+    .is('admin_done_at', null).is('host_closed_at', null)
+    .gte('created_at', new Date(Date.now() - DOUBLON_JOURS * 86_400_000).toISOString())
+    .order('created_at', { ascending: false }).limit(20)
+  if (error) { log.error('recherche d’une demande identique', { err: error.message }); return null }
+  return ((data ?? []) as unknown as DemandeRow[]).find(r => r.source !== 'exemple' && memeDemande(r, d)) ?? null
+}
+
 export async function creerDemande(d: DemandeInput, acquisition: unknown, groupe: string | null = null, emailsSeuls = true): Promise<(DemandeCreee & { interne?: Interne }) | { error: string }> {
   const db = getServiceClient()
+  // Une seule ville : la demande identique déjà partie est rendue telle quelle, sans nouvel envoi ni e-mail
+  const deja = groupe ? null : await demandeDejaEnvoyee(d)
+  if (deja) {
+    const recus = new Set(deja.sent_to.map(s => s.id))
+    const pros = recus.size ? (await loadPros(d.metier)).filter(p => recus.has(p.id)) : []
+    return { ok: true, deja: true, envoyes: deja.sent_to.length, suivi: deja.suivi_token ?? null, pros: pros.map(p => cartePro(p, d.metier, d.frequence, SUPABASE_URL)) }
+  }
   const base = {
     // Demandes envoyées ensemble dans plusieurs villes (migration 168) : retiré plus bas si la colonne manque
     ...(groupe ? { groupe } : {}),
