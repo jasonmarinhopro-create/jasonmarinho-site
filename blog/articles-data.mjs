@@ -247,6 +247,7 @@ export const articles = [
   { slug: 'refaire-annonce-airbnb-7-etapes', categorySlug: 'visibilite', date: '2026-12-29', readTime: 7, title: 'Refaire son annonce Airbnb : la méthode en 7 étapes, dans le bon ordre', description: 'Refaire ton annonce Airbnb sans repartir de zéro : photos, titre, description, équipements, règles. 7 étapes dans le bon ordre, avec des exemples.' },
   { slug: 'regles-maison-airbnb-2027-corriger-avant-mars', categorySlug: 'reglementation', date: '2026-12-29', readTime: 6, title: 'Règles de la maison Airbnb : ce que tu dois corriger avant mars 2027', description: 'Vaisselle, draps, poubelles, amendes : depuis le 20 novembre 2026, Airbnb contrôle les règles de la maison. Ce qui passe, et comment réécrire le reste.' },
   { slug: 'annonce-airbnb-sans-reservation-7-causes', categorySlug: 'visibilite', date: '2026-12-29', readTime: 7, title: 'Mon annonce Airbnb n\'a pas de réservation : 7 causes à vérifier dans l\'ordre', description: 'Pas de réservation sur Airbnb ? Trouve d\'abord si on te voit sans cliquer ou si on ne te voit pas. 7 causes à vérifier dans l\'ordre, et quoi corriger.' },
+  { slug: 'menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe', categorySlug: 'ressources', date: '2026-12-30', readTime: 7, title: 'Ménage LCD : 6 réflexes quand tu découvres un dégât pendant un turnover, pour protéger ton équipe', description: 'Verre brisé, tache, meuble abîmé : 6 réflexes pour une équipe de ménage LCD qui découvre un dégât en plein turnover, sans être accusée à tort.' },
 ]
 
 export const CATEGORIES = {
