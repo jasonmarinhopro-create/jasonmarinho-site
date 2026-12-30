@@ -1,43 +1,43 @@
 ---
-title: "Émettre une facture pour un séjour"
-excerpt: "Numérotation automatique, mentions fiscales, facture électronique 2027 et le cas des logements au Portugal."
+title: "Faire un reçu de séjour pour un voyageur"
+excerpt: "Un justificatif en PDF, rempli depuis la réservation, et ce que change la facture électronique."
 order: 6
 relatedPages: [/dashboard/voyageurs, /dashboard/profil]
-updatedAt: "2026-10-05"
+updatedAt: "2026-12-30"
 ---
 
-## Avant la première facture
+## À quoi sert le reçu
 
-Dans **Mon compte** → carte **Factures**, renseigne :
+Un voyageur te demande un justificatif, souvent pour son travail ? Le **reçu de séjour** se remplit tout seul depuis la réservation, même sans contrat. Il ne remplace pas une facture, et c'est écrit dessus.
 
-- ton **numéro SIRET** (ou NIF au Portugal)
-- ta **mention TVA** : c'est à toi de saisir le texte exact selon ta situation. L'app ne peut pas deviner ton statut fiscal
+## Faire un reçu
 
-> Pour un logement géré pour un propriétaire, ces informations se renseignent sur la fiche du logement : c'est alors le propriétaire qui facture.
+Ouvre la fiche du voyageur, puis touche **Reçu** sur son séjour. Depuis **Mes finances** → **Journal**, touche un séjour puis **Faire un reçu**.
 
-## Émettre la facture
+- **À quel nom** : le voyageur, ou son entreprise
+- **Le prix** : ménage compris. Tu peux écrire à part le ménage et la taxe de séjour
+- **La langue** : français, anglais ou portugais
+- **Le paiement** : tant qu'il n'est pas reçu, le document s'appelle récapitulatif, avec la mention « À payer »
 
-Une fois le contrat signé : fiche du voyageur → bouton **Facture** du séjour. Une fenêtre résume ce que contient la facture et les règles de la facture électronique, puis **Ouvrir la facture** l'affiche sur une page que tu peux imprimer ou enregistrer en PDF, et envoyer au voyageur.
+Télécharge ensuite le PDF, et copie le message prêt à envoyer. La **caution** n'y figure jamais : ce n'est pas un revenu.
 
-- Les numéros se suivent sans trou (FA2026-0001, FA2026-0002…), comme la loi l'exige
-- Recliquer sur le bouton rouvre la même facture : pas de doublon
-- La **caution** n'y figure jamais : ce n'est pas un revenu
+> Ton SIRET ou ton NIF s'ajoute dans **Mon compte** → **Reçus et TVA**. Pour un logement géré pour un propriétaire, c'est son nom et le numéro de la fiche du logement qui s'affichent.
 
-## Qui peut l'utiliser, et ce qui change avec la facture électronique
+Pour un séjour Airbnb ou Booking, le voyageur trouve aussi son propre reçu dans son compte, avec les frais qu'il a payés à la plateforme.
 
-La facture de l'app convient à un hôte **qui ne facture pas de TVA**, pour une location meublée **sans services** louée à un **particulier** : dans ce cas, rien ne change en 2027.
+Les factures déjà créées dans l'app restent consultables : la fenêtre du reçu donne le lien.
 
-Ce qui change pour tous les loueurs en meublé :
+## Et la facture électronique ?
 
-- **Depuis le 1er septembre 2026** : tu dois pouvoir **recevoir** les factures électroniques de tes prestataires (ménage, conciergerie, artisans). Une plateforme agréée gratuite suffit, par exemple **Tiime** ou **Indy**
-- **À partir du 1er septembre 2027**, si tu factures la **TVA** ou si ta location relève de la **para-hôtellerie** (au moins 3 services sur 4 : petit-déjeuner, ménage pendant le séjour, linge, accueil), même en franchise de TVA : tes factures aux **entreprises** passent par une plateforme agréée et tes ventes aux **particuliers** sont déclarées à l'administration (e-reporting). La facture de l'app ne suffit plus : fais tes factures dans un outil agréé
+- **Location meublée sans services, exonérée de TVA** : tu n'as pas de facture électronique à émettre. Tu dois seulement pouvoir **recevoir** celles de tes prestataires, avec une plateforme agréée
+- **Tu factures la TVA, ou au moins 3 services sur 4** (petit-déjeuner, ménage pendant le séjour, linge, accueil) : à partir du **1er septembre 2027**, tes factures aux entreprises passent par une plateforme agréée et tes ventes aux particuliers sont déclarées à l'administration
 
-**Pas sûr d'être concerné ?** Dans **Mes finances** → **Fiscalité**, la carte **Facture électronique : ta situation** te pose 3 questions (TVA, services proposés, clients entreprises) et te dit tout de suite si rien ne change pour toi ou ce qu'il faut faire avant le 1er septembre 2027.
+**Pas sûr d'être concerné ?** Dans **Mes finances** → **Fiscalité**, la carte **Facture électronique : ta situation** te pose 3 questions et te répond tout de suite.
 
-Sur la page de la facture (et dans **Mon compte** → **Factures**), un encart te rappelle ces règles avec les deux outils. Ce sont des liens affiliés : je touche une commission si tu t'abonnes, sans surcoût pour toi.
+Les outils proposés, Tiime et Indy, sont des liens affiliés : je touche une commission si tu t'abonnes, sans surcoût pour toi.
 
-> Sources : jedeclaremonmeuble.com, « Facturation électronique en LMNP : obligations et échéances 2026-2027 » ; dougs.fr, « Facturation électronique LMNP » ; lynco.net, « Facturation électronique LMNP et LMP » (consultées en octobre 2026)
+> Source : impots.gouv.fr, fiche « Facturation électronique : loueur en meublé » (consultée en décembre 2026)
 
 ## Logement au Portugal
 
-En Alojamento Local, la facture doit être émise sur le **Portail des Finances** (e-fatura) ou avec un logiciel certifié par l'AT. La page de l'app l'indique en haut : elle ne remplace pas une vraie fatura.
+En Alojamento Local, la fatura se fait sur le **Portal das Finanças** ou avec un logiciel certifié. Le reçu de l'app reste un simple récapitulatif.

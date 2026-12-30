@@ -483,6 +483,7 @@ function Detail({ r, showLogement, onClose, onAction }: { r: JournalRow; showLog
       {isCharge && r.categorie !== 'commissions_plateforme' && <FactureBloc key={r.sourceId} chargeId={r.sourceId} facture={!!r.facture} serie={!!r.frequence} />}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {r.voyageurId && <Link href={`/dashboard/voyageurs/${r.voyageurId}`} style={s.act}>Voir la fiche voyageur</Link>}
+        {r.voyageurId && r.kind === 'sejour' && <Link prefetch={false} href={`/dashboard/voyageurs/${r.voyageurId}?recu=${r.sourceId}`} style={s.act}>Faire un reçu</Link>}
         {r.kind === 'contrat' && <Link href="/dashboard/contrats" style={s.act}>Contrats & paiements</Link>}
         {actions.map(a => (
           <button key={a.key} type="button" onClick={() => onAction(a.key)} style={{ ...s.act, color: a.danger ? COLORS.charges : 'var(--text-2)' }}>{a.label}</button>

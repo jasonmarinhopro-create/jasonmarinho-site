@@ -521,13 +521,13 @@ export default function ProfilForm({
         icon={<Receipt size={20} weight="fill" />}
         iconColor="var(--accent-text)"
         iconBg="var(--accent-bg)"
-        title="Factures"
-        description="Ton numéro et ta mention TVA, repris sur les factures émises depuis tes contrats."
+        title="Reçus et TVA"
+        description="Ton SIRET ou NIF s'affiche sur tes reçus de séjour. Ta mention de TVA sert à savoir si la facture électronique te concerne."
       >
-        {/* Facturation : SIRET/NIF + mention TVA, utilisés sur les factures
-            émises depuis un contrat (cf. app/invoice/[token]) */}
+        {/* SIRET/NIF : reçus de séjour (RecuSejour). Mention TVA : « Facture
+            électronique : ta situation » et factures déjà émises */}
         <FieldRow label="SIRET / NIF et mention TVA" icon={<IdentificationCard size={12} />}>
-          {facturationSaved && <div style={{ ...stripeBanner('success'), marginBottom: '10px' }}><Check size={13} weight="bold" /> Infos de facturation enregistrées.</div>}
+          {facturationSaved && <div style={{ ...stripeBanner('success'), marginBottom: '10px' }}><Check size={13} weight="bold" /> Informations enregistrées.</div>}
           {editFacturation ? (
             <div>
               <input
@@ -540,7 +540,7 @@ export default function ProfilForm({
                 type="text" value={mentionTva}
                 onChange={e => setMentionTva(e.target.value)}
                 style={f.input}
-                placeholder="Mention TVA affichée sur la facture"
+                placeholder="Mention TVA"
               />
               <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: '6px 0 0' }}>
                 Indique la mention exacte de ta situation, l&apos;app ne peut pas la deviner. Ex. en France, location meublée sans services : « TVA non applicable, article 261 D 4° du CGI ». Au Portugal, la vraie fatura se fait sur le Portail des Finances.

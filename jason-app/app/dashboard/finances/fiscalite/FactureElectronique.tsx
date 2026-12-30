@@ -79,7 +79,7 @@ export default function FactureElectronique({ today, guessedTva, hasMention, has
           <fieldset style={s.fieldset}>
             <legend style={s.legend}>1. Factures-tu la TVA à tes voyageurs ?</legend>
             {hasMention && !touched && guessedTva !== 'nsp' && (
-              <p style={s.hint}>Choix déduit de la mention de TVA de tes factures (Mon compte → Factures).</p>
+              <p style={s.hint}>Choix déduit de la mention de TVA saisie dans Mon compte → Reçus et TVA.</p>
             )}
             <div style={s.pills}>
               {TVA_OPTIONS.map(o => {

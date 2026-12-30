@@ -303,7 +303,7 @@ function ContractRow({ contract: c }: { contract: ContractRow }) {
           <Link
             href={`/dashboard/voyageurs/${c.voyageur_id}`}
             style={s.actionBtn}
-            title="Ouvrir la fiche voyageur (relance, caution, facture)"
+            title="Ouvrir la fiche voyageur (relance, caution, reçu)"
             aria-label="Ouvrir la fiche voyageur"
           >
             <ArrowSquareOut size={13} weight="bold" />

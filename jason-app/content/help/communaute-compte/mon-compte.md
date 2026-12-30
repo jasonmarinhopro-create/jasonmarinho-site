@@ -18,7 +18,7 @@ En haut de la page, la carte **Prêt pour tes contrats** vérifie 4 points : ton
 
 - **Identité du bailleur** : ton nom et ton adresse, repris dans chaque contrat
 - **Encaissements** : connexion à Stripe et IBAN pour les virements
-- **Factures** : SIRET ou NIF, et la mention TVA à imprimer sur tes factures
+- **Reçus et TVA** : ton SIRET ou NIF, affiché sur tes reçus de séjour, et ta mention de TVA
 - **Profil fiscal** : tes revenus d'activité hors location, pour savoir si tu es LMNP ou LMP. Information privée, jamais partagée
 - **Connexion** : ton email et ton mot de passe
 - **Mon abonnement** : ta formule

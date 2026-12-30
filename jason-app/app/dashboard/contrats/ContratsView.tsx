@@ -167,7 +167,7 @@ export default function ContratsView({ scopeNom, scopeChip, tab = 'contrats', pa
         <UpgradeCard
           title="Tes réservations directes, signées et payées en ligne"
           desc="Avec le Standard, tu envoies un contrat à signer en ligne (français, portugais ou anglais), ton voyageur paie le loyer par carte directement sur ton compte et valide sa caution par empreinte bancaire. Regarde d’abord à quoi ressemble ton contrat avec « Voir mon contrat »."
-          points={['Contrat signé en ligne', 'Loyer payé par carte, sans commission', 'Caution par empreinte bancaire', 'Facture du séjour']}
+          points={['Contrat signé en ligne', 'Loyer payé par carte, sans commission', 'Caution par empreinte bancaire', 'Reçu du séjour']}
         />
       )}
 

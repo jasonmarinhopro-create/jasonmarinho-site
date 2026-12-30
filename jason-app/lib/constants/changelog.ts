@@ -30,6 +30,13 @@ export function changelogFor(aPart: boolean | null | undefined): ChangelogEntry[
 // internes / micro-ajustements UX qui n'apportent rien au quotidien d'un hôte.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: 'recu-de-sejour',
+    date: '2026-12-30',
+    tag: 'nouveau',
+    title: 'Un reçu de séjour, prêt à envoyer',
+    description: 'Un voyageur te demande un justificatif ? Ouvre sa fiche et touche « Reçu » : tout est rempli depuis la réservation, même sans contrat. En français, en anglais ou en portugais, à son nom ou à celui de son entreprise.',
+  },
+  {
     id: 'mon-annonce-airbnb',
     date: '2026-12-29',
     tag: 'nouveau',

@@ -43,11 +43,11 @@
 | Prospection des pros | Essai de deux textes sur 216 pros | Ne rien changer avant la mi-janvier ; e-mails aux nouvelles villes avec l'accord de Jason | `prospection.md`, `fiches-non-revendiquees.md` |
 | Annonces Airbnb (refonte et création) | En vente, espace client prêt, aucune commande encore | Suivre la première commande de bout en bout | `refonte-annonce.md` |
 | Analyser un bien (« bon achat ») | En ligne | Essai par Jason ; décider plus tard d'une formule payante | `espace-hote.md` |
-| **Mes finances** | Les 4 onglets et 3 formulaires au nouveau style | **À reprendre** : caution et import. Facture : ne pas la refaire, elle dépend du contrat (donc de Driing) et la facture électronique arrive ; idée d'un simple « reçu de séjour » montrée à Jason le 30/12, réponse attendue. **Assistant de contrat : ne pas y toucher** (Jason, 30/12), il ira chez Driing ; plus tard, lire les contrats de Driing pour les afficher ici. Caution (Stripe) et import restent dans Guidhôte | `espace-hote.md`, `design-app.md` |
+| **Mes finances** | Les 4 onglets et 3 formulaires au nouveau style | **À reprendre** : caution et import. Facture remplacée par le **reçu de séjour** le 30/12 (`conventions.md`) | `espace-hote.md`, `design-app.md` |
 | Trouver des voyageurs | Fini le 30/12 (« elle est très bien maintenant ») : groupes Facebook d'abord, dates à glisser | Rien | `espace-hote.md` |
 | Espace investisseur | Refait le 25/12 | Impôts à revoir à la loi de finances 2027 ; relecture par un professionnel ; rappel avant l'effacement à 12 mois (accord attendu) | `espace-hote.md` |
 | Plusieurs logements, conciergeries | Tout s'adapte au logement choisi | Ménage par équipe : maquette prête, attendre une première conciergerie | `espace-hote.md` |
-| Formations | Bibliothèque refaite, une nouveauté par mois | Réglages de la tâche du 4 janvier (Jason) ; relire les autres leçons de réglementation en janvier | `formations.md` |
+| Formations | Bibliothèque refaite, une nouveauté par mois | Relecture de la nouveauté du 4 janvier (Jason) ; relire les autres leçons de réglementation en janvier | `formations.md` |
 | Formations obligatoires (annuaire) | Guide public en ligne | Antennes de premiers secours par département (question ouverte) | `formations-obligatoires.md` |
 | Réseaux sociaux | Automatique chaque jour, guide YouTube chaque lundi | Renommer la page Facebook (Jason) | `reseaux-sociaux.md` |
 | Blog | Trois articles par semaine | Robot de publication réparé le 30/12 (3 articles étaient restés bloqués) | `scripts/articles/CONSIGNES.md` |
@@ -102,13 +102,15 @@ En continu : villes, études, première commande de refonte.
 | Rédaction article | lundi, mercredi, vendredi, 10 h |
 | Contrôle du blog | lundi, 5 h 51 |
 | Guide YouTube | lundi, 9 h 36 |
-| Nouveauté Formations | le 4 du mois, 14 h 12 |
+| Nouveauté Formations | le 4 du mois, 14 h 12, dans « Guidhôte : hôtes » (dépôt et Supabase déjà là, réglé le 30/12) ; Jason y tient : une sortie chaque mois |
 
 ---
 
 Projet bêta de Claude Code : écarté pour l'instant (30/12), il consomme plus et il n'y a qu'un projet. À revoir au lancement du site personnel.
 
 ## 5. Prochain projet : le site personnel jasonmarinho.com
+
+**Jason, 30/12/2026 : pas maintenant.** Ni site ni dépôt tant que Google n'a pas fini le changement d'adresse (Search Console).
 
 - Un premier jet existe sur la branche `claude/site-perso-jasonmarinho` (dossier `site-perso/`, rien en ligne) : repartir de là, avec le logo JM.
 - **La vision (Jason, 30/12)** : son « Jarvis », l'endroit où il structure toute sa vie (quotidien, amis, voyages, famille, projets), relié à tous ses autres projets. D'abord Guidhôte qui tourne tout seul, ensuite celui-ci.
@@ -121,7 +123,6 @@ Projet bêta de Claude Code : écarté pour l'instant (30/12), il consomme plus 
 
 ## 6. À faire par Jason
 
-- [ ] Avant le 4 janvier : dans la tâche « Nouveauté Formations du mois », ajouter le dépôt et Supabase.
 - [ ] Avant le 31 janvier : déclaration Urssaf.
 - [ ] Essayer « Estimer un bien » avec son PDF, la cloche et SOS Hôte sur téléphone.
 - [ ] Toucher une fois le lien du livret et celui de l'avis Google dans son message d'arrivée.

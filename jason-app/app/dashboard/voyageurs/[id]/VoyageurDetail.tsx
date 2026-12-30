@@ -42,6 +42,7 @@ import { updateContractChecklist } from '../../calendrier/actions'
 import { reportGuest } from '../../securite/actions'
 import { ALL_INCIDENT_TYPES, INCIDENT_GROUPS, POSITIVE_TYPES as POSITIVE_TYPES_LIST } from '@/lib/securite/identifiers'
 import IncidentsPanel from './IncidentsPanel'
+import { langueRecu } from '@/lib/voyageurs/recu'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import ForeignGuestAlert from '@/components/voyageurs/ForeignGuestAlert'
 import { PLATFORMS, suggestCommission, type PlatformKey } from '@/lib/platforms'
@@ -49,7 +50,7 @@ import dynamic from 'next/dynamic'
 
 const ContractModal = dynamic(() => import('./ContractModal'), { ssr: false })
 const DepositModal  = dynamic(() => import('./DepositModal'),  { ssr: false })
-const InvoiceModal  = dynamic(() => import('./InvoiceModal'),  { ssr: false })
+const RecuSejour    = dynamic(() => import('./RecuSejour'),    { ssr: false })
 
 // Mêmes motifs que la page Sécurité voyageur (lib/securite/identifiers.ts)
 const INCIDENT_TYPES = ALL_INCIDENT_TYPES
@@ -369,10 +370,17 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     setContractSejour(sj)
   }
 
-  const [invoiceLoading, setInvoiceLoading] = useState<string | null>(null)
-  // Fenêtre « Facture » (05/10/2026) : explique la facture de l'app et les
-  // règles de la facture électronique avant d'attribuer un numéro
-  const [invoiceSejour, setInvoiceSejour] = useState<Sejour | null>(null)
+  // Reçu de séjour (30/12/2026), à la place de la facture ; ?recu=ID l'ouvre
+  const [recuSejour, setRecuSejour] = useState<Sejour | null>(null)
+  useEffect(() => {
+    const id = searchParams.get('recu')
+    if (!id) return
+    const sj = sejours.find(x => x.id === id && !x.annule_at)
+    if (sj) setRecuSejour(sj)
+    const url = new URL(window.location.href)
+    url.searchParams.delete('recu')
+    window.history.replaceState({}, '', url.toString())
+  }, [searchParams, sejours])
   // Menu « ⋮ » d'un séjour (modifier, annuler, supprimer)
   const [menuSejourId, setMenuSejourId] = useState<string | null>(null)
   useEffect(() => {
@@ -385,30 +393,6 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
   }, [menuSejourId])
-
-  async function handleInvoiceClick(sj: Sejour): Promise<string | null> {
-    setInvoiceLoading(sj.id)
-    // Onglet ouvert tout de suite (au clic) : ouvert après les appels serveur,
-    // il était bloqué par Safari et certains navigateurs
-    const win = window.open('', '_blank')
-    try {
-      const { getContractsBySejour, issueInvoice } = await import('../contract-actions')
-      const res = await getContractsBySejour(sj.id)
-      const latest = res.contracts?.find(c => c.statut === 'signe') ?? res.contracts?.[0]
-      if (!latest?.id || !latest?.token) { win?.close(); return 'Contrat introuvable pour ce séjour.' }
-      const inv = await issueInvoice(latest.id, voyageur.id)
-      if (inv.error) { win?.close(); return inv.error }
-      const url = `/invoice/${latest.token}`
-      if (win) win.location.href = url
-      else window.location.href = url
-      return null
-    } catch {
-      win?.close()
-      return 'La facture n\'a pas pu être ouverte. Réessaie.'
-    } finally {
-      setInvoiceLoading(null)
-    }
-  }
 
   // Notes inline edit
   const [editingNotes, setEditingNotes] = useState(false)
@@ -917,7 +901,8 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     if (box && on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2
   }, [etape])
 
-  /** Contrat, loyer, caution et facture : comme avant, la page Contrats n'est pas touchée */
+  const recuBtn = (sj: Sejour, cl: string) => sj.annule_at ? null : <button type="button" className={cl} onClick={() => setRecuSejour(sj)}><Receipt size={14} />Reçu</button>
+  /** Contrat, loyer et caution : comme avant, la page Contrats n'est pas touchée */
   const contratActions = (sj: Sejour, cl: 'jc-lnk' | 'jc-cta l') => sj.contrat_plateforme ? null : isDecouverte ? (
     <Link href="/dashboard/abonnement#offre-standard" className={cl} title="Contrats disponibles en Standard"><Lock size={14} />Contrat en Standard</Link>
   ) : (
@@ -927,7 +912,6 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
       {sj.contrat_statut === 'signe' && (
         <>
           <button type="button" className={cl} onClick={() => openDepositModal(sj.id)} disabled={depositLoading === sj.id}><CreditCard size={14} />{depositLoading === sj.id ? '…' : 'Loyer et caution'}</button>
-          <button type="button" className={cl} onClick={() => setInvoiceSejour(sj)}><Receipt size={14} />Facture</button>
           {sj.contrat_lien && (
             // Le PrintButton sur /sign/[token] détecte ?print=1
             <button type="button" className={cl} title="Télécharger le contrat signé en PDF" onClick={() => window.open(sj.contrat_lien + (sj.contrat_lien!.includes('?') ? '&' : '?') + 'print=1', '_blank', 'noopener,noreferrer')}><DownloadSimple size={14} />PDF</button>
@@ -1004,6 +988,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
         <p>{[sj.logement, sj.montant != null ? euros(sj.montant) : 'montant non renseigné', PLATFORMS[sj.contrat_plateforme as PlatformKey]?.label].filter(Boolean).join(' · ')}</p>
         <div className="jf-w">
           <button type="button" className="jc-cta l" onClick={() => openEditSejour(sj)}><Pencil size={14} />Modifier</button>
+          {recuBtn(sj, 'jc-cta l')}
           <Link className="jc-cta l" href="/dashboard/calendrier"><CalendarBlank size={14} />Calendrier</Link>
           {logementId && <Link className="jc-cta l" href={`/dashboard/logements/${logementId}`}><House size={14} />Logement</Link>}
         </div>
@@ -1047,9 +1032,9 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     if (etape === 'contrat') return (
       <div><h3>{sj.contrat_plateforme ? 'Rien à faire ici' : sj.contrat_statut === 'signe' ? 'Contrat signé' : sj.contrat_statut === 'en_attente' ? 'En attente de sa signature' : sj.contrat_statut === 'non_requis' ? 'Pas de contrat pour ce séjour' : `Le contrat de ${prenom}`}</h3>
         <p>{sj.contrat_plateforme ? `Contrat et paiement gérés par ${PLATFORMS[sj.contrat_plateforme as PlatformKey]?.label ?? 'la plateforme'}.`
-          : sj.contrat_statut === 'signe' ? `${sj.contrat_date_signature ? `Signé le ${jourLong(sj.contrat_date_signature.slice(0, 10))}. ` : ''}Le loyer, la caution et la facture se gèrent ici.`
-            : 'Contrat, puis loyer, caution et facture. Si une plateforme s\'en occupe, indique-la en modifiant le séjour.'}</p>
-        <div className="jf-w">{contratActions(sj, 'jc-cta l')}</div></div>
+          : sj.contrat_statut === 'signe' ? `${sj.contrat_date_signature ? `Signé le ${jourLong(sj.contrat_date_signature.slice(0, 10))}. ` : ''}Le loyer et la caution se gèrent ici.`
+            : 'Contrat, puis loyer et caution. Si une plateforme s\'en occupe, indique-la en modifiant le séjour.'}</p>
+        <div className="jf-w">{contratActions(sj, 'jc-cta l')}{sj.contrat_statut === 'signe' && recuBtn(sj, 'jc-cta l')}</div></div>
     )
     if (etape === 'msg') return blocMessage('veille-arrivee', "Le message d'arrivée est prêt", "Rempli avec la fiche du logement. À envoyer la veille de l'arrivée.")
     if (etape === 'arr') return (
@@ -1062,7 +1047,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
     )
     if (etape === 'dep') return phase === 'place' || phase === 'avant'
       ? blocMessage('veille-depart', phase === 'place' ? `${prenom} part ${sj.date_depart === todayISO ? "aujourd'hui" : `le ${frDate(sj.date_depart, { day: 'numeric', month: 'long' })}`}${heure('heure_depart') ? `, avant ${heure('heure_depart')}` : ''}` : 'Les consignes de départ', 'Les consignes sont prêtes, à envoyer la veille du départ.')
-      : <div><h3>Départ le {jourLong(sj.date_depart)}</h3><p>Un souci dans le logement ? Note-le ici, avec les photos et le montant.</p><div className="jf-w">{incidentsBtn(sj, 'jc-cta l')}{checklistBtn(sj, 'jc-cta l')}</div></div>
+      : <div><h3>Départ le {jourLong(sj.date_depart)}</h3><p>Un souci dans le logement ? Note-le ici, avec les photos et le montant.</p><div className="jf-w">{recuBtn(sj, 'jc-cta l')}{incidentsBtn(sj, 'jc-cta l')}{checklistBtn(sj, 'jc-cta l')}</div></div>
     if (!passe) return <div><h3>Une question, 20 secondes</h3><p style={{ margin: 0 }}>Après le départ, tu dis si tu accueillerais {prenom} à nouveau. {airbnb ? 'Ton avis Airbnb se prépare avec ta réponse.' : 'Le message de remerciement est prêt juste après.'}</p></div>
     const merci = airbnb ? null : messagePret('avis')
     return <BilanPanel prenom={prenom} bilan={bilan} airbnb={airbnb} depart={sj.date_depart} today={todayISO}
@@ -1207,7 +1192,7 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
                     </span>
                   </div>
                   <div className="a">{sj.annule_at ? <button type="button" className="jc-lnk" onClick={() => handleRestoreSejour(sj.id)}><ArrowCounterClockwise size={14} />Rétablir</button>
-                    : <>{contratActions(sj, 'jc-lnk')}{checklistBtn(sj, 'jc-lnk')}{incidentsBtn(sj, 'jc-lnk')}</>}</div>
+                    : <>{contratActions(sj, 'jc-lnk')}{recuBtn(sj, 'jc-lnk')}{checklistBtn(sj, 'jc-lnk')}{incidentsBtn(sj, 'jc-lnk')}</>}</div>
                   {!sj.annule_at && sousSejour(sj)}
                   {alerteDeclaration(sj)}
                 </div>
@@ -1315,18 +1300,13 @@ export default function VoyageurDetail({ voyageur, sejours, isFlagged, bailleur,
         />
       )}
 
-      {/* Facture d'un séjour */}
-      {invoiceSejour && (
-        <InvoiceModal
-          guest={`${voyageur.prenom} ${voyageur.nom}`}
-          logement={invoiceSejour.logement}
-          dateArrivee={invoiceSejour.date_arrivee}
-          dateDepart={invoiceSejour.date_depart}
-          montant={invoiceSejour.montant}
-          pays={(invoiceSejour.logement ? logements.find(l => l.nom === invoiceSejour.logement)?.pays : null) ?? 'FR'}
-          loading={invoiceLoading === invoiceSejour.id}
-          onOpen={() => handleInvoiceClick(invoiceSejour)}
-          onClose={() => setInvoiceSejour(null)}
+      {/* Reçu d'un séjour */}
+      {recuSejour && (
+        <RecuSejour
+          sejour={recuSejour} prenom={voyageur.prenom} nom={voyageur.nom} today={todayISO}
+          langue={langueRecu(voyageur.nationalite)}
+          plateforme={recuSejour.contrat_plateforme && !PLATFORMS[recuSejour.contrat_plateforme as PlatformKey]?.isDirect ? PLATFORMS[recuSejour.contrat_plateforme as PlatformKey]?.label ?? 'une plateforme' : null}
+          onClose={() => setRecuSejour(null)}
         />
       )}
 

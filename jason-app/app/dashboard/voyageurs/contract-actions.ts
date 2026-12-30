@@ -4,7 +4,6 @@ import { hasStandardAccess, CONTRACTS_STANDARD_ONLY_MESSAGE } from '@/lib/plans/
 import { revalidatePath } from 'next/cache'
 import { buildEtatDescriptif, cleanCgv, soldeDelai, type ContractDetails, type LogementForContract } from '@/lib/contracts/details'
 import { createClient } from '@/lib/supabase/server'
-import { getServiceClient } from '@/lib/supabase/service'
 import { Resend } from 'resend'
 import { htmlToText } from '@/lib/email/template'
 import { contractFrom, contractInviteEmail } from '@/lib/email/contract-emails'
@@ -290,82 +289,6 @@ export async function restoreContract(contractId: string): Promise<{ error?: str
   revalidatePath('/dashboard/revenus')
   revalidatePath('/dashboard/finances/revenus')
   return { statut }
-}
-
-// ─── Émettre une facture ──────────────────────────────────────────────────────
-// Assigne un numéro de facture séquentiel (une seule fois, via la fonction
-// SQL issue_next_invoice_number qui incrémente profiles.invoice_counter de
-// façon atomique — obligation légale de numérotation sans trou) et snapshot
-// les infos fiscales du bailleur (numéro d'entreprise + mention TVA) sur le
-// contrat, dans l'ordre de priorité logement (conciergerie) > profil.
-
-export async function issueInvoice(contractId: string, voyageurId: string): Promise<{
-  invoiceNumber?: string
-  error?: string
-}> {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: 'Non authentifié.' }
-
-  const { data: contract, error: fetchError } = await supabase
-    .from('contracts')
-    .select('id, statut, logement_id, invoice_number, user_id')
-    .eq('id', contractId)
-    .eq('user_id', user.id)
-    .single()
-
-  if (fetchError || !contract) return { error: 'Contrat introuvable.' }
-  if (contract.statut !== 'signe') return { error: 'Le contrat doit être signé avant d\'émettre une facture.' }
-  if (contract.invoice_number) return { invoiceNumber: contract.invoice_number }
-
-  // Numéro fiscal / mention TVA : celui du logement (propriétaire tiers en
-  // conciergerie) prime sur celui du profil, même logique que l'IBAN.
-  let numeroFiscal: string | null = null
-  let mentionTva: string | null = null
-  if (contract.logement_id) {
-    const { data: logement } = await supabase
-      .from('logements')
-      .select('numero_fiscal, mention_tva')
-      .eq('id', contract.logement_id)
-      .single()
-    numeroFiscal = logement?.numero_fiscal ?? null
-    mentionTva = logement?.mention_tva ?? null
-  }
-  if (!numeroFiscal || !mentionTva) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('entreprise_numero, mention_tva')
-      .eq('id', user.id)
-      .single()
-    numeroFiscal = numeroFiscal ?? profile?.entreprise_numero ?? null
-    mentionTva = mentionTva ?? profile?.mention_tva ?? null
-  }
-
-  // Appel via le service role : l'appartenance du contrat est déjà vérifiée
-  // plus haut (contract filtré sur user.id). La fonction SQL conserve son
-  // contrôle interne (auth.uid() = p_user_id OU service_role) en défense en
-  // profondeur, et n'est plus exposée au rôle `authenticated` via /rpc
-  // (avertissement Security Advisor Supabase 0029).
-  const { data: numeroData, error: rpcError } = await getServiceClient()
-    .rpc('issue_next_invoice_number', { p_user_id: user.id })
-
-  if (rpcError || !numeroData) return { error: rpcError?.message ?? 'Impossible de générer le numéro de facture.' }
-
-  const { error: updateError } = await supabase
-    .from('contracts')
-    .update({
-      invoice_number: numeroData,
-      invoice_issued_at: new Date().toISOString(),
-      bailleur_numero_fiscal: numeroFiscal,
-      bailleur_mention_tva: mentionTva,
-    })
-    .eq('id', contractId)
-    .eq('user_id', user.id)
-
-  if (updateError) return { error: updateError.message }
-
-  revalidatePath(`/dashboard/voyageurs/${voyageurId}`)
-  return { invoiceNumber: numeroData }
 }
 
 // ─── Récupérer le profil bailleur depuis les métadonnées utilisateur ──────────

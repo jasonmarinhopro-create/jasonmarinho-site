@@ -6,7 +6,7 @@
 // - émission et e-reporting au 1/9/2027 seulement pour les loueurs redevables
 //   de TVA ou en para-hôtellerie (au moins 3 des 4 services), même en franchise ;
 // - location meublée sans services (exonérée, art. 261 D 4° CGI) à un
-//   particulier : la facture de l'app suffit, rien ne change en 2027.
+//   particulier : le reçu de l'app suffit, rien ne change en 2027.
 // Pas de hook : utilisable dans un composant serveur ou client.
 
 import Link from 'next/link'
@@ -51,15 +51,15 @@ export default function HostInvoicingNotice({ tone = 'app', proClient = false }:
     <div style={{ background: c.bg, border: `1px solid ${c.border}`, borderRadius: '14px', padding: '16px 18px', fontSize: '13px', lineHeight: 1.6, color: c.text2 }}>
       <p style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 10px', color: c.text, fontWeight: 700, fontSize: '14.5px' }}>
         <Receipt size={18} weight="fill" color={c.accent} />
-        Factures : ce qui change avec la facture électronique
+        Ce qui change avec la facture électronique
       </p>
       <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px', display: 'grid', gap: '8px' }}>
         {row(!proClient, 'Location meublée sans services, voyageur particulier :',
-          'la facture de l’app reste valable, rien ne change en 2027.')}
+          'le reçu de séjour de l’app suffit, rien ne change en 2027.')}
         {row(false, 'Depuis le 1er septembre 2026 :',
           'tu dois pouvoir recevoir les factures électroniques de tes prestataires (ménage, conciergerie). Une plateforme agréée gratuite suffit.')}
         {row(false, 'À partir du 1er septembre 2027, si tu factures la TVA ou proposes au moins 3 services sur 4 (petit-déjeuner, ménage pendant le séjour, linge, accueil) :',
-          `tes factures aux entreprises${proClient ? ' (comme ce client)' : ''} passent par une plateforme agréée et tes ventes aux particuliers sont déclarées. La facture de l’app ne suffira plus : fais-les dans un outil agréé.`)}
+          `tes factures aux entreprises${proClient ? ' (comme ce client)' : ''} passent par une plateforme agréée et tes ventes aux particuliers sont déclarées. Le reçu de séjour n’est pas une facture : fais-les dans un outil agréé.`)}
       </ul>
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
         {partner('Tiime', TIIME_URL, 'Facturation gratuite, plateforme agréée : reçoit et émet tes factures électroniques.')}
