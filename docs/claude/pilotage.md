@@ -39,7 +39,7 @@
 |---|---|---|---|
 | Serveur OVH et nom Guidhôte | Fait le 13/12, jasonmarinho.com redirige | Rien d'urgent | `technique.md`, `docs/bascule-guidhote.md` |
 | Pages de ville | 218 villes, 872 pages (4 par ville) | Continuer, France seulement | `villes.md`, `contenu-local-pages-ville.md` |
-| Études de revenus | 40 études (26 en France, 14 en Europe), toutes au nouveau modèle | Nouvelles villes au même modèle ; relire Bruxelles, Rome, Séville, Munich en janvier ; bilan Google en février | `seo-partenaires.md` |
+| Études de revenus | 42 études (28 en France, 14 en Europe), toutes au nouveau modèle | Nouvelles villes au même modèle ; relire Bruxelles, Rome, Séville, Munich en janvier ; bilan Google en février | `seo-partenaires.md` |
 | Prospection des pros | Essai de deux textes sur 216 pros | Ne rien changer avant la mi-janvier ; e-mails aux nouvelles villes avec l'accord de Jason | `prospection.md`, `fiches-non-revendiquees.md` |
 | Annonces Airbnb (refonte et création) | En vente, espace client prêt, aucune commande encore | Suivre la première commande de bout en bout | `refonte-annonce.md` |
 | Analyser un bien (« bon achat ») | En ligne | Essai par Jason ; décider plus tard d'une formule payante | `espace-hote.md` |

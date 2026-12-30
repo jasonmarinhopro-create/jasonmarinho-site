@@ -2157,6 +2157,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://guidhote.fr/services/simulateurs/revenus-lcd/nantes</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://guidhote.fr/services/simulateurs/revenus-lcd/rennes</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://guidhote.fr/services/simulateurs/revenus-lcd/strasbourg</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>

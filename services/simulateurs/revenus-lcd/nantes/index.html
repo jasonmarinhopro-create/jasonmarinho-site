@@ -22,8 +22,13 @@
   <link rel="manifest" href="/manifest.json?v=2026-06">
   <meta name="theme-color" content="#004C3F">
   <link rel="stylesheet" href="/fonts/site-fonts.css?v=4ea2b64039">
-  <link rel="stylesheet" href="/fonts/phosphor-regular-subset.css?v=cde419c24e">
-  <link rel="stylesheet" href="/fonts/phosphor-bold-subset.css?v=236f77091f">
+<!-- FONTLOAD:START -->
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-normal-site-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/fraunces-italic-site-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/gf/outfit-normal-site-latin.woff2" crossorigin>
+<!-- FONTLOAD:END -->
+  <link rel="stylesheet" href="/fonts/phosphor-regular-subset.css?v=868073a0d4">
+  <link rel="stylesheet" href="/fonts/phosphor-bold-subset.css?v=29999e9550">
   <style>
     :root{--g:#004C3F;--gd:#003329;--y:#FFD56B;--yd:#FFC845;--cr:#F7F5F0;--w:#FDFCF9;--td:#0F1A0D;--tm:#3D5038;--tl:#5F6F5C;--bd:rgba(0,76,63,.10);--bd2:rgba(0,76,63,.18)}
     *{box-sizing:border-box}
@@ -138,13 +143,23 @@
     @media(max-width:860px){.rt,.duel,.rg,.id,.fq{grid-template-columns:minmax(0,1fr)}.rt li,.id>div{padding:20px}.rt strong,.id h3{margin-top:14px}.rg>div{padding:18px;gap:14px}.mos,.mos.n8{grid-template-columns:1fr 1fr;gap:10px}.mos figure,.mos.n4 figure,.mos.n5 figure:nth-child(-n+2){grid-column:1/-1;min-height:250px}.mos.n8 figure,.mos.q.n4 figure{grid-column:span 1;min-height:280px}.mos.n8 figcaption,.mos.q.n4 figcaption{padding:14px}.mos.n8 p,.mos.q.n4 p{font-size:13.5px}.mos.n8 .prix,.mos.q.n4 .prix{flex-wrap:wrap;gap:0 6px}.mos.n8 .prix b,.mos.q.n4 .prix b{font-size:27px}}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rentabilité Airbnb à Nantes : combien ça rapporte ?","description":"Un T2 à Nantes : 12 412 € par an sur Airbnb, 7 298 € après frais. Nouveau plafond de 90 jours, Hellfest, Folle Journée et loyer comparé.","datePublished":"2026-05-17","dateModified":"2026-12-29","author":{"@type":"Person","name":"Jason Marinho","url":"https://guidhote.fr"},"publisher":{"@type":"Organization","name":"Guidhôte","logo":{"@type":"ImageObject","url":"https://guidhote.fr/logo.webp"}},"image":"https://guidhote.fr/img/villes/large/nantes.webp","mainEntityOfPage":"https://guidhote.fr/services/simulateurs/revenus-lcd/nantes"}</script>
-  <script type="application/ld+json" data-schema-bc>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://guidhote.fr/services"},{"@type":"ListItem","position":3,"name":"Simulateurs","item":"https://guidhote.fr/services/simulateurs"},{"@type":"ListItem","position":4,"name":"Estimateur de revenus","item":"https://guidhote.fr/services/simulateurs/revenus-lcd"},{"@type":"ListItem","position":5,"name":"Nantes","item":"https://guidhote.fr/services/simulateurs/revenus-lcd/nantes"}]}</script>
+  <script type="application/ld+json" data-schema-bc>
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://guidhote.fr/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://guidhote.fr/services"},{"@type":"ListItem","position":3,"name":"Simulateurs","item":"https://guidhote.fr/services/simulateurs"},{"@type":"ListItem","position":4,"name":"Estimateur de revenus","item":"https://guidhote.fr/services/simulateurs/revenus-lcd"},{"@type":"ListItem","position":5,"name":"Nantes","item":"https://guidhote.fr/services/simulateurs/revenus-lcd/nantes"}]}
+</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien de jours peut-on louer sa résidence principale à Nantes ?","acceptedAnswer":{"@type":"Answer","text":"Quatre-vingt-dix jours par an. Le conseil municipal a abaissé le plafond de 120 jours le 4 décembre 2026."}},{"@type":"Question","name":"Combien rapporte un Airbnb à Nantes ?","acceptedAnswer":{"@type":"Answer","text":"Un T2 encaisse environ 12 412 € par an. Une fois la commission et le ménage payés, il reste 7 298 €, presque autant qu'un loyer classique (7 920 €)."}},{"@type":"Question","name":"La compensation est-elle obligatoire à Nantes ?","acceptedAnswer":{"@type":"Answer","text":"Pas pour le premier logement d'un particulier. Elle est demandée à partir du deuxième, et à toute société dès le premier."}},{"@type":"Question","name":"Peut-on acheter en SCI pour louer en Airbnb à Nantes ?","acceptedAnswer":{"@type":"Answer","text":"Oui, mais une société doit compenser dès son premier logement, donc créer un logement équivalent dans le même quartier. Le même achat à ton nom évite cette étape."}}]}</script>
   <script defer src="/nav.js"></script>
+<link rel="stylesheet" href="/mise-en-page.css?v=0f70a593d6" data-mep>
 </head>
-<body>
+<body class="pg pg-services">
 <header class="hero">
-  <nav class="breadcrumb lt" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/services">Services</a><span>/</span><a href="/services/simulateurs">Simulateurs</a><span>/</span><a href="/services/simulateurs/revenus-lcd">Revenus</a><span>/</span><span>Nantes</span></nav>
+<!-- PHOTO-VILLE:START --><figure class="hero-photo"><img src="/img/villes/large/nantes.webp" alt="Nantes" width="1440" height="576" decoding="async" fetchpriority="low"><figcaption>Photo : <a href="https://www.pexels.com/photo/29477010/" target="_blank" rel="noopener">Pexels</a></figcaption></figure><style>.hero{position:relative;overflow:hidden;isolation:isolate}.hero-photo{position:absolute;inset:0;z-index:-1;margin:0}.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,26,17,.94) 0%,rgba(0,40,32,.86) 45%,rgba(0,51,41,.55) 100%)}.hero-photo figcaption{position:absolute;right:12px;bottom:8px;z-index:1;font-size:10.5px;color:rgba(255,255,255,.55)}.hero-photo figcaption a{color:inherit}.hero:has(+.facts){padding-bottom:clamp(108px,11vw,134px)}.hero:has(+.facts) .hero-photo figcaption{bottom:66px;left:12px;text-align:right}@media(max-width:720px){.hero-photo:after{background:linear-gradient(180deg,rgba(0,26,17,.9),rgba(0,40,32,.82))}}</style><!-- PHOTO-VILLE:END -->
+  <nav class="breadcrumb lt" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> /
+      <a href="/services">Services</a> /
+      <a href="/services/simulateurs">Simulateurs</a> /
+      <a href="/services/simulateurs/revenus-lcd">Estimateur de revenus</a> /
+      <span>Nantes</span>
+    </nav>
   <div class="tag">Étude de revenus 2026</div>
   <h1>Airbnb à <em>Nantes</em> : combien ça rapporte ?</h1>
   <p class="lede">Les revenus d'un logement, ce qu'il te reste après les frais, la comparaison avec un loyer et les règles de Nantes.</p>
@@ -196,7 +211,7 @@
   <div class="wrap">
     <div class="tag">Rentabilité</div>
     <h2>Airbnb ou <em>loyer classique</em> ?</h2>
-    <p>Rarement un duel aussi serré : 225 nuits pour égaler le loyer, 207 en moyenne. Une dizaine de nuits de plus et la location courte passe devant. En résidence principale, 90 jours rapportent environ 3 176 €, en plus du fait d'y habiter.</p>
+    <p>Rarement un duel aussi serré : 225 nuits pour égaler le loyer, 207 en moyenne. Une vingtaine de nuits de plus et la location courte passe devant. En résidence principale, 90 jours rapportent environ 3 176 €, en plus du fait d'y habiter.</p>
     <div class="duel">
       <div class="a"><div class="k">Un T2 sur Airbnb, par an</div><div class="v">7 298 €</div><div class="k">après la plateforme et le ménage</div>
         <dl><div><dt>Recettes pour 207 nuits</dt><dd>12 412 €</dd></div><div><dt>Commission Airbnb</dt><dd>- 2 309 €</dd></div><div><dt>Ménage, un par séjour</dt><dd>- 2 806 €</dd></div><div><dt>Impôts possibles</dt><dd>- 3 016 €</dd></div></dl></div>
@@ -283,6 +298,11 @@
   </div>
 </section>
 
+<!-- CHIFFRES-VILLE:START --><div class="cv-wrap"><section class="zs"><h2>Le tourisme en chiffres <em>à Nantes</em></h2>
+<p>Capacité d’accueil touristique officielle : ce que trouvent les voyageurs en dehors des locations meublées.</p>
+<div class="zs-cards zs-kpis"><div class="zs-card"><h3><i class="ph-bold ph-users-three"></i>327 734</h3><p style="margin:0;color:var(--tm);font-size:13.5px">habitants</p></div><div class="zs-card"><h3><i class="ph-bold ph-house-line"></i>9 681</h3><p style="margin:0;color:var(--tm);font-size:13.5px">résidences secondaires, 4,9 % des logements</p></div><div class="zs-card"><h3><i class="ph-bold ph-buildings"></i>48</h3><p style="margin:0;color:var(--tm);font-size:13.5px">hôtels, 2 733 chambres</p></div><div class="zs-card"><h3><i class="ph-bold ph-tree-evergreen"></i>1</h3><p style="margin:0;color:var(--tm);font-size:13.5px">camping, 152 emplacements</p></div><div class="zs-card"><h3><i class="ph-bold ph-bed"></i>18</h3><p style="margin:0;color:var(--tm);font-size:13.5px">résidences de tourisme, villages vacances ou auberges (4 592 lits)</p></div></div>
+<p style="margin:14px 0 0;color:var(--td);font-size:14.5px;line-height:1.6;max-width:820px">4,9 % des logements sont des résidences secondaires, proche de la moyenne française (9,7 %).</p><p style="margin:14px 0 0;color:var(--td);font-size:14.5px;line-height:1.6;max-width:820px">Une chambre d’hôtel pour 120 habitants, proche de la moyenne française (une pour 104).</p>
+<p class="zs-src">Sources : <a href="https://www.insee.fr/fr/statistiques/2021703" rel="noopener" target="_blank">Insee, capacité des communes en hébergement touristique 2026</a> · population légale Insee via <a href="https://geo.api.gouv.fr" rel="noopener" target="_blank">geo.api.gouv.fr</a> · <a href="https://www.insee.fr/fr/statistiques/8202349" rel="noopener" target="_blank">Insee, recensement 2023 (logements)</a>.</p></section></div><style>.cv-wrap{max-width:1100px;margin:0 auto;padding:clamp(28px,4vw,48px) clamp(16px,5vw,48px)}main .cv-wrap{padding-left:0;padding-right:0}.cv-wrap .zs{max-width:none;margin:0;padding:0}.cv-wrap h2{font-family:Fraunces,Fraunces Fallback,serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);color:var(--td,#0F1A0D);margin:0 0 6px;line-height:1.2}.cv-wrap h2 em{color:var(--g,#004C3F);font-style:italic}.cv-wrap .zs>p{color:var(--tm,#4a5a4f);font-size:14.5px;line-height:1.6;margin:0 0 16px;max-width:760px}.cv-wrap .zs-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.cv-wrap .zs-card{background:#fff;border:1px solid rgba(0,76,63,.1);border-radius:14px;padding:16px 18px}.cv-wrap .zs-card h3{font-family:Fraunces,'Fraunces Fallback',serif;font-size:24px;font-weight:400;letter-spacing:-.01em;color:var(--td,#0F1A0D);margin:0 0 6px;display:flex;align-items:center;gap:8px}.cv-wrap .zs-card h3 i{color:var(--g,#004C3F)}.cv-wrap .zs-src{font-size:12px;color:var(--tl,#7a877e);margin:12px 0 0;line-height:1.6}.cv-wrap .zs-src a{color:inherit}</style><!-- CHIFFRES-VILLE:END -->
 <section class="sec">
   <div class="wrap faq">
   <div class="fq"><div>
@@ -302,6 +322,18 @@
   </div>
 </section>
 
+<!-- PROS_VILLE_LINKS_START -->
+<section class="eq sec"><style>.eq:not(.sec){padding-top:clamp(32px,4.5vw,56px)!important}.eq h2{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:#0F1A0D;margin:0 0 8px}.eq h2 em{color:#004C3F;font-style:italic;font-weight:300}.eq .eq-p{font-size:16px;line-height:1.6;color:#3D5038;margin:0 0 20px;max-width:760px}.eq-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}.eq .eq-c{position:relative;isolation:isolate;overflow:hidden;min-height:380px;border-radius:22px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;background:#004C3F}.eq-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.eq-c:hover img{transform:scale(1.05)}.eq-c:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,17,0) 15%,rgba(0,26,17,.7) 58%,rgba(0,26,17,.95) 100%)}.eq-c:focus-visible{outline:3px solid #FFD56B;outline-offset:3px}.eq-t{display:block;padding:24px 22px;width:100%}.eq-t b{display:block;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:400;font-size:clamp(22px,2vw,27px);line-height:1.15;color:#fff}.eq-t small{display:block;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.92);margin:7px 0 16px}.eq-t i.eq-b{display:inline-flex;align-items:center;gap:8px;background:#FFD56B;color:#0F1A0D;font-style:normal;font-weight:600;font-size:14px;border-radius:12px;padding:10px 16px}@media(prefers-reduced-motion:reduce){.eq-c img{transition:none}}@media(max-width:860px){.eq-g{grid-template-columns:1fr}.eq .eq-c{min-height:250px}.eq-t{padding:20px 18px}}</style><div class="wrap">
+  <h2>Ton équipe <em>à Nantes</em></h2>
+  <p class="eq-p">Trois métiers changent tes avis et tes réservations. Tu les contactes directement, sans commission.</p>
+  <div class="eq-g">
+    <a class="eq-c" href="/photographe-lcd-nantes"><img src="/img/etudes/equipe-photo.webp" srcset="/img/etudes/equipe-photo-480.webp 480w, /img/etudes/equipe-photo.webp 960w" sizes="(max-width:860px) 92vw, 520px" alt="" width="960" height="640" loading="lazy" decoding="async"><span class="eq-t"><b>Photographe et vidéaste à Nantes</b><small>Les prix, les photos à demander et l'annuaire des pros.</small><i class="eq-b">Trouver un photographe <span aria-hidden="true">→</span></i></span></a>
+    <a class="eq-c" href="/menage-lcd-nantes"><img src="/img/etudes/equipe-menage.webp" srcset="/img/etudes/equipe-menage-480.webp 480w, /img/etudes/equipe-menage.webp 960w" sizes="(max-width:860px) 92vw, 520px" alt="" width="960" height="640" loading="lazy" decoding="async"><span class="eq-t"><b>Équipe de ménage à Nantes</b><small>Les tarifs entre deux voyageurs et la liste à leur donner.</small><i class="eq-b">Trouver une équipe <span aria-hidden="true">→</span></i></span></a>
+    <a class="eq-c" href="/depannage-lcd-nantes"><img src="/img/etudes/equipe-depannage.webp" srcset="/img/etudes/equipe-depannage-480.webp 480w, /img/etudes/equipe-depannage.webp 960w" sizes="(max-width:860px) 92vw, 520px" alt="" width="960" height="640" loading="lazy" decoding="async"><span class="eq-t"><b>Dépannage à Nantes</b><small>Fuite, panne, serrure : qui appeler avant l'urgence.</small><i class="eq-b">Trouver un dépanneur <span aria-hidden="true">→</span></i></span></a>
+  </div>
+  <p style="font-size:12.5px;color:#5B6B57;margin:10px 0 0">Photos d'ambiance : <a href="https://www.pexels.com/photo/man-using-black-dslr-camera-2880885/" target="_blank" rel="noopener nofollow" style="color:inherit">Vidal Balielo Jr.</a>, <a href="https://www.pexels.com/photo/housekeepers-changing-bedding-in-hotel-room-9462742/" target="_blank" rel="noopener nofollow" style="color:inherit">Liliana Drew</a>, <a href="https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/" target="_blank" rel="noopener nofollow" style="color:inherit">Sergei Starostin</a> (Pexels).</p>
+</div></section>
+<!-- PROS_VILLE_LINKS_END -->
 <section class="sec cta-s">
   <div class="wrap"><div class="cta-b">
     <div><h2>Tu loues déjà à Nantes ? <em>Compare tes vrais chiffres</em></h2>
@@ -323,5 +355,6 @@
   })
 })()
 </script>
+<!-- FILLTOP:START --><script>(function(){var el=document.body;for(var d=0;d<5&&el;d++){var nx=null,k=el.children;for(var i=0;i<k.length;i++){var c=k[i];if(c.id==='nav'||c.id==='mob'||/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(c.tagName))continue;var s=getComputedStyle(c);if(s.position==='fixed'||s.position==='absolute'||s.display==='none'||c.getBoundingClientRect().height<1)continue;nx=c;break}if(!nx)return;var cs=getComputedStyle(nx),r=nx.getBoundingClientRect(),m=/rgba?\(([^)]+)\)/.exec(cs.backgroundColor),a=m?m[1].split(',').map(parseFloat):[],bg=(a.length>3?a[3]:a.length?1:0)>=.5||(cs.backgroundImage&&cs.backgroundImage!=='none');if(bg&&r.width>=innerWidth*.97){var g=Math.round(r.top+(scrollY||0));if(g>=1&&g<=140){nx.style.marginTop=(parseFloat(cs.marginTop)-g)+'px';nx.style.paddingTop=(parseFloat(cs.paddingTop)+g)+'px'}return}el=nx}})()</script><!-- FILLTOP:END -->
 </body>
 </html>

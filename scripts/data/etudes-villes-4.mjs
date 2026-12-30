@@ -12,7 +12,7 @@ export const LOT4 = {
       `L'annonce moyenne laisse ${e(c.reste)} après frais, contre ${e(c.loyerAn)} de loyers. <b>À quelques nuits près, c'est pareil</b>.`,
       `Bonne nouvelle pour un particulier : <b>un premier logement sans compensation</b>, même en plein centre. L'autorisation dure quatre ans.`,
     ],
-    versus: (c, e) => `Rarement un duel aussi serré : ${c.seuil} nuits pour égaler le loyer, ${c.n} en moyenne. Une dizaine de nuits de plus et la location courte passe devant. En résidence principale, 90 jours rapportent environ ${e(c.plafond(90))}, en plus du fait d'y habiter.`,
+    versus: (c, e) => `Rarement un duel aussi serré : ${c.seuil} nuits pour égaler le loyer, ${c.n} en moyenne. Une vingtaine de nuits de plus et la location courte passe devant. En résidence principale, 90 jours rapportent environ ${e(c.plafond(90))}, en plus du fait d'y habiter.`,
     achat: (c, e) => `À ${e(c.prixM2)} le m², Nantes reste sous Lyon ou Bordeaux. Mais compte bien la durée : l'autorisation d'un particulier vaut quatre ans, renouvelable une fois. Ton crédit, lui, court bien plus longtemps. Prévois dès l'achat ce que tu feras au bout de huit ans.`,
     ou: {
       titre: 'Entre Loire, <em>château et Machines</em>', tag: 'Quartiers',
@@ -67,7 +67,7 @@ export const LOT4 = {
       `La raison est simple : cette annonce n'est ouverte que <b>${c.ouvert} nuits</b> par an. Beaucoup d'hôtes louent quand ils s'absentent.`,
       `Pour investir, <b>un seul logement par foyer fiscal</b> peut être autorisé, et une SCI n'y a pas droit.`,
     ],
-    versus: (c, e) => `Pour passer devant, il faudrait ${c.seuil} nuits louées, presque le double de la moyenne actuelle (${c.n}). C'est jouable à l'année près de la gare, avec une clientèle de semaine. En louant seulement l'été, non.`,
+    versus: (c, e) => `Pour passer devant, il faudrait ${c.seuil} nuits louées, plus du double de la moyenne actuelle (${c.n}). C'est jouable à l'année près de la gare, avec une clientèle de semaine. En louant seulement l'été, non.`,
     achat: (c, e) => `Le m² est à ${e(c.prixM2)}, plus cher qu'à Nantes ou à Toulouse, alors que la nuit se vend au même prix. Rennes manque de logements pour ses étudiants : un petit appartement s'y loue vite à l'année. C'est ta solution de repli, et peut-être ta première idée.`,
     ou: {
       titre: 'Du <em>pan de bois</em> à la gare', tag: 'Quartiers',
