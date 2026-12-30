@@ -43,8 +43,8 @@
 | Prospection des pros | Essai de deux textes sur 216 pros | Ne rien changer avant la mi-janvier ; e-mails aux nouvelles villes avec l'accord de Jason | `prospection.md`, `fiches-non-revendiquees.md` |
 | Annonces Airbnb (refonte et création) | En vente, espace client prêt, aucune commande encore | Suivre la première commande de bout en bout | `refonte-annonce.md` |
 | Analyser un bien (« bon achat ») | En ligne | Essai par Jason ; décider plus tard d'une formule payante | `espace-hote.md` |
-| **Mes finances** | Les 4 onglets et 3 formulaires au nouveau style | **À reprendre** : facture, caution, import de fichiers. **Assistant de contrat : ne pas y toucher** (Jason, 30/12), il ira chez Driing ; plus tard, lire les contrats de Driing pour les afficher ici. Facture, caution (Stripe) et import restent dans Guidhôte | `espace-hote.md`, `design-app.md` |
-| **Trouver des voyageurs** | Refait le 25/12, corrigé le 30/12 après l'essai de Jason : **les groupes Facebook d'abord**, dates à glisser | Nouvel essai par Jason | `espace-hote.md` |
+| **Mes finances** | Les 4 onglets et 3 formulaires au nouveau style | **À reprendre** : caution et import. Facture : ne pas la refaire, elle dépend du contrat (donc de Driing) et la facture électronique arrive ; idée d'un simple « reçu de séjour » montrée à Jason le 30/12, réponse attendue. **Assistant de contrat : ne pas y toucher** (Jason, 30/12), il ira chez Driing ; plus tard, lire les contrats de Driing pour les afficher ici. Caution (Stripe) et import restent dans Guidhôte | `espace-hote.md`, `design-app.md` |
+| Trouver des voyageurs | Fini le 30/12 (« elle est très bien maintenant ») : groupes Facebook d'abord, dates à glisser | Rien | `espace-hote.md` |
 | Espace investisseur | Refait le 25/12 | Impôts à revoir à la loi de finances 2027 ; relecture par un professionnel ; rappel avant l'effacement à 12 mois (accord attendu) | `espace-hote.md` |
 | Plusieurs logements, conciergeries | Tout s'adapte au logement choisi | Ménage par équipe : maquette prête, attendre une première conciergerie | `espace-hote.md` |
 | Formations | Bibliothèque refaite, une nouveauté par mois | Réglages de la tâche du 4 janvier (Jason) ; relire les autres leçons de réglementation en janvier | `formations.md` |
@@ -58,10 +58,9 @@
 
 ### Ordre conseillé
 1. **Janvier, les dates** : pages 2027 et taxe de séjour (`passage-2027.md`), bilan de la prospection.
-2. **Mes finances** : facture, puis caution, puis import. Pas le contrat.
-3. **Trouver des voyageurs** : ajustements après le nouvel essai de Jason.
-4. **Déclarations voyageurs** et anciennes pages admin, au nouveau style.
-5. **Site personnel jasonmarinho.com** (partie 5).
+2. **Mes finances** : caution, puis import. Ni le contrat, ni la facture.
+3. **Déclarations voyageurs** et anciennes pages admin, au nouveau style.
+4. **Site personnel jasonmarinho.com** (partie 5).
 En continu : villes, études, première commande de refonte.
 
 ---
@@ -79,18 +78,19 @@ En continu : villes, études, première commande de refonte.
 
 ## 4. Conversations et tâches programmées
 
-**Titres** : toujours « Guidhôte : sujet (état) » (Jason, 30/12). La conversation « chef d'orchestre » lui dit à chaque fois où on en est et lui fait les rappels.
+**Une équipe, pas une conversation par écran** (Jason, 30/12/2026 : « il y en a trop pour rien »). Jason parle surtout au chef d'orchestre, qui répartit. Titres : « Guidhôte : rôle ». Pas de nouvelle conversation pour une page : elle va au membre de l'équipe concerné. Une conversation devenue trop longue se remplace par une neuve du même nom : tout ce qui compte est dans `docs/claude/`.
 
-**Principe** : une conversation par sujet, archivée quand le sujet est fini. Archiver ne supprime rien : elle se rouvre. Tout ce qui compte est écrit dans `docs/claude/`, une nouvelle conversation peut donc reprendre n'importe quel sujet.
+| Conversation | S'occupe de | Lit d'abord |
+|---|---|---|
+| Guidhôte : chef d'orchestre | Priorités, rappels, site public, villes, études, SEO, blog, serveur ; répartit le travail | ce fichier |
+| Guidhôte : hôtes | Tout l'espace hôte de l'app : accueil, réservations, Mes finances, Trouver des voyageurs, formations (et formations obligatoires), plusieurs logements et conciergeries, commandes d'annonces Airbnb | `espace-hote.md`, `design-app.md`, puis `formations.md` ou `refonte-annonce.md` |
+| Guidhôte : pros | Photographes, ménage, dépannage : espace pro, annuaires, fiches à revendiquer, prospection, réponses aux pros | `pros-annuaire.md`, `prospection.md`, `fiches-non-revendiquees.md` |
+| Guidhôte : investisseurs | Espace investisseur, « Analyser un bien », prêt et dossier | `espace-hote.md` (parties investisseur) |
+| Guidhôte : admin | Pages d'administration, état de santé, lenteurs | `design-app.md`, `technique.md` |
+| Guidhôte : comptable | L'argent de Jason : Stripe, page Ventes, factures à ranger, rappels Urssaf. Lecture seule sur Stripe, ne déclare rien, aucun montant dans le dépôt | `paiements-stripe.md`, `pros-annuaire.md` (partie Ventes) |
+| Guidhôte : community manager | Réseaux sociaux et guide YouTube du lundi | `reseaux-sociaux.md` |
 
-| Conversation gardée | Pourquoi |
-|---|---|
-| Guidhôte : chef d'orchestre | Priorités, villes, études, lancement des autres |
-| Community manager | Réseaux sociaux ; porte le guide YouTube du lundi |
-| Prospection | Porte les réponses aux pros chaque matin de semaine |
-| Fiches des pros à revendiquer | Porte les points du 4 et du 18 janvier |
-| Annonces Airbnb | Commandes, et question ouverte sur l'article « paiement en direct » |
-| Mes finances, Trouver des voyageurs, Formations, Plusieurs logements, Formations obligatoires | Chantiers avec un reste à faire (tableau ci-dessus) |
+**Repris des conversations fermées le 30/12, réponse de Jason attendue** : réécrire l'article sur le paiement en direct (hôtes) ; attendre une première conciergerie avant le ménage par équipe, maquette prête (hôtes) ; relever les antennes Croix-Rouge et Protection civile par département, données déjà lues sur la branche `claude/centres-formation`, à ne pas supprimer (hôtes) ; rappel avant l'effacement à 12 mois (investisseurs).
 
 **Une conversation qui porte une tâche programmée ne doit pas être archivée** sans déplacer la tâche.
 
@@ -98,7 +98,7 @@ En continu : villes, études, première commande de refonte.
 |---|---|
 | Actualités | chaque jour, 10 h 02 |
 | Community manager | chaque jour, 11 h 37 |
-| Réponses aux pros à rédiger | en semaine, 10 h 17 |
+| Réponses aux pros à rédiger (conversation pros) | en semaine, 10 h 17 |
 | Rédaction article | lundi, mercredi, vendredi, 10 h |
 | Contrôle du blog | lundi, 5 h 51 |
 | Guide YouTube | lundi, 9 h 36 |
@@ -106,12 +106,13 @@ En continu : villes, études, première commande de refonte.
 
 ---
 
-Projet bêta de Claude Code : écarté pour l'instant (30/12), il consomme plus et il n'y a qu'un projet.
+Projet bêta de Claude Code : écarté pour l'instant (30/12), il consomme plus et il n'y a qu'un projet. À revoir au lancement du site personnel.
 
 ## 5. Prochain projet : le site personnel jasonmarinho.com
 
 - Un premier jet existe sur la branche `claude/site-perso-jasonmarinho` (dossier `site-perso/`, rien en ligne) : repartir de là, avec le logo JM.
 - **La vision (Jason, 30/12)** : son « Jarvis », l'endroit où il structure toute sa vie (quotidien, amis, voyages, famille, projets), relié à tous ses autres projets. D'abord Guidhôte qui tourne tout seul, ensuite celui-ci.
+- **Si l'idée devient un produit pour les autres** : dépôt neuf et autre nom, jamais le dépôt personnel rendu public (tout son historique deviendrait lisible).
 - **Dépôt privé obligatoire** : celui de Guidhôte est public, rien de sa vie privée ne doit y entrer. Espace personnel derrière une connexion.
 - **Dépôt à part**, même compte GitHub, même serveur OVH, un dossier et un Docker par projet (déjà prévu ainsi) : ajouter un site ne touche pas aux autres.
 - **Piège** : les anciennes adresses de jasonmarinho.com redirigent vers guidhote.fr, et doivent continuer sans limite. Le site personnel ne prend que l'accueil et ses propres pages. Repère prévu : juin 2027, quand Google aura bien suivi le changement d'adresse. Le construire et le relire avant ne gêne rien, tant qu'il n'est pas en ligne sur ce domaine.
@@ -122,7 +123,7 @@ Projet bêta de Claude Code : écarté pour l'instant (30/12), il consomme plus 
 
 - [ ] Avant le 4 janvier : dans la tâche « Nouveauté Formations du mois », ajouter le dépôt et Supabase.
 - [ ] Avant le 31 janvier : déclaration Urssaf.
-- [ ] Réessayer « Cette semaine » (Trouver des voyageurs, corrigé le 30/12), « Estimer un bien » avec son PDF, la cloche et SOS Hôte sur téléphone.
+- [ ] Essayer « Estimer un bien » avec son PDF, la cloche et SOS Hôte sur téléphone.
 - [ ] Toucher une fois le lien du livret et celui de l'avis Google dans son message d'arrivée.
 - [ ] Imprimer l'affiche et scanner le Wi-Fi.
 - [ ] LegalPlace : réduction et date de fin du code ; ouvrir une fois les liens AirDNA, Sport Découverte et Bankin'.
