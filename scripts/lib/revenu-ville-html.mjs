@@ -11,7 +11,7 @@
 //   <section style="background:var(--g);color:#fff   pros de la ville juste avant (inject-pros-links)
 
 import { ETUDES } from '../data/etudes-villes.mjs'
-import { ETUDE_CSS, sectionsEtude } from './etude-ville-html.mjs'
+import { ETUDE_CSS, sectionsEtude, refs } from './etude-ville-html.mjs'
 import { rentabilite, horsFrance } from './rentabilite-ville.mjs'
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -108,8 +108,8 @@ export function buildRevenuVille(city, ctx) {
 ${neighbours.map(n => `        <tr><td><a href="${n.url}">${esc(nomDe(n.ville))}</a></td><td>${n.occ} %</td><td>${n.adr} €</td><td>${eur(n.t2)}</td></tr>`).join('\n')}
       </tbody>
     </table></div>
-    <p class="src">Mêmes calculs pour chaque ville : ${neighbours.some(n => n.ouvert) || bench.ouvert ? `T2 loué toute l'année, ou sur les nuits d'ouverture habituelles pour une station de ski` : `T2 loué toute l'année`}, annonce correcte. Les repères datent de 2026, sources sur la page de chaque ville.</p>
-    <p class="src"><a href="/services/simulateurs/comparer-villes?villes=${[city.ville, ...neighbours.slice(0, 3).map(n => n.ville)].map(v => encodeURIComponent(v)).join(',')}" style="color:var(--g);font-weight:600">Comparer ${esc(nom)} et ses voisines côte à côte</a> dans le comparateur de villes.</p>
+    ${E ? '<div class="refs"><div><i class="ph-bold ph-calculator" aria-hidden="true"></i><span>' : '<p class="src">'}Mêmes calculs pour chaque ville : ${neighbours.some(n => n.ouvert) || bench.ouvert ? `T2 loué toute l'année, ou sur les nuits d'ouverture habituelles pour une station de ski` : `T2 loué toute l'année`}, annonce correcte. Les repères datent de 2026, sources sur la page de chaque ville.${E ? '</span></div></div>' : '</p>'}
+    <p${E ? ' style="margin:16px 0 0"' : ' class="src"'}><a href="/services/simulateurs/comparer-villes?villes=${[city.ville, ...neighbours.slice(0, 3).map(n => n.ville)].map(v => encodeURIComponent(v)).join(',')}" style="color:var(--g);font-weight:600">Comparer ${esc(nom)} et ses voisines côte à côte</a> dans le comparateur de villes.</p>
   </div>
 </section>` : ''
 
@@ -267,7 +267,7 @@ ${E ? ETUDE_CSS + '\n' : ''}  </style>
   <div><div class="v">${nights}</div><div class="l">nuits louées par an</div></div>
   <div><div class="v">${(bench.saisonHaute.length)} mois</div><div class="l">de haute saison</div></div>
 </div>
-${E ? `<p class="src facts-src">${S.source}</p>\n\n${S.retenir}` : `<p class="src facts-src">Chiffres du marché : ${esc(source)}. ${city.noteChiffres ? city.noteChiffres : 'Moyennes tous canaux (Airbnb, Booking, en direct).'}</p>`}
+${E ? `${refs(['book-open-text', S.source])}\n\n${S.retenir}` : `<p class="src facts-src">Chiffres du marché : ${esc(source)}. ${city.noteChiffres ? city.noteChiffres : 'Moyennes tous canaux (Airbnb, Booking, en direct).'}</p>`}
 
 <section class="sec">
   <div class="wrap">
@@ -333,13 +333,13 @@ ${city.quartiers.map(q => `      <div class="card"><b>${esc(q.nom)}</b><span>${q
 ${nb}
 
 <section class="sec">
-  <div class="wrap faq">
-    <h2 class="faq-h">Questions fréquentes</h2>
+  <div class="wrap faq">${E ? '\n  <div class="fq"><div>\n    <div class="tag">Questions</div>' : ''}
+    <h2 class="faq-h">Questions fréquentes${E ? ` <em>sur ${esc(nom)}</em>` : ''}</h2>${E ? '\n    <p class="i">Les réponses courtes, avec les mêmes chiffres que plus haut.</p>\n  </div><div>' : ''}
 ${faq.map(f => `    <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
     <div class="actions">
       <button class="btn o" type="button" onclick="window.print()">Enregistrer en PDF</button>
       <button class="btn o" type="button" id="share">Partager cette page</button>
-    </div>
+    </div>${E ? '\n  </div></div>' : ''}
   </div>
 </section>
 
