@@ -114,6 +114,7 @@ une story à chaque demande reçue).
   crête sous -2 dBFS). `render.mjs` (`musiqueDuReel`) en prend une d'après le
   slug, ou celle du champ `musique` (`false` : muet) ; boucle si le Reel est
   plus long, fondus d'entrée et de fin.
+- **Texte faux corrigé (30/12/2026, Grenoble)** : « Pas encore de photographes dans le secteur » n'apparaît que si aucun pro n'a rien reçu. Un aperçu à débloquer (`apercus_to`) donne « Signalée à un pro du secteur », un envoi complet « Envoyée à ».
 
 ## Nos réponses revenues comme commentaires (correctif du 28/11/2026)
 

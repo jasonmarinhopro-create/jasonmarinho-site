@@ -34,6 +34,16 @@ describe('stories « Nouvelle demande »', () => {
     expect(s.frames.some((f: { titre?: string }) => f.titre === 'Pas encore d’équipes de ménage *dans le secteur*')).toBe(true)
     expect(checkStories(s)).toEqual([])
   })
+  it('un pro prévenu par un simple aperçu : jamais « pas encore de pros »', () => {
+    const texte = (o: Record<string, unknown>) => { const s = demandeStories(regrouper([row(o)])[0]); expect(checkStories(s)).toEqual([]); return JSON.stringify(s) }
+    const un = texte({ status: 'sans_pro', sent_to: [], apercus_to: [{ id: 'p1' }] })
+    expect(un).not.toContain('Pas encore')
+    expect(un).toContain('Signalée à *un pro* du secteur')
+    expect(texte({ status: 'sans_pro', sent_to: [], apercus_to: [{ id: 'p1' }, { id: 'p2' }] })).toContain('Signalée aux *2 photographes* les plus proches')
+    // Envoi complet et aperçu : seul l'envoi complet est compté
+    expect(texte({ sent_to: [{ id: 'p1' }], apercus_to: [{ id: 'p2' }] })).toContain('Envoyée à *un pro* du secteur')
+    expect(texte({ status: 'sans_pro', sent_to: [], apercus_to: [] })).toContain('Pas encore de photographes')
+  })
   it('ni astérisque ni tiret cadratin repris du texte saisi', () => {
     const [g] = regrouper([row({ logement: 'T3 *vue* — lac', quand: 'Vite' })])
     const txt = JSON.stringify(demandeStories(g))

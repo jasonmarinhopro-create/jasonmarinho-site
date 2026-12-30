@@ -53,8 +53,14 @@ export function demandeStories({ key, rows }) {
   const lieu = villes.length === 1 ? villes[0] : villes.length === 2 ? `${villes[0]} et ${villes[1]}` : `${villes.slice(0, -1).join(', ')} et ${villes.at(-1)}`
   const slugV = villeSlug(villes[0])
   const photo = PHOTOS_VILLES[slugV] ? `pexels:${PHOTOS_VILLES[slugV]}` : `pexels:${m.recherche}`
-  const pros = new Set(rows.flatMap(r => (Array.isArray(r.sent_to) ? r.sent_to : []).map(x => x?.id).filter(Boolean))).size
-  const sansPro = !pros || rows.every(r => r.status === 'sans_pro')
+  const compter = col => new Set(rows.flatMap(r => (Array.isArray(r[col]) ? r[col] : []).map(x => x?.id).filter(Boolean))).size
+  // « Pas encore de pros » seulement si personne n'a été prévenu. Un pro qui n'a
+  // reçu qu'un aperçu à débloquer (apercus_to) existe bien dans le secteur
+  // (30/12/2026, Grenoble : la story disait le contraire). « Signalée » dans ce
+  // cas, car la demande complète ne lui a pas été envoyée.
+  const envoyes = compter('sent_to')
+  const pros = envoyes || compter('apercus_to')
+  const verbe = envoyes ? 'Envoyée' : 'Signalée'
 
   const titre = `${m.qui.charAt(0).toUpperCase()}${m.qui.slice(1)} recherché${d.metier === 'menage' ? 'e' : ''} à *${lieu}*`
   const frames = [{
@@ -71,9 +77,9 @@ export function demandeStories({ key, rows }) {
   ].filter(Boolean).slice(0, 4)
   if (items.length >= 2) frames.push({ type: 'liste', kicker: 'La demande', titre: 'Ce qu’il *faut*', items })
   else if (items.length === 1) frames.push({ type: 'point', titre: 'La *demande*', texte: items[0] })
-  frames.push(sansPro
+  frames.push(!pros
     ? { type: 'point', titre: `Pas encore ${/^[aeéiou]/i.test(m.pros) ? 'd’' : 'de '}${m.pros} *dans le secteur*`, texte: `Tu es dans le coin ? Crée ta fiche gratuite sur guidhote.fr, ta première demande est offerte : les prochaines de ${villes.length === 1 ? 'ta ville' : 'ton secteur'} arriveront chez toi.` }
-    : { type: 'point', titre: pros > 1 ? `Envoyée aux *${pros} ${m.pros}* les plus proches` : 'Envoyée à *un pro* du secteur', texte: 'En direct, sans commission. Tu es pro dans le secteur ? Crée ta fiche gratuite : ta première demande est offerte.' })
+    : { type: 'point', titre: pros > 1 ? `${verbe} aux *${pros} ${m.pros}* les plus proches` : `${verbe} à *un pro* du secteur`, texte: 'En direct, sans commission. Tu es pro dans le secteur ? Crée ta fiche gratuite : ta première demande est offerte.' })
   frames.push({ type: 'astuce', kicker: 'Tu cherches un pro ?', titre: 'Décris ton besoin *une fois*', texte: 'Sur guidhote.fr, rubrique Trouver un pro : ta demande part aux pros les plus proches, gratuitement.' })
   return { format: 'stories', slug: demandeSlug(key), maintenant: true, frames: frames.slice(0, 4) }
 }

@@ -239,7 +239,7 @@ async function publishStoriesSpec(spec) {
  */
 async function demandesAAnnoncer() {
   const since = new Date(Date.now() - DEMANDES_FENETRE_H * 3600000).toISOString()
-  const rows = await rest(`demandes_hotes?select=id,created_at,groupe,metier,ville,logement,quand,frequence,etablissement,status,sent_to&created_at=gte.${since}&order=created_at.asc&limit=100`)
+  const rows = await rest(`demandes_hotes?select=id,created_at,groupe,metier,ville,logement,quand,frequence,etablissement,status,sent_to,apercus_to&created_at=gte.${since}&order=created_at.asc&limit=100`)
   if (!rows.length) return []
   const recent = await rest(`social_posts?select=media_urls,body,created_at&created_at=gte.${new Date(Date.now() - 4 * 86400000).toISOString()}`)
   const faits = new Set(recent.flatMap(p => (p.media_urls ?? []).map(u => (/\/auto\/\d{4}-\d{2}-\d{2}-(demande-[a-z0-9]+)\//.exec(u) ?? [])[1]).filter(Boolean)))
