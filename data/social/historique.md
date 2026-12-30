@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 1, réponses en attente d'envoi 0, envoyées 1, ignorés 3, échecs 0).
-Mis à jour le 2026-12-29 23:43 UTC.
+Mis à jour le 2026-12-30 01:18 UTC.
 
 - 2027-01-07 · reel · (manuel) · FB - · IG - · « Taxe de séjour sur Airbnb : qui la collecte, et combien ? »
 - 2026-12-31 · carrousel · linkedin-100-euros-airbnb · FB - · IG - · LinkedIn pending · « 100 € la nuit sur Airbnb. Dans cet exemple, il en reste 43. »
