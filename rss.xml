@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Ménage LCD : 6 réflexes quand tu découvres un dégât pendant un turnover, pour protéger ton équipe</title>
+      <link>https://guidhote.fr/blog/menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Verre brisé, tache, meuble abîmé : 6 réflexes pour une équipe de ménage LCD qui découvre un dégât en plein turnover, sans être accusée à tort.</description>
+      <category>Ressources</category>
+    </item>
     <item>
       <title>Mon annonce Airbnb n&apos;a pas de réservation : 7 causes à vérifier dans l&apos;ordre</title>
       <link>https://guidhote.fr/blog/annonce-airbnb-sans-reservation-7-causes</link>
@@ -32,6 +40,14 @@
       <category>Réglementation</category>
     </item>
     <item>
+      <title>Humidité et moisissures en LCD : 6 règles pour garder un logement sain tout l&apos;hiver</title>
+      <link>https://guidhote.fr/blog/humidite-moisissures-lcd-6-regles-hiver-voyageurs</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/humidite-moisissures-lcd-6-regles-hiver-voyageurs</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Buée, odeur de renfermé, taches noires : 6 règles simples pour gérer l&apos;humidité de ton logement en location courte durée et protéger tes avis cet hiver.</description>
+      <category>Expérience</category>
+    </item>
+    <item>
       <title>Départ tardif en LCD : 6 règles pour accepter un late check-out sans bloquer ton ménage</title>
       <link>https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</link>
       <guid isPermaLink="true">https://guidhote.fr/blog/depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage</guid>
@@ -46,6 +62,14 @@
       <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
       <description>Domiciliation à Paris pour ta conciergerie ou ta société de location saisonnière : CFE minimum de 399 € de base, règles, prix d&apos;une adresse à Paris.</description>
       <category>Conciergerie</category>
+    </item>
+    <item>
+      <title>Ménage en profondeur en janvier : 6 chantiers à confier à ton équipe de ménage pendant le creux</title>
+      <link>https://guidhote.fr/blog/menage-profondeur-lcd-janvier-6-chantiers-equipe-menage</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/menage-profondeur-lcd-janvier-6-chantiers-equipe-menage</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Janvier est calme : profite-en pour un ménage en profondeur de ta LCD. 6 chantiers à caler avec ton équipe de ménage, dans l&apos;ordre, sans bloquer tes dates.</description>
+      <category>Expérience</category>
     </item>
     <item>
       <title>Gel et dégât des eaux en LCD : 6 réflexes pour protéger ton logement pendant une vague de froid</title>
@@ -382,30 +406,6 @@
       <pubDate>Mon, 28 Sep 2026 08:00:00 GMT</pubDate>
       <description>Prises internationales, USB-C, multiprise, chargeur sans fil : 7 essentiels pour équiper ta location courte durée et rassurer tes voyageurs étrangers.</description>
       <category>Expérience</category>
-    </item>
-    <item>
-      <title>Réclamation voyageur pendant le séjour : la méthode en 5 étapes pour désamorcer et sauver l&apos;avis</title>
-      <link>https://guidhote.fr/blog/reclamation-voyageur-pendant-sejour-methode-5-etapes</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/reclamation-voyageur-pendant-sejour-methode-5-etapes</guid>
-      <pubDate>Fri, 25 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Un voyageur se plaint pendant son séjour ? La méthode en 5 étapes pour désamorcer, éviter le mauvais avis et parfois finir sur un 5 étoiles.</description>
-      <category>Expérience</category>
-    </item>
-    <item>
-      <title>Kit hivernal en LCD : 7 essentiels à ajouter avant novembre pour transformer tes séjours d&apos;hiver en avis 5 étoiles</title>
-      <link>https://guidhote.fr/blog/kit-hivernal-lcd-7-essentiels-avant-novembre-avis-5-etoiles</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/kit-hivernal-lcd-7-essentiels-avant-novembre-avis-5-etoiles</guid>
-      <pubDate>Wed, 23 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Plaids, tapis d&apos;entrée, kit dégivrage, boissons chaudes, idées d&apos;activités : 7 essentiels à prévoir avant novembre pour des séjours d&apos;hiver réussis.</description>
-      <category>Expérience</category>
-    </item>
-    <item>
-      <title>Reporting mensuel LCD : 7 indicateurs à suivre chaque mois pour piloter ton activité</title>
-      <link>https://guidhote.fr/blog/reporting-mensuel-lcd-7-indicateurs-piloter-activite</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/reporting-mensuel-lcd-7-indicateurs-piloter-activite</guid>
-      <pubDate>Mon, 21 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Occupation, prix moyen, RevPAR, canaux, avis, coût d&apos;acquisition, marge : les 7 chiffres à relever chaque mois pour piloter ta location courte durée.</description>
-      <category>Revenus</category>
     </item>
   </channel>
 </rss>

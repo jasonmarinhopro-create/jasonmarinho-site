@@ -87,11 +87,21 @@ jobs:
           SAFE=true
           while IFS= read -r f; do
             case "$f" in
-              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md|data/social/EXPERIENCES.md) ;;
+              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/pinterest/accroches.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md|data/social/EXPERIENCES.md) ;;
               *) SAFE=false; echo "→ Hors périmètre article : $f" ;;
             esac
           done <<< "$FILES"
           echo "safe=$SAFE" >> "$GITHUB_OUTPUT"
+          # Article de la tâche programmée bloqué : échouer au lieu de se taire
+          # (30/12/2026 : trois articles jamais publiés depuis le 23/12, à
+          # cause de data/pinterest/accroches.json absent de la liste).
+          case "$GITHUB_REF_NAME" in
+            claude/awesome-pascal-*)
+              if [ "$SAFE" != true ]; then
+                echo "::error::Article non publié : un fichier hors de la liste autorisée (voir ci-dessus)"
+                exit 1
+              fi ;;
+          esac
 
       - name: Merger la branche dans main
         if: steps.check.outputs.safe == 'true'
@@ -139,7 +149,7 @@ jobs:
               git commit --no-edit
             fi
             # On ne publie que des fichiers d'article, comme plus haut
-            BAD=$(git diff --name-only origin/main HEAD | grep -Ev '^(blog/|scripts/articles/|rss\.xml$|sitemap\.xml$|img/partage/blog--|img/blog/|data/blog-covers\.json$|data/actualites-queue/|data/social-queue/|data/youtube/|data/social/rapports/|data/social/APPRENTISSAGES\.md$|data/social/EXPERIENCES\.md$)' || true)
+            BAD=$(git diff --name-only origin/main HEAD | grep -Ev '^(blog/|scripts/articles/|rss\.xml$|sitemap\.xml$|img/partage/blog--|img/blog/|data/blog-covers\.json$|data/pinterest/accroches\.json$|data/actualites-queue/|data/social-queue/|data/youtube/|data/social/rapports/|data/social/APPRENTISSAGES\.md$|data/social/EXPERIENCES\.md$)' || true)
             if [ -n "$BAD" ]; then
               echo "::error::Hors périmètre après fusion : $BAD"
               exit 1
@@ -165,7 +175,7 @@ jobs:
           SAFE=true
           while IFS= read -r f; do
             case "$f" in
-              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md|data/social/EXPERIENCES.md) ;;
+              blog/*|scripts/articles/*|rss.xml|sitemap.xml|img/partage/blog--*|img/blog/*|data/blog-covers.json|data/pinterest/accroches.json|data/actualites-queue/*|data/social-queue/*|data/youtube/*|data/social/rapports/*|data/social/APPRENTISSAGES.md|data/social/EXPERIENCES.md) ;;
               *) SAFE=false; echo "→ Hors périmètre article : $f" ;;
             esac
           done <<< "$FILES"

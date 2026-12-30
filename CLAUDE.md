@@ -2,6 +2,8 @@
 
 Index court, chargé automatiquement dans **chaque** session (dont les routines). **Garder ce fichier sous 25 Ko** (test `jason-app/lib/docs/claude-md-size.test.ts`) : le 20/10/2026, à 350 Ko (~95 000 jetons), il remplissait à lui seul la moitié de la mémoire de la routine Actualités (Sonnet), qui échouait chaque matin (« Autocompact is thrashing », « fenêtre de contexte pleine »).
 
+**Commencer par `docs/claude/pilotage.md`** (court) : ce que Jason aime, l'état de chaque chantier, les conversations gardées, les questions ouvertes. Le mettre à jour en finissant un chantier.
+
 **Où écrire une nouvelle note** : dans le fichier du sujet sous `docs/claude/` (liste plus bas), jamais ici, sauf une règle valable pour tout le projet (une ligne). **Avant de travailler sur un sujet, lire son fichier** : il contient les décisions de Jason, les pièges déjà rencontrés et les faits vérifiés.
 
 ---
@@ -9,7 +11,7 @@ Index court, chargé automatiquement dans **chaque** session (dont les routines)
 ## Architecture
 
 ```
-/                          ← site statique marketing (Vercel, jasonmarinho.com)
+/                          ← site public (guidhote.fr)
   nav.js / footer.js       ← menu et pied de page injectés sur toutes les pages
   vercel.json              ← redirections, en-têtes, cache, buildCommand (scripts/build-site.sh)
   sitemap.xml, llms.txt    ← à tenir à jour (URL sans « / » final sauf l'accueil)
@@ -19,7 +21,7 @@ Index court, chargé automatiquement dans **chaque** session (dont les routines)
   data/                    ← consignes et files des routines (actualités)
   docs/claude/             ← documentation interne détaillée (ce dossier)
 
-jason-app/                 ← dashboard Next.js 14 App Router (app.jasonmarinho.com)
+jason-app/                 ← dashboard Next.js 14 App Router (app.guidhote.fr)
   app/dashboard/  app/dashboard/admin/  app/api/  app/auth/  app/sign/[token]/
   components/  lib/  content/help/
   supabase/migrations/     ← YYYYMMDD_NNN_nom.sql obligatoire
@@ -27,7 +29,7 @@ jason-app/                 ← dashboard Next.js 14 App Router (app.jasonmarinho
 
 ## Stack
 
-Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) · Resend (e-mails de l'app) · Brevo (newsletter) · Phosphor `@phosphor-icons/react/dist/ssr` · next/font Fraunces + Outfit · Vercel Analytics (pas de gtag) · **Vercel Pro** (2 projets : `jasonmarinho-site` et `jasonmarinho-dashboard`), fonctions à Paris `cdg1` · **Supabase Pro**, taille Micro, à Paris (eu-west-3, projet `fitgkkbnsveneofcungz`, depuis le 07/12/2026). Constructions facturées à la minute-CPU.
+Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) · Resend (e-mails de l'app) · Brevo (newsletter) · Phosphor `@phosphor-icons/react/dist/ssr` · next/font Fraunces + Outfit · mesure d'audience maison (pas de gtag) · **serveur OVH** (Docker + Caddy, depuis le 13/12/2026 ; Vercel en pause) · **Supabase Pro**, taille Micro, à Paris (eu-west-3, projet `fitgkkbnsveneofcungz`, depuis le 07/12/2026).
 
 ---
 
@@ -62,11 +64,11 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 - Script nouveau : exécuté en local (ou à blanc) avant le premier passage en ligne. Workflows de test ou de diagnostic : lancement à la main (`workflow_dispatch`, `gh api …/dispatches`), jamais sur push : chaque échec envoie un e-mail à Jason.
 
 **Déploiement**
-- Seul `main` déploie (branches `claude/**` désactivées). Chaque push qui touche l'app ou le site lance une construction facturée : regrouper les pushes. Vérifier : statuts du commit, contextes « Vercel – jasonmarinho-dashboard » et « Vercel – jasonmarinho-site ».
+- Seul `main` déploie, par le workflow « Guidhôte : mise en ligne » (15 à 25 min ; un push plus récent remplace celui qui attend) : regrouper les pushes, puis vérifier sur guidhote.fr et app.guidhote.fr.
 - Site statique : 12 fonctions au plus sous `api/` (compter avant d'en ajouter ; code partagé hors de `api/`).
 - Ne jamais lancer `build-pages-pros-villes.mjs` sans relancer toutes les injections ensuite (voir `docs/claude/villes.md`).
 - Journaux Supabase (`query_logs`, `get_logs`) : toujours une fenêtre de temps courte, une source et un `limit` ; une lecture sans borne parcourt tout l'historique et vide le quota « Log Query » (`docs/claude/technique.md`).
-- Coût le plus bas : Vercel Pro et Supabase Pro sans option payante sans l'accord de Jason ; Google Places sous 900 appels par mois via `takePlacesCall` ; Resend 100 e-mails par jour.
+- Coût le plus bas : serveur OVH et Supabase Pro sans option payante sans l'accord de Jason ; Google Places sous 900 appels par mois via `takePlacesCall` ; Resend 100 e-mails par jour.
 
 **Données et confidentialité**
 - Dépôt public : journaux des workflows en nombres seulement, jamais d'e-mail, de nom ni de secret.
@@ -85,6 +87,7 @@ Next.js 14 · Supabase (PostgreSQL + RLS) · Stripe Connect (loyer + caution) ·
 
 | Fichier | Sujet |
 |---|---|
+| `pilotage.md` | **Écrit le 30/12/2026, à lire en premier** : goûts et décisions de Jason, état de tous les chantiers, ordre conseillé, conversations et tâches programmées, projet jasonmarinho.com, à faire par Jason |
 | `conventions.md` | Conventions détaillées : contenu des formations, auth, service role, styles (suggestions, calendrier, couleurs), contrats (conciergerie, multilingue, contrat complet, aperçu), facturation, tables principales, e-mails Resend, hydratation |
 | `seo-partenaires.md` | Site statique : SEO, pages ville enrichies, comparatifs, pages service, menus `nav.js`, `/partenaires`, tous les partenaires affiliés (Lodgify, Hospitable, Shine, Qonto, Indy, LegalPlace, Tiime, JD2M, AirDNA, Brevo) et codes promo JASON15 |
 | `pros-annuaire.md` | Photographes, vidéastes, équipes de ménage : fiches vitrine, carte du secteur, annuaires, Trouver un pro (demande inversée, QG, e-mails, cas sans pro), bouton Contacter, inscription et paiement des pros, pages devenir / pour qui, blog et Google, ventes |
