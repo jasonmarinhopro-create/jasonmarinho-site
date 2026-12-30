@@ -355,7 +355,7 @@ export const RECHERCHES = {
   'nantes-serbotel': 'chef professional kitchen',
   'rennes-lices': 'Rennes half timbered houses',
   'rennes-parlement': 'Rennes Brittany France',
-  'rennes-thabor': 'Parc du Thabor Rennes',
+  'rennes-quais': 'Rennes river boats',
   'rennes-gare': 'TGV train station France',
   'rennes-mars': 'trade fair visitors business',
   'rennes-rentree': 'students university campus France',
