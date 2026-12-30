@@ -88,7 +88,7 @@ En continu : villes, études, première commande de refonte.
 | Guidhôte : investisseurs | Espace investisseur, « Analyser un bien », prêt et dossier | `espace-hote.md` (parties investisseur) |
 | Guidhôte : admin | Pages d'administration, état de santé, lenteurs | `design-app.md`, `technique.md` |
 | Guidhôte : comptable | L'argent de Jason : Stripe, page Ventes, factures à ranger, rappels Urssaf. Lecture seule sur Stripe, ne déclare rien, aucun montant dans le dépôt | `paiements-stripe.md`, `pros-annuaire.md` (partie Ventes) |
-| Guidhôte : community manager | Réseaux sociaux et guide YouTube du lundi | `reseaux-sociaux.md` |
+| Guidhôte : community manager | Réseaux sociaux et guide YouTube du lundi | `community-manager.md` |
 
 **Repris des conversations fermées le 30/12, réponse de Jason attendue** : réécrire l'article sur le paiement en direct (hôtes) ; attendre une première conciergerie avant le ménage par équipe, maquette prête (hôtes) ; relever les antennes Croix-Rouge et Protection civile par département, données déjà lues sur la branche `claude/centres-formation`, à ne pas supprimer (hôtes) ; rappel avant l'effacement à 12 mois (investisseurs).
 
