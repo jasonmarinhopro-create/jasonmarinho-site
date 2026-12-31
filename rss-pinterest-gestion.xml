@@ -6,7 +6,7 @@
     <atom:link href="https://guidhote.fr/rss-pinterest-gestion.xml" rel="self" type="application/rss+xml"/>
     <description>Ménage, conciergerie, outils, automatisation et prestataires : gérer sa location courte durée sans y passer ses journées.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:00:00 GMT</lastBuildDate>
     <item>
       <title>Synchronisation iCal en LCD : 6 règles pour éviter la double réservation entre Airbnb, Booking</title>
       <link>https://guidhote.fr/blog/synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking</link>
@@ -26,6 +26,16 @@
       <category>Conciergerie</category>
       <enclosure url="https://guidhote.fr/img/pinterest/domiciliation-entreprise-paris-cfe.jpg" length="187423" type="image/jpeg"/>
       <media:content url="https://guidhote.fr/img/pinterest/domiciliation-entreprise-paris-cfe.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+    </item>
+    <item>
+      <title>Ménage LCD : 6 réflexes quand tu découvres un dégât pendant un turnover, pour protéger ton équipe</title>
+      <link>https://guidhote.fr/blog/menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe</link>
+      <guid isPermaLink="false">guidhote-pin-menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe</guid>
+      <pubDate>Thu, 31 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Verre brisé, tache, meuble abîmé : 6 réflexes pour une équipe de ménage LCD qui découvre un dégât en plein turnover, sans être accusée à tort. Guide gratuit sur guidhote.fr.</description>
+      <category>Ressources</category>
+      <enclosure url="https://guidhote.fr/img/pinterest/menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe.jpg" length="93565" type="image/jpeg"/>
+      <media:content url="https://guidhote.fr/img/pinterest/menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
     </item>
   </channel>
 </rss>
