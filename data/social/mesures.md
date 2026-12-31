@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-31 22:52 UTC.
+Mis à jour le 2026-12-31 23:40 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -99,7 +99,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-31 (récent) | carrousel | linkedin-100-euros-airbnb | 0 | 0 | 1 | ? | 0 | ? | 0 | 100 € la nuit sur Airbnb. Dans cet exemple, il en reste 43. |
+| 2026-12-31 (récent) | carrousel | linkedin-100-euros-airbnb | 1 | 0 | 1 | ? | 0 | 100 | 0 | 100 € la nuit sur Airbnb. Dans cet exemple, il en reste 43. |
 | 2026-12-30 (récent) | carrousel | linkedin-taxe-sejour-1er-janvier | 2 | 0 | 1 | ? | 0 | 50 | 0 | Taxe de séjour : le 1er janvier, le tarif de ta commune peut changer, et rien ne |
 | 2026-12-29 (récent) | carrousel | linkedin-detecteur-fumee-location-saisonniere | 3 | 0 | 1 | ? | 0 | 33.3 | 0 | Location saisonnière : le détecteur de fumée, c'est toi qui l'installes, toi qui |
 | 2026-12-24 | carrousel | linkedin-classement-meuble-abattement | 8 | 0 | 1 | ? | 0 | 12.5 | 0 | Deux logements identiques, les mêmes recettes, et pourtant pas la même base impo |
@@ -115,7 +115,7 @@ Posts de plus de 7 jours, en moyenne :
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | 2 | 1 | 0 | ? | ? | 50 | 0 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
-| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 189 | 1 | 0 | ? | ? | 0.5 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
+| 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 191 | 1 | 0 | ? | ? | 0.5 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-23 | guide | 100-euros-airbnb | 5 | 2 | 0 | ? | ? | 40 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
 | 2026-12-23 | reel | menage-trois-logements-samedi | 2 | 1 | 0 | ? | ? | 50 | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
 | 2026-12-22 | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
@@ -127,13 +127,13 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 5 | 0 | 0 | 0 |
 | 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 3 | 0 | 0 | 1 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 3 | 0 | 0 | 0 |
-| 2026-12-31 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 2 | 0 | 0 | 0 |
 | 2026-12-23 | domiciliation-entreprise-paris-cfe | 2 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 2 | 0 | 0 | 0 |
+| 2026-12-31 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 2 | 0 | 0 | 0 |
 | 2026-12-31 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
-| 2026-12-29 | (autre lien) | 0 | 0 | 0 | 0 |
-| 2026-12-31 | annonce-airbnb-sans-reservation-7-causes | 0 | 0 | 0 | 0 |
 | 2026-12-29 | attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027 | 0 | 0 | 0 | 0 |
+| 2026-12-31 | annonce-airbnb-sans-reservation-7-causes | 0 | 0 | 0 | 0 |
+| 2026-12-31 | (autre lien) | 0 | 0 | 0 | 0 |
 | 2026-12-28 | depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage | 0 | 0 | 0 | 0 |
 | 2026-12-31 | menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
