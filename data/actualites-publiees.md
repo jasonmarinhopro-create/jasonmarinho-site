@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-11-01 · fiscalite · Taxe foncière 2027 : passe au prélèvement mensuel avant le 15 décembre (https://www.impots.gouv.fr/particulier/questions/quelle-date-vais-je-recevoir-mon-avis-de-taxe-fonciere-et-quand-dois-je-la)
-- 2026-11-01 · reglementation · Logement loué : entretien annuel de la chaudière avant fin 2026 · pour depannage (https://www.service-public.fr/particuliers/vosdroits/F20760)
 - 2026-11-02 · marche · Vacances de Noël 2026 : mets ton calendrier à jour pour la vague de réservations (https://www.service-public.fr/particuliers/vosdroits/F31952)
 - 2026-11-02 · reglementation · Logement loué : le détecteur de fumée doit être fonctionnel avant l'hiver · pour depannage
 - 2026-11-03 · plateformes · Airbnb : place tes règles de séjour dans l'annonce avant le 20 novembre (https://selectra.info/telecom/actualites/marche/airbnb-message-hote-regle-apres-reservation)
