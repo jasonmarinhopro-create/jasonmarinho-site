@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
-Mis à jour le 2026-12-31 17:28 UTC.
+Mis à jour le 2026-12-31 17:49 UTC.
 
 - 2027-01-01 · texte · (manuel) · FB - · IG - · Threads pending · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
 - 2027-01-01 · carrousel · degats-reveillon-5-gestes · FB pending · IG pending · stories FB pending IG pending · « Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors ton téléphone. »
@@ -17,7 +17,7 @@ Mis à jour le 2026-12-31 17:28 UTC.
 - 2026-12-29 · photo · (manuel) · FB published 1 j'aime 1 comm. · IG - · « Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? »
 - 2026-12-30 · photo · threads-threads-draps-frais-de-menage · FB - · IG - · Threads published 0 j'aime 0 comm. · « Avis tranché : si tu factures des frais de ménage, tu ne demandes pas au voyageur de défaire les lits, lancer  »
 - 2026-12-30 · carrousel · linkedin-taxe-sejour-1er-janvier · FB - · IG - · LinkedIn published 0 j'aime 1 comm. · « Taxe de séjour : le 1er janvier, le tarif de ta commune peut changer, et rien ne garantit qu'on te prévienne. »
-- 2026-12-30 · reel · depannage-contrat-entretien-conciergerie · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus rég »
+- 2026-12-30 · reel · depannage-contrat-entretien-conciergerie · FB published 0 j'aime 1 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus rég »
 - 2026-12-29 · texte · (manuel) · FB - · IG - · Threads published 2 j'aime 0 comm. · « Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque. Pour chacune : ménage, photogr »
 - 2026-12-29 · stories (4 écrans) · stories-depart-tardif-1er-janvier · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : « On peut partir à 14 h le 1er janvier ? » / Ta limite, en un calcul / L'équipe de ménage d'abord /  »
 - 2026-12-29 · carrousel · linkedin-detecteur-fumee-location-saisonniere · FB - · IG - · LinkedIn published 0 j'aime 1 comm. · « Location saisonnière : le détecteur de fumée, c'est toi qui l'installes, toi qui l'entretiens et toi qui le re »
