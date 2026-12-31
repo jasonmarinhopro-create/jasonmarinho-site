@@ -1,0 +1,8 @@
+{
+  "reseau": "threads",
+  "slug": "telephone-nuit-du-31",
+  "pilier": "sondage",
+  "sujet": "Hôtes Airbnb",
+  "texte": "Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit.\n\nAlors, cette nuit du 31, tes voyageurs t'ont laissé tranquille ?",
+  "sondage": ["Silence total", "Un ou deux messages", "Un appel en pleine nuit", "Téléphone coupé"]
+}
