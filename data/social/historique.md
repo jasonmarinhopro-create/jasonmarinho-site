@@ -4,8 +4,10 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
-Mis à jour le 2026-12-31 09:11 UTC.
+Mis à jour le 2026-12-31 10:40 UTC.
 
+- 2027-01-01 · texte · (manuel) · FB - · IG - · Threads pending · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
+- 2027-01-01 · carrousel · degats-reveillon-5-gestes · FB pending · IG pending · stories FB pending IG pending · « Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors ton téléphone. »
 - 2026-12-30 · stories demande (4 écrans) · demande-6b09b196 · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Un photographe recherché à Grenoble / Ce qu’il faut / Pas encore de photographes dans le secteur / D »
 - 2026-12-30 · stories demande (4 écrans) · demande-b47c3b8f · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Un photographe recherché à Grenoble / Ce qu’il faut / Envoyée à un pro du secteur / Décris ton besoi »
 - 2026-12-31 · photo · threads-message-avant-le-reveillon · FB - · IG - · Threads published 1 j'aime 0 comm. · « Astuce express pour ce soir : envoie un seul message à tes voyageurs avant 18 h. »
