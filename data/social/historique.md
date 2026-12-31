@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
-Mis à jour le 2026-12-31 17:49 UTC.
+Mis à jour le 2026-12-31 22:52 UTC.
 
 - 2027-01-01 · texte · (manuel) · FB - · IG - · Threads pending · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
 - 2027-01-01 · carrousel · degats-reveillon-5-gestes · FB pending · IG pending · stories FB pending IG pending · « Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors ton téléphone. »
