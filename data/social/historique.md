@@ -4,14 +4,14 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
-Mis à jour le 2026-12-31 10:40 UTC.
+Mis à jour le 2026-12-31 17:28 UTC.
 
 - 2027-01-01 · texte · (manuel) · FB - · IG - · Threads pending · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
 - 2027-01-01 · carrousel · degats-reveillon-5-gestes · FB pending · IG pending · stories FB pending IG pending · « Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors ton téléphone. »
 - 2026-12-30 · stories demande (4 écrans) · demande-6b09b196 · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Un photographe recherché à Grenoble / Ce qu’il faut / Pas encore de photographes dans le secteur / D »
 - 2026-12-30 · stories demande (4 écrans) · demande-b47c3b8f · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Un photographe recherché à Grenoble / Ce qu’il faut / Envoyée à un pro du secteur / Décris ton besoi »
 - 2026-12-31 · photo · threads-message-avant-le-reveillon · FB - · IG - · Threads published 1 j'aime 0 comm. · « Astuce express pour ce soir : envoie un seul message à tes voyageurs avant 18 h. »
-- 2026-12-31 · stories (4 écrans) · stories-regles-maison-airbnb-2027 · FB - · IG - · stories FB pending IG pending · « Stories : « Faites la vaisselle avant de partir » : cette règle ne passe plus / Ce que tu ne peux plus demande »
+- 2026-12-31 · stories (4 écrans) · stories-regles-maison-airbnb-2027 · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : « Faites la vaisselle avant de partir » : cette règle ne passe plus / Ce que tu ne peux plus demande »
 - 2027-01-07 · reel · (manuel) · FB - · IG - · « Taxe de séjour sur Airbnb : qui la collecte, et combien ? »
 - 2026-12-31 · carrousel · linkedin-100-euros-airbnb · FB - · IG - · LinkedIn published 0 j'aime 1 comm. · « 100 € la nuit sur Airbnb. Dans cet exemple, il en reste 43. »
 - 2026-12-29 · photo · (manuel) · FB published 1 j'aime 1 comm. · IG - · « Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? »

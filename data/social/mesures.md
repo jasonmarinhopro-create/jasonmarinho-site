@@ -4,14 +4,14 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2026-12-31 10:40 UTC.
+Mis à jour le 2026-12-31 17:28 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (9) : 33.6 vus, 2.8 réactions, 0 visites
 - carrousel (8) : 8.5 vus, 2.9 réactions, 0 visites
-- photo (4) : 14.8 vus, 2.8 réactions, 0 visites
+- photo (3) : 12.7 vus, 2.7 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -39,14 +39,13 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-22 | reel | depannage-demandes-viennent-a-toi | 48 | 3 | 0 | 2 | 0 | 10.4 | 0 | Une fuite à 15 h, des voyageurs à 17 h : l’hôte n’a pas le temps de chercher un  |
 | 2026-11-20 | carrousel | superhost-4-criteres | 17 | 4 | 0 | 0 | 0 | 23.5 | 0 | Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il |
 | 2026-11-18 | reel | annecy-hiver-lac-ski | 29 | 3 | 0 | 1 | 0 | 13.8 | 0 | Ton logement est à Annecy ? Entre le lac et les stations, l’hiver se prépare mai |
-| 2026-11-16 | photo | livret-accueil-questions | 21 | 3 | 0 | 0 | 0 | 14.3 | 0 | Le code de la boîte à clés, le Wi-Fi, la télé qui ne s’allume pas : les mêmes qu |
 ## Facebook
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (9) : ? vus, 0.1 réactions, 1.4 visites
 - carrousel (8) : ? vus, 0.6 réactions, 1 visites
-- photo (4) : ? vus, 0 réactions, 2.3 visites
+- photo (3) : ? vus, 0 réactions, 2 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -139,10 +138,10 @@ Posts de plus de 7 jours, en moyenne :
 ## D’où viennent les visites (45 jours)
 
 - instagram · autres liens (bio, liens suivis) : 117
-- facebook · autres liens (bio, liens suivis) : 106
+- facebook · autres liens (bio, liens suivis) : 107
 - instagram · messages privés : 84
-- facebook · posts : 38
 - facebook · groupes : 38
+- facebook · posts : 35
 - facebook · messages privés : 4
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
