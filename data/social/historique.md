@@ -4,8 +4,9 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
-Mis à jour le 2027-01-01 22:55 UTC.
+Mis à jour le 2027-01-01 23:31 UTC.
 
+- 2027-01-03 · reel · morzine-vacances-fevrier-2027 · FB pending · IG pending · stories FB pending IG pending · « Location courte durée à Morzine : les vacances de février 2027 s’étalent du 6 février au 8 mars. »
 - 2027-01-04 · photo · threads-threads-janvier-prix-ou-travaux · FB - · IG - · Threads pending · « Hôtes : quand janvier se vide, vous baissez vos prix pour remplir, ou vous bloquez quelques nuits pour repeind »
 - 2027-01-01 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
 - 2027-01-01 · carrousel · degats-reveillon-5-gestes · FB published 0 j'aime 1 comm. · IG published 1 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG failed · « Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors ton téléphone. »
