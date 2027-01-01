@@ -4,9 +4,9 @@ Réécrit par le workflow « Réseaux sociaux » depuis la base (ne pas modifier
 Format : date prévue · format · sujet (slug) · Facebook · Instagram · première ligne de la légende.
 
 Commentaires des 30 derniers jours : 5 (nouveaux 0, réponses en attente d'envoi 0, envoyées 1, ignorés 4, échecs 0).
-Mis à jour le 2027-01-01 01:21 UTC.
+Mis à jour le 2027-01-01 09:11 UTC.
 
-- 2027-01-01 · texte · (manuel) · FB - · IG - · Threads pending · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
+- 2027-01-01 · texte · (manuel) · FB - · IG - · Threads published 0 j'aime 0 comm. · « Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur la table de nuit. »
 - 2027-01-01 · carrousel · degats-reveillon-5-gestes · FB pending · IG pending · stories FB pending IG pending · « Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors ton téléphone. »
 - 2026-12-30 · stories demande (4 écrans) · demande-6b09b196 · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Un photographe recherché à Grenoble / Ce qu’il faut / Pas encore de photographes dans le secteur / D »
 - 2026-12-30 · stories demande (4 écrans) · demande-b47c3b8f · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Demande : Un photographe recherché à Grenoble / Ce qu’il faut / Envoyée à un pro du secteur / Décris ton besoi »
@@ -17,7 +17,7 @@ Mis à jour le 2027-01-01 01:21 UTC.
 - 2026-12-29 · photo · (manuel) · FB published 1 j'aime 1 comm. · IG - · « Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? »
 - 2026-12-30 · photo · threads-threads-draps-frais-de-menage · FB - · IG - · Threads published 0 j'aime 0 comm. · « Avis tranché : si tu factures des frais de ménage, tu ne demandes pas au voyageur de défaire les lits, lancer  »
 - 2026-12-30 · carrousel · linkedin-taxe-sejour-1er-janvier · FB - · IG - · LinkedIn published 0 j'aime 1 comm. · « Taxe de séjour : le 1er janvier, le tarif de ta commune peut changer, et rien ne garantit qu'on te prévienne. »
-- 2026-12-30 · reel · depannage-contrat-entretien-conciergerie · FB published 0 j'aime 1 comm. · IG published 2 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus rég »
+- 2026-12-30 · reel · depannage-contrat-entretien-conciergerie · FB published 0 j'aime 1 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut devenir ton client le plus rég »
 - 2026-12-29 · texte · (manuel) · FB - · IG - · Threads published 2 j'aime 0 comm. · « Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque. Pour chacune : ménage, photogr »
 - 2026-12-29 · stories (4 écrans) · stories-depart-tardif-1er-janvier · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : « On peut partir à 14 h le 1er janvier ? » / Ta limite, en un calcul / L'équipe de ménage d'abord /  »
 - 2026-12-29 · carrousel · linkedin-detecteur-fumee-location-saisonniere · FB - · IG - · LinkedIn published 0 j'aime 1 comm. · « Location saisonnière : le détecteur de fumée, c'est toi qui l'installes, toi qui l'entretiens et toi qui le re »
@@ -89,7 +89,7 @@ Mis à jour le 2027-01-01 01:21 UTC.
 - 2026-11-04 · photo · profil-hote-confiance · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton annonce donne envie. Ton profil, lui, doit donner confiance. »
 - 2026-11-03 · stories (4 écrans) · stories-messages-voyageurs-automatiser · FB - · IG - · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Stories : Tu tapes encore chaque message à la main ? / Les moments à programmer / Relis tes instructions comme »
 - 2026-11-01 · carrousel · epingle-pros-annuaire · FB published 0 j'aime 0 comm. · IG published 0 j'aime 0 comm. · « Photographe, vidéaste, équipe de ménage, plombier, électricien, serrurier ou multiservices : les hôtes Airbnb  »
-- 2026-11-01 · carrousel · epingle-trouver-un-pro · FB published 0 j'aime 0 comm. · IG published 4 j'aime 0 comm. · « Un shooting avant la saison, une équipe de ménage fiable, un plombier la veille d’une arrivée : trouver le bon »
+- 2026-11-01 · carrousel · epingle-trouver-un-pro · FB published 0 j'aime 0 comm. · IG published 5 j'aime 0 comm. · « Un shooting avant la saison, une équipe de ménage fiable, un plombier la veille d’une arrivée : trouver le bon »
 - 2026-11-01 · carrousel · epingle-hotes-jason-marinho · FB published 0 j'aime 0 comm. · IG published 6 j'aime 0 comm. · « Tu loues en courte durée ? Voici tout ce que tu trouves sur jasonmarinho.com. »
 - 2026-11-02 · carrousel · depannage-numero-que-l-hote-appelle · FB published 0 j'aime 0 comm. · IG published 3 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Quand le chauffe-eau lâche la veille d’une arrivée, un hôte appelle celui qu’il connaît déjà. »
 - 2026-11-01 · reel · chamonix-hiver-hote · FB published 0 j'aime 0 comm. · IG published 6 j'aime 0 comm. · stories FB published 0 j'aime 0 comm. IG published 0 j'aime 0 comm. · « Ton logement est à Chamonix ? La saison de ski arrive vite. »

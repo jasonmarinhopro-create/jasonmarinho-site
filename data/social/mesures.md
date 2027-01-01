@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2027-01-01 01:21 UTC.
+Mis à jour le 2027-01-01 09:11 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -15,7 +15,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | 4 | 2 | 0 | 0 | 0 | 50 | 0 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
+| 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | 5 | 3 | 0 | 0 | 0 | 60 | 0 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
 | 2026-12-28 (récent) | carrousel | annonce-2027-5-retouches | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement |
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 6 | 2 | 0 | 0 | 0 | 33.3 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
 | 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
@@ -79,15 +79,16 @@ Posts de plus de 7 jours, en moyenne :
 Posts de plus de 7 jours, en moyenne :
 
 - photo (2) : 16 vus, 3 réactions, 0 visites
-- texte (1) : 21 vus, 2 réactions, 0 visites
+- texte (2) : 12 vus, 2 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 (récent) | texte | (sans nom) | 0 | 0 | 0 | ? | 0 | ? | ? | Bonne année à tous les hôtes, surtout à ceux qui ont dormi avec le téléphone sur |
 | 2026-12-31 (récent) | photo | threads-message-avant-le-reveillon | 15 | 1 | 0 | ? | 0 | 6.7 | 0 | Astuce express pour ce soir : envoie un seul message à tes voyageurs avant 18 h. |
 | 2026-12-30 (récent) | photo | threads-threads-draps-frais-de-menage | 115 | 0 | 0 | ? | 0 | 0 | 0 | Avis tranché : si tu factures des frais de ménage, tu ne demandes pas au voyageu |
 | 2026-12-29 (récent) | texte | (sans nom) | 15 | 2 | 0 | ? | 0 | 13.3 | ? | Coulisse de Guidhôte : 99 villes ont maintenant leur page, d'Arles à Dunkerque.  |
 | 2026-12-28 (récent) | photo | threads-un-seul-changement-2027 | 4 | 2 | 0 | ? | 0 | 50 | 0 | Hôtes : si vous ne deviez changer qu'une seule chose dans votre logement en 2027 |
-| 2026-12-25 (récent) | texte | (sans nom) | 3 | 2 | 0 | ? | 0 | 66.7 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
+| 2026-12-25 | texte | (sans nom) | 3 | 2 | 0 | ? | 0 | 66.7 | ? | Hôtes, soyez honnêtes : un voyageur vous écrit le jour de Noël pour demander le  |
 | 2026-12-24 | photo | threads-test-du-chauffage | 17 | 2 | 2 | ? | 0 | 23.5 | 0 | Astuce express : invite un ami dans ton logement et demande-lui de monter le cha |
 | 2026-12-23 | texte | (sans nom) | 21 | 2 | 0 | ? | 0 | 9.5 | ? | Avis tranché : un livret d'accueil de 20 pages, c'est pour rassurer l'hôte, pas  |
 | 2026-12-22 | photo | threads-boite-a-cles-ou-accueil | 15 | 2 | 0 | ? | 0 | 13.3 | 0 | Avis tranché : l'arrivée autonome n'est pas moins chaleureuse qu'un accueil en p |
@@ -123,24 +124,24 @@ Posts de plus de 7 jours, en moyenne :
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
-| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 6 | 0 | 0 | 0 |
-| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 5 | 0 | 0 | 0 |
-| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 3 | 0 | 0 | 1 |
+| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 9 | 0 | 0 | 0 |
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 8 | 0 | 0 | 0 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 3 | 0 | 0 | 0 |
-| 2026-12-23 | domiciliation-entreprise-paris-cfe | 2 | 0 | 0 | 0 |
+| 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 3 | 0 | 0 | 1 |
+| 2026-12-31 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 2 | 0 | 0 | 0 |
 | 2026-12-31 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 2 | 0 | 0 | 0 |
-| 2026-12-31 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
-| 2026-12-29 | attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027 | 0 | 0 | 0 | 0 |
-| 2026-12-31 | annonce-airbnb-sans-reservation-7-causes | 0 | 0 | 0 | 0 |
-| 2026-12-31 | (autre lien) | 0 | 0 | 0 | 0 |
+| 2026-12-23 | domiciliation-entreprise-paris-cfe | 2 | 0 | 0 | 0 |
 | 2026-12-28 | depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage | 0 | 0 | 0 | 0 |
+| 2026-12-30 | annonce-airbnb-sans-reservation-7-causes | 0 | 0 | 0 | 0 |
+| 2026-12-29 | (autre lien) | 0 | 0 | 0 | 0 |
 | 2026-12-31 | menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe | 0 | 0 | 0 | 0 |
+| 2026-12-29 | attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027 | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
 - instagram · autres liens (bio, liens suivis) : 115
 - facebook · autres liens (bio, liens suivis) : 106
-- instagram · messages privés : 83
+- instagram · messages privés : 80
 - facebook · groupes : 38
 - facebook · posts : 35
 - facebook · messages privés : 4
