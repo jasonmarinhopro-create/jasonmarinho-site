@@ -36,7 +36,7 @@ on:
   workflow_dispatch:
     inputs:
       taches:
-        description: 'queue, demandes, sync, replies, stats, dispatch, scopes (séparées par des virgules)'
+        description: 'queue, demandes, sync, replies, stats, dispatch, scopes, controle (séparées par des virgules)'
         default: 'queue'
 
 permissions:
@@ -117,13 +117,13 @@ jobs:
           call() { curl -s -o /tmp/r.json -w "%{http_code}" -H "Authorization: Bearer $SOCIAL_CRON_SECRET" "https://app.guidhote.fr$1"; }
           OPS=""
           for t in $(echo "${{ steps.t.outputs.taches }}" | tr ',' ' '); do
-            case "$t" in sync|replies|stats|scopes) OPS="$OPS,$t" ;; esac
+            case "$t" in sync|replies|stats|scopes|controle) OPS="$OPS,$t" ;; esac
           done
           if [ -n "$OPS" ]; then
             code=$(call "/api/cron/social-ops?do=${OPS#,}")
             echo "social-ops HTTP $code"
             # Nombres seulement (les permissions sont des noms de droits Meta, pas des secrets)
-            jq -c '{sync, replies, stats, sources, pinterest, scopes}' /tmp/r.json || true
+            jq -c '{sync, replies, stats, sources, pinterest, scopes, controle}' /tmp/r.json || true
             [ "$code" = "200" ] || echo "::error title=Tâches réseaux::HTTP $code"
           fi
           if echo "${{ steps.t.outputs.taches }}" | grep -q dispatch; then

@@ -271,3 +271,16 @@ Choisi par l'audit (audience, effet sur Google, Reels réutilisés). `jason-app/
 - Huit compositions originales dans `scripts/social/musique-source/compositions.py` (thèmes, couplet, refrain), jouées par la banque d'instruments FluidR3 GM (licence MIT) avec FluidSynth : `apt-get install fluidsynth fluid-soundfont-gm`, `pip install mido`, puis `python3 compositions.py <dossier> [nom…]`. Les quatre pistes calculées (`synth.py`) sont supprimées, leurs noms renvoient aux nouvelles (`ANCIENNES_MUSIQUES`).
 - **Rotation** : `musiqueDuReel` prend la moins récemment utilisée (`data/social/musiques-utilisees.json`, écrit par `publish-queue.mjs`) ; un nom imposé est refusé s'il vient de servir.
 - Claude ne peut pas écouter : contrôle des notes qui frottent dans le script, niveau (-17 LUFS), démarrage et équilibre mesurés. L'oreille de Jason décide.
+
+---
+
+## Refus passager d'Instagram, story perdue et alerte du calendrier (02/01/2027)
+
+Jason : « un gros rouge, un problème à régler ». Le 01/01 à 18 h, Instagram a répondu « Fatal » ; 5 minutes plus tard le même post est passé, mais sa story avait été abandonnée dans ce même passage à cause du premier refus.
+
+- **Nouvel essai automatique** (`lib/social/reprise.ts`) : Instagram et stories Instagram seulement, sur une panne passagère (jamais un accès expiré, un quota ou une image refusée). 4 essais au plus (après 4, 14 puis 40 min), jamais plus de 2 h après l'heure prévue, pour ne rien publier la nuit. Compteur dans `social_post_targets.options` (`essais`, `reprise_apres`) ; la cible reste `pending`, donc la story attend le post. Autres réseaux : pas de nouvel essai, on ne sait pas y exclure un doublon.
+- **Jamais deux fois** : après un refus, l'état du conteneur est lu (Meta peut répondre une erreur alors que le média est parti) ; avant chaque nouvel essai, la même légende est cherchée sur le compte ; le conteneur est repris, et un conteneur ne se publie qu'une fois. Stories enregistrées écran par écran. Identifiant non rendu : `sans-id` (stories) ou vide (post).
+- **Un échec définitif ne repart que par le bouton « Réessayer »** (`dispatchPost(id, { manuel: true })`) ; avant, chaque passage automatique relançait les échecs sans vérifier. Une publication déjà en ligne sur un réseau ne se modifie plus (tout serait recréé).
+- **Alerte** (`lib/social/calendrier.ts`) : « rien de programmé » est remplacé par le créneau précis qui manque, et seulement après l'heure de dépôt de la routine (13 h UTC la veille). Un samedi vide ne dit rien. Les créneaux sont une copie de `scripts/social/spec.mjs` : un test échoue si l'un change sans l'autre. Échec réel : toujours rouge. Nouvel essai en cours : orange.
+- **Voir ce qui est vraiment en ligne** : tâche `controle` du workflow « Réseaux sociaux » (à la main) : nombre de posts en ligne et en base sur 5 jours, doublons, absents, écrans de stories. Nombres seulement.
+- Tests : `dispatch-reprise.test.ts` rejoue le 01/01 avec un faux Instagram.

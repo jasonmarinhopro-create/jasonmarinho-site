@@ -2,13 +2,23 @@
 // Aucune revue d'app Meta requise tant qu'on publie uniquement sur les
 // comptes de l'entreprise (Admin/Testeur de l'app en mode développement).
 
+import { dejaEnLigne, erreurPassagere, type ErreurMeta } from '@/lib/social/reprise'
+
 const API_VERSION = 'v21.0'
 const GRAPH_URL = `https://graph.facebook.com/${API_VERSION}`
 
-class MetaApiError extends Error {
+export class MetaApiError extends Error {
   constructor(message: string, public status: number, public body: unknown) {
     super(message)
   }
+}
+
+/** Détail d'une erreur pour décider d'un nouvel essai (code et marque « passagère » de Meta). */
+export function detailErreur(err: unknown): ErreurMeta {
+  const message = err instanceof Error ? err.message : String(err)
+  if (!(err instanceof MetaApiError)) return { message }
+  const e = (err.body as { error?: { code?: number; is_transient?: boolean } } | null)?.error
+  return { message, status: err.status, code: e?.code, transient: e?.is_transient }
 }
 
 async function graphFetch(path: string, params: Record<string, string>, method: 'GET' | 'POST' = 'GET') {
@@ -238,12 +248,60 @@ export class InstagramMediaTimeoutError extends Error {
 // zéro) plutôt que de faire planter toute la fonction sans rien écrire.
 async function waitForMediaReady(containerId: string, token: string): Promise<void> {
   for (let attempt = 0; attempt < 17; attempt++) {
+    // Une lecture ratée n'est pas un échec du média (30/12/2026 : « The requested
+    // resource does not exist » sur un conteneur tout neuf) : on relit
     const json = await graphFetch(`/${containerId}`, { access_token: token, fields: 'status_code' })
-    if (json.status_code === 'FINISHED') return
-    if (json.status_code === 'ERROR') throw new Error('Le traitement du média par Instagram a échoué (image invalide ou inaccessible).')
+      .catch(err => { if (erreurPassagere(detailErreur(err))) return null; throw err })
+    if (json?.status_code === 'FINISHED') return
+    if (json?.status_code === 'ERROR') throw new Error('Le traitement du média par Instagram a échoué (image invalide ou inaccessible).')
     await new Promise(resolve => setTimeout(resolve, 2000))
   }
   throw new InstagramMediaTimeoutError(containerId)
+}
+
+/** Refus au moment de publier : le conteneur est gardé, pour vérifier son état avant tout nouvel essai. */
+export class InstagramPublishError extends Error {
+  constructor(public readonly creationId: string, public readonly cause: unknown) {
+    super(cause instanceof Error ? cause.message : String(cause))
+    this.name = 'InstagramPublishError'
+  }
+}
+
+/** Publié, mais Instagram n'a pas rendu l'identifiant. */
+export const SANS_ID = 'sans-id'
+
+const etatConteneur = (id: string, token: string): Promise<string | null> =>
+  graphFetch(`/${id}`, { access_token: token, fields: 'status_code' }).then(j => (j?.status_code as string) ?? null, () => null)
+
+// Publie un conteneur prêt. Meta peut répondre une erreur alors que le média
+// est bien parti : on lit donc l'état du conteneur avant de parler d'échec.
+// Un conteneur ne se publie qu'une fois : le reprendre ne fait jamais doublon.
+async function publierConteneur(igUserId: string, token: string, creationId: string): Promise<string> {
+  try {
+    const published = await graphFetch(`/${igUserId}/media_publish`, { access_token: token, creation_id: creationId }, 'POST')
+    return published.id as string
+  } catch (err) {
+    if (await etatConteneur(creationId, token) === 'PUBLISHED') return SANS_ID
+    throw new InstagramPublishError(creationId, err)
+  }
+}
+
+/** Derniers médias du compte (posts, carrousels, Reels ; les stories n'y sont pas). */
+export async function derniersMediasInstagram(igUserId: string, token: string): Promise<Array<{ id: string; caption?: string; timestamp?: string }>> {
+  const json = await graphFetch(`/${igUserId}/media`, { access_token: token, fields: 'id,caption,timestamp', limit: '25' })
+  return json.data ?? []
+}
+
+/** Stories en ligne en ce moment (24 h). */
+export async function storiesInstagramEnLigne(igUserId: string, token: string): Promise<string[]> {
+  const json = await graphFetch(`/${igUserId}/stories`, { access_token: token, limit: '100' })
+  return ((json.data ?? []) as Array<{ id: string }>).map(x => x.id)
+}
+
+/** Derniers posts de la Page Facebook (texte et date). */
+export async function derniersPostsFacebook(pageId: string, token: string): Promise<Array<{ id: string; caption?: string; timestamp?: string }>> {
+  const json = await graphFetch(`/${pageId}/published_posts`, { access_token: token, fields: 'id,message,created_time', limit: '25' })
+  return ((json.data ?? []) as Array<{ id: string; message?: string; created_time?: string }>).map(p => ({ id: p.id, caption: p.message, timestamp: p.created_time }))
 }
 
 // Instagram exige au moins une image/vidéo — pas de post texte seul.
@@ -256,20 +314,26 @@ async function waitForMediaReady(containerId: string, token: string): Promise<vo
 // qui continue de le traiter en arrière-plan. On le réutilise au lieu d'en
 // recréer un — sinon chaque "Réessayer" repart de zéro et retombe sur le
 // même délai, ce qui explique un échec qui "revient tout le temps".
-export async function publishToInstagram(igUserId: string, pageAccessToken: string, post: PostContent, resumeCreationId?: string | null): Promise<string> {
+//
+// `verifierDepuis` : date à partir de laquelle chercher la même légende sur le
+// compte, donnée à chaque nouvel essai. Trouvée : le post est déjà en ligne,
+// on rend son identifiant. Recherche impossible : on s'arrête, sans republier.
+export async function publishToInstagram(igUserId: string, pageAccessToken: string, post: PostContent, resumeCreationId?: string | null, verifierDepuis?: number | null): Promise<string> {
   const images = post.mediaUrls
   if (images.length === 0) throw new Error('Instagram exige au moins une image — aucun media_url fourni')
 
+  const enLigne = async () => verifierDepuis ? dejaEnLigne(await derniersMediasInstagram(igUserId, pageAccessToken), post.body, verifierDepuis) : null
+  const trouve = await enLigne()
+  if (trouve) return trouve
+
   // Conteneur d'un essai précédent : Instagram le fait expirer au bout de
-  // 24 h. On vérifie son état avant de le reprendre : expiré ou en erreur,
-  // on en recrée un ; déjà publié, on s'arrête (sinon doublon).
+  // 24 h. On vérifie son état avant de le reprendre : expiré, en erreur ou
+  // introuvable, on en recrée un ; déjà publié, rien à refaire.
   let creationId: string | null = null
   if (resumeCreationId) {
-    const previous = await graphFetch(`/${resumeCreationId}`, { access_token: pageAccessToken, fields: 'status_code' }).catch(() => null)
-    if (previous?.status_code === 'PUBLISHED') {
-      throw new Error('Ce média a déjà été publié sur Instagram : vérifie le compte avant de relancer.')
-    }
-    if (previous && previous.status_code !== 'EXPIRED' && previous.status_code !== 'ERROR') creationId = resumeCreationId
+    const etat = await etatConteneur(resumeCreationId, pageAccessToken)
+    if (etat === 'PUBLISHED') return SANS_ID
+    if (etat && etat !== 'EXPIRED' && etat !== 'ERROR') creationId = resumeCreationId
   }
   if (!creationId && isVideoUrl(images[0])) {
     // Reel : la couverture (image qui suit la vidéo) est facultative
@@ -316,12 +380,10 @@ export async function publishToInstagram(igUserId: string, pageAccessToken: stri
     throw err
   }
 
-  const published = await graphFetch(`/${igUserId}/media_publish`, {
-    access_token: pageAccessToken,
-    creation_id: creationId,
-  }, 'POST')
-
-  return published.id
+  const id = await publierConteneur(igUserId, pageAccessToken, creationId)
+  if (id !== SANS_ID) return id
+  // Parti malgré l'erreur : son identifiant se retrouve par la légende
+  return dejaEnLigne(await derniersMediasInstagram(igUserId, pageAccessToken).catch(() => []), post.body, Date.now() - 3_600_000) ?? SANS_ID
 }
 
 // Stories (24/10/2026) : une image 1080 x 1920 qui annonce le post du jour.
@@ -344,8 +406,17 @@ export async function prepareInstagramStories(igUserId: string, token: string, i
 
 export async function publishInstagramStory(igUserId: string, token: string, containerId: string): Promise<string> {
   await waitForMediaReady(containerId, token)
-  const published = await graphFetch(`/${igUserId}/media_publish`, { access_token: token, creation_id: containerId }, 'POST')
-  return published.id
+  return publierConteneur(igUserId, token, containerId)
+}
+
+/**
+ * Écran resté en suspens à l'essai précédent : « publie » (il est parti),
+ * « reprendre » (même conteneur), « refaire » (conteneur mort, rien n'est parti).
+ * État illisible : erreur, on ne publie rien dans le doute.
+ */
+export async function ecranEnSuspens(containerId: string, token: string): Promise<'publie' | 'reprendre' | 'refaire'> {
+  const json = await graphFetch(`/${containerId}`, { access_token: token, fields: 'status_code' })
+  return json.status_code === 'PUBLISHED' ? 'publie' : json.status_code === 'EXPIRED' || json.status_code === 'ERROR' ? 'refaire' : 'reprendre'
 }
 
 // Abonne un nœud (Page Facebook OU compte Instagram Business — chacun a son

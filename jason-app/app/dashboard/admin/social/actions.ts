@@ -115,6 +115,9 @@ export async function updateSocialPost(postId: string, input: {
     const { data: existing } = await db.from('social_posts').select('status').eq('id', postId).maybeSingle()
     if (!existing) return { error: 'Publication introuvable.' }
     if (existing.status !== 'scheduled') return { error: 'Seules les publications encore programmées peuvent être modifiées.' }
+    // En attente d'un nouvel essai sur un réseau, déjà en ligne sur un autre : tout recréer ferait un doublon
+    const { count: enLigne } = await db.from('social_post_targets').select('id', { count: 'exact', head: true }).eq('post_id', postId).eq('status', 'published')
+    if (enLigne) return { error: 'Cette publication est déjà en ligne sur un réseau : elle ne peut plus être modifiée.' }
 
     const isScheduled = !!input.scheduledAt
     const { error: updateErr } = await db.from('social_posts').update({
@@ -153,7 +156,7 @@ export async function updateSocialPost(postId: string, input: {
 export async function retrySocialPost(postId: string): Promise<{ success?: boolean; error?: string }> {
   try {
     await requireAdmin()
-    await dispatchPost(postId)
+    await dispatchPost(postId, { manuel: true })
     revalidatePath('/dashboard/admin/social')
     return { success: true }
   } catch (err) {

@@ -2,6 +2,8 @@
 // Jason : « que je comprenne que c'est bien programmé, qu'il n'y a pas de
 // bug, et que je puisse voir des stats »).
 
+import { creneauxManquants, texteManquant } from '@/lib/social/calendrier'
+
 export interface HubTarget { platform: string; status: string; error?: string | null; published_at?: string | null }
 export interface HubPost { id: string; status: string; scheduled_at: string | null; updated_at?: string | null; platforms: string[]; targets: HubTarget[] }
 export interface HubAccount { platform: string; status: string; display_name: string | null; token_expires_at: string | null }
@@ -13,8 +15,9 @@ const LABEL: Record<string, string> = { facebook: 'Facebook', instagram: 'Instag
 
 /**
  * État de la page : publications en échec des 3 derniers jours, publication
- * bloquée, accès expiré ou bientôt expiré, réseau non connecté, rien de
- * programmé pour les 2 prochains jours.
+ * bloquée, accès expiré ou bientôt expiré, réseau non connecté, créneau du
+ * calendrier sans publication (calendrier.ts : un samedi vide est normal, et
+ * le post du lendemain n'est attendu qu'après le dépôt de la routine).
  */
 export function socialHealth(posts: HubPost[], accounts: HubAccount[], required: string[], now: Date): Health {
   const issues: HealthIssue[] = []
@@ -23,6 +26,8 @@ export function socialHealth(posts: HubPost[], accounts: HubAccount[], required:
   const failed = new Map<string, number>()
   for (const p of recent) for (const x of p.targets) if (x.status === 'failed') failed.set(x.platform, (failed.get(x.platform) ?? 0) + 1)
   for (const [pl, n] of failed) issues.push({ level: 'error', text: `${n} publication${n > 1 ? 's' : ''} en échec sur ${LABEL[pl] ?? pl} ces 3 derniers jours` })
+  const reprises = new Set(recent.filter(p => p.status === 'scheduled').flatMap(p => p.targets.filter(x => x.status === 'pending' && x.error).map(x => x.platform)))
+  for (const pl of reprises) issues.push({ level: 'warn', text: `Envoi refusé sur ${LABEL[pl] ?? pl} : nouvel essai automatique en cours` })
   const stuck = posts.filter(p => p.status === 'publishing' && p.updated_at && t - new Date(p.updated_at).getTime() > 30 * 60_000).length
   if (stuck) issues.push({ level: 'error', text: `${stuck} publication${stuck > 1 ? 's' : ''} bloquée${stuck > 1 ? 's' : ''} en cours d’envoi` })
   for (const pl of required) {
@@ -35,7 +40,7 @@ export function socialHealth(posts: HubPost[], accounts: HubAccount[], required:
   }
   const future = posts.filter(p => p.status === 'scheduled' && p.scheduled_at && new Date(p.scheduled_at).getTime() > t)
     .map(p => p.scheduled_at!).sort()
-  if (!future.some(d => new Date(d).getTime() - t < 2 * 86_400_000)) issues.push({ level: 'warn', text: 'Rien de programmé pour les 2 prochains jours' })
+  for (const c of creneauxManquants(posts, now)) issues.push({ level: 'warn', text: texteManquant(c, now) })
   return { ok: !issues.some(i => i.level === 'error') && issues.length === 0, issues, scheduled: future.length, until: future.at(-1) ?? null }
 }
 

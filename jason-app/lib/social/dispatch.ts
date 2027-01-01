@@ -7,15 +7,20 @@ import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken, encryptToken } from '@/lib/security/crypto'
 import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, posteLiensLinkedIn } from '@/lib/social/linkedin'
 export { isAccountFor }
-import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, type PostInsights, InstagramMediaTimeoutError } from '@/lib/social/meta'
+import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, type PostInsights, InstagramMediaTimeoutError, InstagramPublishError, ecranEnSuspens, detailErreur, SANS_ID } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
 import { sendToMakeYouTube, getYouTubeStats, isYouTubeId } from '@/lib/social/youtube'
 import { logger } from '@/lib/logger'
 import { isPostGone } from '@/lib/social/comment-rules'
+import { prochainEssai, suiteCible } from '@/lib/social/reprise'
 
 const log = logger('lib/social/dispatch')
 
-export async function dispatchPost(postId: string): Promise<void> {
+/**
+ * `manuel` : bouton « Réessayer ». Lui seul relance une cible en échec ; un
+ * passage automatique ne reprend que ce qui attend encore (reprise.ts).
+ */
+export async function dispatchPost(postId: string, { manuel = false }: { manuel?: boolean } = {}): Promise<void> {
   const db = serviceClient()
   const { data: post } = await db.from('social_posts').select('*').eq('id', postId).maybeSingle()
   if (!post) return
@@ -43,18 +48,21 @@ export async function dispatchPost(postId: string): Promise<void> {
     // réseau (« À voir sur notre profil ») : elle part au passage suivant
     // (pg_cron toutes les 10 minutes, migration 166)
     const net = storyNetwork(target.platform)
-    if (net && target.status !== 'published') {
-      const feed = (targets ?? []).find(t => t.platform === net)
-      if (feed && feedStatusAtStart.get(feed.id) !== 'published') {
-        if (feedStatusAtStart.get(feed.id) !== 'failed') { stillProcessing++; return false }
-        await db.from('social_post_targets').update({ status: 'failed', error: 'Le post n’est pas en ligne sur ce réseau : story retenue' }).eq('id', target.id)
-        return false
-      }
+    const feed = net ? (targets ?? []).find(t => t.platform === net) : null
+    const options = (target.options ?? {}) as { essais?: number; reprise_apres?: string | null }
+    const suite = suiteCible({ status: target.status as string, repriseApres: options.reprise_apres }, feed ? feedStatusAtStart.get(feed.id) ?? null : null, manuel, Date.now())
+    // Déjà publié (ex : Facebook OK, Instagram en échec) : on ne republie
+    // pas, sinon "Réessayer" créerait un doublon sur ce réseau.
+    if (suite === 'passer') return true
+    if (suite === 'echec') return false
+    if (suite === 'attendre') {
+      stillProcessing++
+      if (target.status === 'failed') await db.from('social_post_targets').update({ status: 'pending', error: null }).eq('id', target.id)
+      return false
     }
-    if (target.status === 'published') {
-      // Déjà publié (ex : Facebook OK, Instagram en échec) — on ne
-      // republie pas, sinon "Réessayer" créerait un doublon sur ce réseau.
-      return true
+    if (suite === 'retenue') {
+      await db.from('social_post_targets').update({ status: 'failed', error: 'Le post n’est pas en ligne sur ce réseau : story retenue' }).eq('id', target.id)
+      return false
     }
     // Les stories passent par le compte du réseau (facebook_story → facebook)
     const network = storyNetwork(target.platform) ?? target.platform
@@ -90,7 +98,7 @@ export async function dispatchPost(postId: string): Promise<void> {
         if (!viaMake) throw new Error('YouTube : adresse du scénario Make absente du serveur (MAKE_YOUTUBE_WEBHOOK)')
         externalId = await sendToMakeYouTube(process.env.MAKE_YOUTUBE_WEBHOOK!, video, content.body)
       } else if (target.platform === 'instagram') {
-        externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null)
+        externalId = await publishToInstagram(account.external_account_id, accessToken, content, target.pending_media_id ?? null, target.error || target.pending_media_id ? new Date(post.created_at as string).getTime() : null)
       } else if (storyNetwork(target.platform)) {
         // Série de stories, écran par écran dans l'ordre. Les ids déjà publiés
         // restent dans external_post_id : une reprise après un échec repart de
@@ -98,15 +106,27 @@ export async function dispatchPost(postId: string): Promise<void> {
         const images = (target.media_override ?? []) as string[]
         if (!images.length) throw new Error('Story sans visuel')
         const done = storyDone(target.external_post_id as string | null)
+        const insta = target.platform === 'instagram_story'
+        // Écran en suspens à l'essai précédent : parti quand même, à reprendre, ou à refaire
+        const suspens = insta ? target.pending_media_id as string | null : null
+        const etat = suspens ? await ecranEnSuspens(suspens, accessToken) : null
+        if (etat === 'publie') done.push(SANS_ID)
+        // Enregistré écran par écran : une coupure au milieu ne fait rien republier
+        const garde = () => db.from('social_post_targets').update({ external_post_id: done.join(',') || null, pending_media_id: target.pending_media_id }).eq('id', target.id)
+        if (etat === 'publie' || etat === 'refaire') { target.pending_media_id = null; await garde() }
         const todo = images.slice(done.length)
-        const containers = target.platform === 'instagram_story' ? await prepareInstagramStories(account.external_account_id, accessToken, todo) : []
+        const repris = etat === 'reprendre' && todo.length ? [suspens as string] : []
+        const containers = insta ? [...repris, ...await prepareInstagramStories(account.external_account_id, accessToken, todo.slice(repris.length))] : []
         for (const [k, image] of todo.entries()) {
           try {
             done.push(target.platform === 'facebook_story'
               ? await publishFacebookStory(account.external_account_id, accessToken, image)
               : await publishInstagramStory(account.external_account_id, accessToken, containers[k]))
+            target.pending_media_id = null
+            await garde()
           } catch (err) {
-            await db.from('social_post_targets').update({ external_post_id: done.join(',') || null }).eq('id', target.id)
+            // Conteneur repris et toujours bloqué : on en crée un neuf au passage suivant
+            if (err instanceof InstagramMediaTimeoutError && containers[k] === suspens) throw new InstagramMediaTimeoutError(null)
             throw err
           }
         }
@@ -130,7 +150,7 @@ export async function dispatchPost(postId: string): Promise<void> {
       }
       const { error: writeErr } = await db.from('social_post_targets').update({
         status: 'published',
-        external_post_id: externalId,
+        external_post_id: externalId === SANS_ID ? null : externalId,
         published_at: new Date().toISOString(),
         error: null,
         pending_media_id: null,
@@ -151,14 +171,20 @@ export async function dispatchPost(postId: string): Promise<void> {
       // plan : on le conserve pour que le prochain "Réessayer" le réutilise
       // au lieu de repartir de zéro et retomber sur le même délai.
       const timeout = err instanceof InstagramMediaTimeoutError || err instanceof ThreadsMediaTimeoutError
-      const pendingMediaId = timeout ? (err as { creationId: string }).creationId : null
-      const retry = timeout && isRecent(post.scheduled_at as string | null)
+      const pendingMediaId = timeout ? (err as { creationId: string }).creationId : err instanceof InstagramPublishError ? err.creationId : target.pending_media_id ?? null
+      const detail = detailErreur(err instanceof InstagramPublishError ? err.cause : err)
+      // Panne passagère d'Instagram : nouvel essai un peu plus tard (reprise.ts)
+      const essais = (manuel ? 0 : options.essais ?? 0) + 1
+      const reprise = timeout ? null : prochainEssai(target.platform as string, detail, essais, post.scheduled_at as string | null, Date.now())
+      const retry = (timeout && isRecent(post.scheduled_at as string | null)) || !!reprise
       if (retry) stillProcessing++
-      else log.error('publication échouée', { postId, platform: target.platform, err: message })
+      if (reprise) log.warn('publication refusée, nouvel essai prévu', { postId, platform: target.platform, err: message, code: detail.code, essais })
+      else if (!retry) log.error('publication échouée', { postId, platform: target.platform, err: message, code: detail.code, essais })
       const { error: writeErr } = await db.from('social_post_targets').update({
         status: retry ? 'pending' : 'failed',
         error: message,
         pending_media_id: pendingMediaId,
+        ...(timeout ? {} : { options: { ...(target.options as object | null), essais, reprise_apres: reprise } }),
       }).eq('id', target.id)
       if (writeErr) log.error('écriture du statut échec échouée', { postId, platform: target.platform, err: writeErr.message })
       return false
