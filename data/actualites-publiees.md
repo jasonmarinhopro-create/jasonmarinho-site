@@ -11,8 +11,6 @@ Réécrit automatiquement depuis la base par `scripts/actualites-historique.mjs`
 publication) : les 60 derniers jours, actualités ajoutées par la routine ou
 depuis l'admin, masquées comprises. Ne pas éditer à la main.
 
-- 2026-11-02 · marche · Vacances de Noël 2026 : mets ton calendrier à jour pour la vague de réservations (https://www.service-public.fr/particuliers/vosdroits/F31952)
-- 2026-11-02 · reglementation · Logement loué : le détecteur de fumée doit être fonctionnel avant l'hiver · pour depannage
 - 2026-11-03 · plateformes · Airbnb : place tes règles de séjour dans l'annonce avant le 20 novembre (https://selectra.info/telecom/actualites/marche/airbnb-message-hote-regle-apres-reservation)
 - 2026-11-05 · reglementation · Résidence principale : vérifie ton compteur de nuitées avant le 31 décembre (https://www.service-public.fr/particuliers/vosdroits/F2043)
 - 2026-11-06 · fiscalite · Mise à jour PLF 2027 : vote solennel reporté, l'amortissement LMNP en suspens (https://lcp.fr/dossiers/budget-2027-440523)
