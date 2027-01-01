@@ -5,7 +5,7 @@
 
 import { getServiceClient as serviceClient } from '@/lib/supabase/service'
 import { decryptToken, encryptToken } from '@/lib/security/crypto'
-import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, posteLiensLinkedIn } from '@/lib/social/linkedin'
+import { publishToLinkedIn, refreshLinkedInToken, getLinkedInPostStats, isAccountFor, posteLiensLinkedIn, LinkedInEnvoiError } from '@/lib/social/linkedin'
 export { isAccountFor }
 import { replyToComment, publishToFacebook, publishToInstagram, publishFacebookStory, prepareInstagramStories, publishInstagramStory, getFacebookPostInsights, getInstagramMediaInsights, type PostInsights, InstagramMediaTimeoutError, InstagramPublishError, ecranEnSuspens, detailErreur, SANS_ID } from '@/lib/social/meta'
 import { publishToThreads, refreshThreadsToken, getThreadsPostStats, ThreadsMediaTimeoutError } from '@/lib/social/threads'
@@ -82,15 +82,17 @@ export async function dispatchPost(postId: string, { manuel = false }: { manuel?
         body: (target.body_override as string | null) || (post.body as string),
         mediaUrls: (post.media_urls ?? []) as string[],
       }
+      // Visuels propres à ce réseau (media_override), sinon ceux du post
+      const visuels = (target.media_override as string[] | null)?.length ? target.media_override as string[] : content.mediaUrls
       let externalId: string
       if (target.platform === 'facebook') {
-        externalId = await publishToFacebook(account.external_account_id, accessToken, content)
+        // media_override : version carrée du carrousel (Facebook l'affiche en mosaïque)
+        externalId = await publishToFacebook(account.external_account_id, accessToken, { body: content.body, mediaUrls: visuels })
       } else if (target.platform === 'linkedin') {
-        externalId = await publishToLinkedIn(account.external_account_id, await linkedinToken(db, account), content)
+        externalId = await publishToLinkedIn(account.external_account_id, await linkedinToken(db, account), { body: content.body, mediaUrls: visuels, title: (target.options as { document_title?: string } | null)?.document_title })
       } else if (target.platform === 'threads') {
         // Version courte du post (body_override) ; media_override : visuels propres à Threads
-        const media = (target.media_override as string[] | null)?.length ? target.media_override as string[] : content.mediaUrls
-        externalId = await publishToThreads(account.external_account_id, await threadsToken(db, account), { body: content.body, mediaUrls: media }, target.pending_media_id ?? null, (target.options ?? null) as { topic_tag?: string; poll?: string[] } | null)
+        externalId = await publishToThreads(account.external_account_id, await threadsToken(db, account), { body: content.body, mediaUrls: visuels }, target.pending_media_id ?? null, (target.options ?? null) as { topic_tag?: string; poll?: string[] } | null)
       } else if (target.platform === 'youtube') {
         // Short : la vidéo verticale du Reel (body_override : titre et description)
         const video = content.mediaUrls.find(u => /\.mp4(\?|$)/i.test(u))
@@ -172,7 +174,7 @@ export async function dispatchPost(postId: string, { manuel = false }: { manuel?
       // au lieu de repartir de zéro et retomber sur le même délai.
       const timeout = err instanceof InstagramMediaTimeoutError || err instanceof ThreadsMediaTimeoutError
       const pendingMediaId = timeout ? (err as { creationId: string }).creationId : err instanceof InstagramPublishError ? err.creationId : target.pending_media_id ?? null
-      const detail = detailErreur(err instanceof InstagramPublishError ? err.cause : err)
+      const detail = { ...detailErreur(err instanceof InstagramPublishError ? err.cause : err), rienEnLigne: err instanceof LinkedInEnvoiError }
       // Panne passagère d'Instagram : nouvel essai un peu plus tard (reprise.ts)
       const essais = (manuel ? 0 : options.essais ?? 0) + 1
       const reprise = timeout ? null : prochainEssai(target.platform as string, detail, essais, post.scheduled_at as string | null, Date.now())

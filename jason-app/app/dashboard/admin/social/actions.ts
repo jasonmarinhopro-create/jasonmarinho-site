@@ -59,6 +59,8 @@ export async function createSocialPost(input: {
     if (input.mediaUrls.length > 10) {
       return { error: 'Maximum 10 images (limite du carrousel Instagram).' }
     }
+    // LinkedIn affiche plusieurs images en mosaïque rognée : un carrousel y part en PDF, par la file automatique
+    if (input.platforms.includes('linkedin') && input.mediaUrls.length > 1) return { error: 'LinkedIn : une seule image par publication (plusieurs images sont rognées).' }
 
     const db = adminClient()
     const isScheduled = !!input.scheduledAt
@@ -112,7 +114,7 @@ export async function updateSocialPost(postId: string, input: {
     }
 
     const db = adminClient()
-    const { data: existing } = await db.from('social_posts').select('status').eq('id', postId).maybeSingle()
+    const { data: existing } = await db.from('social_posts').select('status, media_urls').eq('id', postId).maybeSingle()
     if (!existing) return { error: 'Publication introuvable.' }
     if (existing.status !== 'scheduled') return { error: 'Seules les publications encore programmées peuvent être modifiées.' }
     // En attente d'un nouvel essai sur un réseau, déjà en ligne sur un autre : tout recréer ferait un doublon
@@ -132,6 +134,9 @@ export async function updateSocialPost(postId: string, input: {
 
     // Les stories (facebook_story, instagram_story) gardent leur visuel : seules
     // les cibles des réseaux choisis dans le formulaire sont recréées
+    // Images inchangées : chaque réseau garde ses visuels (PDF LinkedIn, carrés Facebook) et son premier commentaire
+    const { data: avant } = await db.from('social_post_targets').select('platform, media_override, options').eq('post_id', postId)
+    const memesImages = JSON.stringify(existing.media_urls ?? []) === JSON.stringify(input.mediaUrls)
     await db.from('social_post_targets').delete().eq('post_id', postId).not('platform', 'like', '%_story')
     await db.from('social_post_targets').insert(
       input.platforms.map(platform => ({
@@ -139,6 +144,8 @@ export async function updateSocialPost(postId: string, input: {
         platform,
         status: 'pending',
         body_override: input.bodyOverrides?.[platform]?.trim() || null,
+        media_override: memesImages ? avant?.find(a => a.platform === platform)?.media_override ?? null : null,
+        options: avant?.find(a => a.platform === platform)?.options ?? null,
       })),
     )
 

@@ -414,6 +414,25 @@ pas le créneau de tes stories du jour. Dans l'historique : lignes
 un métier revient souvent, c'est un sujet de post (un manque de pros, par
 exemple).
 
+## Tailles des visuels (02/01/2027, règle stricte)
+
+Jason : « irréprochable sur toutes ces règles-là ». Aucun logo, adresse ou
+texte ne doit être coupé, sur aucun réseau. Tout est fait par le rendu, et un
+visuel aux mauvaises dimensions ou au texte trop près du bord est **refusé**
+(`scripts/social/formats.mjs`, `horsCadre` dans `render.mjs`) : raccourcis
+alors le texte, ne contourne jamais le contrôle.
+
+| Réseau | Carrousel | Image seule | Vertical |
+|---|---|---|---|
+| Instagram | 1080 x 1350, on fait glisser | 1080 x 1350 | Reel et story 1080 x 1920 |
+| Facebook | 1350 x 1350 (cases carrées), sans « Glisse » | 1080 x 1350 | Reel et story 1080 x 1920 |
+| LinkedIn | **document PDF**, 1080 x 1350 par page | 1350 x 1350 | aucun |
+| Threads | aucun | 1080 x 1350 | aucun |
+| Pinterest | aucun | 1000 x 1500 | aucun |
+| YouTube | aucun | miniature 1920 x 1080 | Short 1080 x 1920 |
+
+Jamais plusieurs images séparées sur LinkedIn : il en fait une mosaïque rognée.
+
 ## LinkedIn (page entreprise Guidhôte, 20/12/2026)
 
 Demande de Jason : « 3 par semaine », et « toutes les informations doivent

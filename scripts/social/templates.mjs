@@ -11,7 +11,8 @@
 // Un même gabarit sert au carrousel et à la photo (1080 x 1350), aux scènes
 // du Reel et aux stories (1080 x 1920). Spécification : data/social/CONSIGNES.md.
 
-export const SIZES = { feed: { w: 1080, h: 1350 }, reel: { w: 1080, h: 1920 } }
+// carre : carrousel Facebook (mosaïque) et image seule LinkedIn, jamais rognés (formats.mjs)
+export const SIZES = { feed: { w: 1080, h: 1350 }, carre: { w: 1350, h: 1350 }, reel: { w: 1080, h: 1920 } }
 export const THEMES = ['editorial', 'carte', 'magazine']
 export const themeOf = spec => (THEMES.includes(spec?.theme) ? spec.theme : 'editorial')
 
@@ -52,7 +53,7 @@ export function assertNoBlank(html) {
 export function normalizeSlides(spec) {
   const slides = numberPoints(spec.slides)
   if (spec.format !== 'photo' && !slides.some(s => s.type === 'fin')) {
-    slides.push({ type: 'fin', titre: spec.public === 'pros' ? 'Rejoins *l’annuaire*' : 'Tout est sur *le site*', texte: '', bouton: spec.reseau === 'linkedin' ? 'Lien en commentaire' : 'Lien en bio' })
+    slides.push({ type: 'fin', titre: spec.public === 'pros' ? 'Rejoins *l’annuaire*' : 'Tout est sur *le site*', texte: '', bouton: spec.reseau === 'linkedin' || spec.sansGlisse ? 'Lien en commentaire' : 'Lien en bio' })
   }
   return slides
 }
@@ -67,7 +68,8 @@ const two = n => String(n).padStart(2, '0')
 // à droite et légende en bas), story (barres en haut, champ de réponse en bas)
 function frame(size, mode) {
   if (mode === 'story') return { w: size.w, h: size.h, pad: '230px 90px 300px', tall: true }
-  if (mode === 'reel') return { w: size.w, h: size.h, pad: '200px 150px 400px 90px', tall: true }
+  // Grille du profil Instagram : couverture recadrée en 3:4, soit 240 px perdus en haut et en bas
+  if (mode === 'reel') return { w: size.w, h: size.h, pad: '260px 150px 400px 90px', tall: true }
   return { w: size.w, h: size.h, pad: '72px 76px 64px', tall: false }
 }
 
@@ -167,11 +169,11 @@ function editorial(slide, c) {
   const showProg = mode !== 'story' && spec.format !== 'photo'
   const top = dark => `<div class="top"><img class="logo" src="${dark === 'jaune' ? LOGO.jaune : dark ? LOGO.blanc : LOGO.clair}" alt="">${mode === 'feed' && spec.format === 'carrousel' ? `<span class="idx">${two(i + 1)} / ${two(total)}</span>` : ''}</div>${showProg ? `<div class="prog">${Array.from({ length: total }, (_, k) => bar(k)).join('')}</div>` : ''}`
   const last = i === total - 1
-  const foot = mode === 'feed' ? `<div class="foot"><span>guidhote.fr</span>${spec.format === 'carrousel' && !last ? '<span class="arrow"><i class="ph-bold ph-arrow-right"></i></span>' : ''}</div>` : ''
+  const foot = mode === 'feed' ? `<div class="foot"><span>guidhote.fr</span>${spec.format === 'carrousel' && !last && !spec.sansGlisse ? '<span class="arrow"><i class="ph-bold ph-arrow-right"></i></span>' : ''}</div>` : ''
   const kick = slide.kicker ? `<div class="kick" ${at()}>${esc(slide.kicker)}</div>` : ''
   switch (slide.type) {
     case 'couverture': {
-      const inner = `<div class="body" style="justify-content:flex-end">${kick}<h1 ${at()}>${rich(slide.titre)}</h1>${slide.sous_titre ? `<p class="sub" ${at()}>${plain(slide.sous_titre)}</p>` : ''}</div>`
+      const inner = `<div class="body" style="justify-content:flex-end${f.tall ? '' : ';padding-bottom:40px'}">${kick}<h1 ${at()}>${rich(slide.titre)}</h1>${slide.sous_titre ? `<p class="sub" ${at()}>${plain(slide.sous_titre)}</p>` : ''}</div>`
       if (slide.style === 'jaune') return { cls: 'yellow', html: `${top('jaune')}${inner}${foot}` }
       const photo = slide.photo ?? spec.photo
       return photo ? { cls: 'photo', bg: photo, html: `${top(true)}${inner}${foot}` } : { cls: 'green', html: `${top(true)}${inner}${foot}` }
@@ -241,7 +243,7 @@ function carte(slide, c) {
   const dots = mode === 'story' || spec.format === 'photo' ? '' : `<div class="dots">${Array.from({ length: total }, (_, k) => mode === 'reel' ? `<i style="width:40px"><b data-bar="${k}"></b></i>` : `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>`
   const top = `<div class="top"><img class="logo" src="${LOGO.blanc}" alt="">${dots}</div>`
   const last = i === total - 1
-  const foot = mode === 'feed' ? `<div class="foot"><span>guidhote.fr</span><span>${spec.format === 'carrousel' && !last ? 'Glisse<i class="ph-bold ph-arrow-right"></i>' : ''}</span></div>` : ''
+  const foot = mode === 'feed' ? `<div class="foot"><span>guidhote.fr</span><span>${spec.format === 'carrousel' && !last && !spec.sansGlisse ? 'Glisse<i class="ph-bold ph-arrow-right"></i>' : ''}</span></div>` : ''
   const chip = (txt, icon) => txt ? `<span class="chip" ${at()}><i class="ph-bold ${icon}"></i>${esc(txt)}</span>` : ''
   switch (slide.type) {
     case 'couverture': {
@@ -323,7 +325,7 @@ function magazine(slide, c) {
   const idx = mode === 'feed' && spec.format === 'carrousel' ? `<span class="idx">${two(i + 1)} / ${two(total)}</span>` : ''
   const bars = mode === 'reel' ? `<div class="bars">${Array.from({ length: total }, (_, k) => `<i><b data-bar="${k}"></b></i>`).join('')}</div>` : ''
   const last = i === total - 1
-  const foot = mode === 'feed' ? `<div class="foot"><span>guidhote.fr</span><span>${spec.format === 'carrousel' && !last ? 'Glisse' : ''}</span></div>` : ''
+  const foot = mode === 'feed' ? `<div class="foot"><span>guidhote.fr</span><span>${spec.format === 'carrousel' && !last && !spec.sansGlisse ? 'Glisse' : ''}</span></div>` : ''
   const withPhotoTop = (photo, tag, content, cls = '') => ({ cls, html: `<div class="ph"><div class="bg" data-kb style="background-image:url('${url(photo)}')"></div><div class="hd"><img class="logo" src="${LOGO.blanc}" alt="">${idx}</div>${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</div>${bars ? `<div style="padding:0 ${mode === 'reel' ? '150px 0 90px' : '72px'}">${bars}</div>` : ''}<div class="txt">${content}</div>${foot}` })
   const full = (cls, dark, content) => ({ cls: `full ${cls}`, html: `<div class="wrap"><div class="hd2"><img class="logo" src="${dark ? LOGO.blanc : LOGO.clair}" alt="">${idx}</div>${bars}<div class="txt" style="padding-left:0;padding-right:0">${content}</div></div>${foot}` })
   const photo = slide.type === 'couverture' ? (slide.photo ?? spec.photo) : slide.photo

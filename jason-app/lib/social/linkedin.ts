@@ -146,30 +146,70 @@ async function uploadImage(token: string, owner: string, url: string): Promise<s
   return image
 }
 
-/** Corps de la requête /rest/posts (pur, testé). */
-export function buildLinkedInPost(author: string, body: string, images: string[], altTexts: string[] = []): Record<string, unknown> {
-  const post: Record<string, unknown> = {
+/** Échec avant la création du post : rien n'est en ligne, un nouvel essai est sans risque. */
+export class LinkedInEnvoiError extends Error {
+  constructor(public readonly cause: unknown) {
+    super(cause instanceof Error ? cause.message : String(cause))
+    this.name = 'LinkedInEnvoiError'
+  }
+}
+
+/** Envoie un PDF (URL publique) par l'API Documents et attend qu'il soit prêt. Renvoie son urn:li:document. */
+async function uploadDocument(token: string, owner: string, url: string, attente = 2000): Promise<string> {
+  const init = await (await api(token, '/documents?action=initializeUpload', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ initializeUploadRequest: { owner } }),
+  })).json() as { value?: { uploadUrl?: string; document?: string } }
+  const uploadUrl = init.value?.uploadUrl
+  const document = init.value?.document
+  if (!uploadUrl || !document) throw new Error('LinkedIn : envoi du document non initialisé')
+  const file = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(30_000) })
+  if (!file.ok) throw new Error(`Document introuvable (${file.status})`)
+  const bytes = Buffer.from(await file.arrayBuffer())
+  if (bytes.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error('LinkedIn : le document n’est pas un PDF')
+  const put = await fetch(uploadUrl, { method: 'PUT', headers: { Authorization: `Bearer ${token}` }, body: bytes, cache: 'no-store', signal: AbortSignal.timeout(60_000) })
+  if (!put.ok) throw new Error(`LinkedIn : envoi du document refusé : ${put.status} `)
+  for (let i = 0; i < 20; i++) {
+    const etat = await (await api(token, `/documents/${encodeURIComponent(document)}`)).json() as { status?: string }
+    if (etat.status === 'AVAILABLE') return document
+    if (etat.status === 'PROCESSING_FAILED') throw new Error('LinkedIn : document illisible, traitement refusé')
+    await new Promise(r => setTimeout(r, attente))
+  }
+  throw new Error('LinkedIn : document toujours en traitement (timeout)')
+}
+
+export type MediaLinkedIn = { id: string; title?: string; altText?: string } | null
+
+/** Corps de la requête /rest/posts (pur, testé) : texte seul, une image entière, ou un document. */
+export function buildLinkedInPost(author: string, body: string, media: MediaLinkedIn): Record<string, unknown> {
+  return {
     author,
     commentary: escapeLittleText(body),
     visibility: 'PUBLIC',
     distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
     lifecycleState: 'PUBLISHED',
     isReshareDisabledByAuthor: false,
+    ...(media ? { content: { media } } : {}),
   }
-  if (images.length === 1) post.content = { media: { id: images[0], altText: altTexts[0] ?? '' } }
-  else if (images.length > 1) post.content = { multiImage: { images: images.map((id, i) => ({ id, altText: altTexts[i] ?? '' })) } }
-  return post
 }
 
-/** Publie un post (texte, image ou carrousel d'images) au nom de la page. Renvoie l'urn du post. */
-export async function publishToLinkedIn(organizationId: string, token: string, content: { body: string; mediaUrls: string[] }): Promise<string> {
+/**
+ * Publie un post au nom de la page. Un carrousel part en document PDF : envoyé
+ * en images séparées, LinkedIn en fait une mosaïque rognée (Jason, 02/01/2027).
+ * Plusieurs images sans PDF : refus visible, jamais de retour à la mosaïque.
+ */
+export async function publishToLinkedIn(organizationId: string, token: string, content: { body: string; mediaUrls: string[]; title?: string }, attente?: number): Promise<string> {
   const author = `urn:li:organization:${organizationId}`
-  const media = content.mediaUrls.filter(u => !/\.(mp4|mov)(\?|$)/i.test(u))
-  if (media.length !== content.mediaUrls.length) throw new Error('LinkedIn : vidéo pas encore prise en charge (image ou carrousel seulement)')
-  if (media.length > 20) throw new Error('LinkedIn : 20 images au plus')
-  const images: string[] = []
-  for (const url of media) images.push(await uploadImage(token, author, url))
-  const res = await api(token, '/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildLinkedInPost(author, content.body, images)) })
+  const urls = content.mediaUrls
+  if (urls.some(u => /\.(mp4|mov)(\?|$)/i.test(u))) throw new Error('LinkedIn : vidéo pas encore prise en charge (image ou carrousel seulement)')
+  if (urls.length > 1) throw new Error('LinkedIn : plusieurs images s’affichent en mosaïque rognée. Publie une seule image, ou un carrousel en PDF.')
+  let media: MediaLinkedIn = null
+  try {
+    if (urls[0] && /\.pdf(\?|$)/i.test(urls[0])) media = { title: content.title?.trim() || 'Guidhôte', id: await uploadDocument(token, author, urls[0], attente) }
+    else if (urls[0]) media = { id: await uploadImage(token, author, urls[0]), altText: '' }
+  } catch (err) { throw new LinkedInEnvoiError(err) }
+  const res = await api(token, '/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildLinkedInPost(author, content.body, media)) })
   const id = res.headers.get('x-restli-id') ?? res.headers.get('x-linkedin-id')
   if (!id) throw new Error('LinkedIn : post créé sans identifiant')
   return id

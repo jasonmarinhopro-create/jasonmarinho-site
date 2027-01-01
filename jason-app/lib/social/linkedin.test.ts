@@ -11,13 +11,11 @@ describe('LinkedIn : API', () => {
     expect(escapeLittleText('Taxe (2026) : 1,70 € @mairie #airbnb #')).toBe('Taxe \\(2026\\) : 1,70 € \\@mairie #airbnb \\#')
     expect(escapeLittleText('a_b *c*')).toBe('a\\_b \\*c\\*')
   })
-  it('une image en media, plusieurs en multiImage', () => {
-    const one = buildLinkedInPost('urn:li:organization:1', 'Texte', ['urn:li:image:a'])
-    expect(one.content).toEqual({ media: { id: 'urn:li:image:a', altText: '' } })
-    const many = buildLinkedInPost('urn:li:organization:1', 'Texte', ['urn:li:image:a', 'urn:li:image:b'])
-    expect((many.content as { multiImage: { images: unknown[] } }).multiImage.images).toHaveLength(2)
-    expect(buildLinkedInPost('urn:li:organization:1', 'Texte', []).content).toBeUndefined()
-    expect(one.visibility).toBe('PUBLIC')
+  it('texte seul, image seule ou document, jamais de mosaïque', () => {
+    expect(buildLinkedInPost('urn:li:organization:1', 'Texte', null).content).toBeUndefined()
+    const doc = buildLinkedInPost('urn:li:organization:1', 'Texte', { id: 'urn:li:document:a', title: 'Titre' })
+    expect(doc.content).toEqual({ media: { id: 'urn:li:document:a', title: 'Titre' } })
+    expect(doc.visibility).toBe('PUBLIC')
   })
 })
 
@@ -103,5 +101,47 @@ describe('liens dans le texte quand le commentaire est refusé', () => {
     expect(appels.at(-1)).toContain('/posts/')
     stub(500); await expect(posteLiensLinkedIn('9', 't', 'urn:li:ugcPost:1', body, liens)).rejects.toThrow('500')
     vi.unstubAllGlobals()
+  })
+})
+
+describe('carrousel LinkedIn en document PDF', () => {
+  const appels: Array<{ u: string; corps: string }> = []
+  const stub = async (statuts: string[], put = 201) => {
+    const { vi } = await import('vitest')
+    appels.length = 0
+    vi.stubGlobal('fetch', async (u: string, init?: RequestInit) => {
+      appels.push({ u: String(u), corps: typeof init?.body === 'string' ? init.body : '' })
+      const r = (body: unknown, status = 200, h = {}) => ({ ok: status < 400, status, headers: new Headers(h), json: async () => body, text: async () => 'x', arrayBuffer: async () => new TextEncoder().encode('%PDF-1.4').buffer }) as unknown as Response
+      if (String(u).includes('initializeUpload')) return r({ value: { uploadUrl: 'https://envoi', document: 'urn:li:document:D' } })
+      if (u === 'https://envoi') return r({}, put)
+      if (String(u).includes('/documents/')) return r({ status: statuts.shift() ?? 'PROCESSING' })
+      if (String(u).endsWith('/posts')) return r({}, 201, { 'x-restli-id': 'urn:li:share:1' })
+      return r({})
+    })
+    return () => vi.unstubAllGlobals()
+  }
+  const contenu = { body: 'Texte', mediaUrls: ['https://x/document.pdf'], title: 'Mon titre' }
+  it('envoie le PDF, attend qu’il soit prêt, puis publie avec son titre', async () => {
+    const { publishToLinkedIn } = await import('./linkedin')
+    const fin = await stub(['PROCESSING', 'AVAILABLE'])
+    expect(await publishToLinkedIn('1', 't', contenu, 0)).toBe('urn:li:share:1')
+    expect(JSON.parse(appels.at(-1)!.corps).content).toEqual({ media: { id: 'urn:li:document:D', title: 'Mon titre' } })
+    fin()
+  })
+  it('PDF refusé : erreur visible, aucun post créé, nouvel essai sans risque', async () => {
+    const { publishToLinkedIn, LinkedInEnvoiError } = await import('./linkedin')
+    for (const [statuts, put] of [[['PROCESSING_FAILED'], 201], [[], 503]] as Array<[string[], number]>) {
+      const fin = await stub(statuts, put)
+      await expect(publishToLinkedIn('1', 't', contenu, 0)).rejects.toBeInstanceOf(LinkedInEnvoiError)
+      expect(appels.some(a => a.u.endsWith('/posts'))).toBe(false)
+      fin()
+    }
+  })
+  it('plusieurs images : refus, rien n’est envoyé', async () => {
+    const { publishToLinkedIn } = await import('./linkedin')
+    const fin = await stub([])
+    await expect(publishToLinkedIn('1', 't', { body: 'x', mediaUrls: ['https://x/1.png', 'https://x/2.png'] })).rejects.toThrow('mosaïque')
+    expect(appels).toHaveLength(0)
+    fin()
   })
 })

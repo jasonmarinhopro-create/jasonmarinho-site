@@ -284,3 +284,18 @@ Jason : « un gros rouge, un problème à régler ». Le 01/01 à 18 h, Instagra
 - **Alerte** (`lib/social/calendrier.ts`) : « rien de programmé » est remplacé par le créneau précis qui manque, et seulement après l'heure de dépôt de la routine (13 h UTC la veille). Un samedi vide ne dit rien. Les créneaux sont une copie de `scripts/social/spec.mjs` : un test échoue si l'un change sans l'autre. Échec réel : toujours rouge. Nouvel essai en cours : orange.
 - **Voir ce qui est vraiment en ligne** : tâche `controle` du workflow « Réseaux sociaux » (à la main) : nombre de posts en ligne et en base sur 5 jours, doublons, absents, écrans de stories. Nombres seulement.
 - Tests : `dispatch-reprise.test.ts` rejoue le 01/01 avec un faux Instagram.
+
+---
+
+## Visuels jamais rognés : LinkedIn en PDF, Facebook en carré (02/01/2027)
+
+Jason, capture du carrousel « 100 € la nuit » à l'appui : « il y a un problème de taille ». LinkedIn recevait les diapositives comme images séparées (`multiImage`) et en faisait une mosaïque : logo et adresse coupés, « Glisse » sans objet.
+
+- **LinkedIn, carrousel** : un PDF, une page 4:5 par diapositive (`renderDocument`, double définition), envoyé par l'API Documents puis publié avec son titre (`publishToLinkedIn`). Les diapositives PNG restent dans `media_urls` pour l'aperçu de l'app ; le PDF est dans `media_override` et son titre dans `options.document_title`. **Plusieurs images : refus visible, jamais de retour à la mosaïque.** Échec avant la création du post : nouvel essai automatique (rien n'est en ligne).
+- **LinkedIn, image seule** : carré 1350 x 1350.
+- **Facebook, carrousel** : version carrée 1350 x 1350, sans « Glisse » ni flèche, « Lien en commentaire » (le lien y est). Meta ne publie pas la géométrie exacte de sa mosaïque : le carré est le choix le plus sûr, à vérifier de ses yeux sur le premier carrousel.
+- **Reel** : haut du texte à 260 px (la grille du profil Instagram recadre la couverture en 3:4, soit 240 px perdus en haut et en bas ; le logo était coupé).
+- **Contrôles** : `scripts/social/formats.mjs` (taille de chaque fichier, pages du PDF), `horsCadre` (texte ou logo trop près du bord), `formats.test.ts`, `linkedin.test.ts`.
+- **Stockage** : migration 262, `application/pdf` accepté dans `social-post-media`.
+- **Droits** : `w_organization_social` suffit, déjà demandé par la connexion (`LINKEDIN_SCOPES`) ; pas de reconnexion prévue. Premier envoi réel d'un PDF : mardi 05/01/2027.
+- **Sources** (lues par le moteur de recherche, pages non ouvertes depuis la session) : Documents API (`learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/documents-api`, vue 2026-11 : 100 Mo, 300 pages, PDF, PPT, DOC ; droit `w_organization_social` ; états PROCESSING, AVAILABLE, PROCESSING_FAILED), MultiImage API (2 à 20 images). LinkedIn ne publie pas de taille officielle pour les documents : 1080 x 1350 et 1080 x 1080 viennent de guides (Taplio, Superprofile). Grille Instagram en 3:4 : Buffer, Kapwing.

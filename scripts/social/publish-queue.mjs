@@ -18,7 +18,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkSpec, checkStories, captions, nextSlot, storySlot, checkLinkedIn, linkedinSlot, linkedinCaption, checkThreads, threadsSlot, threadsText, threadsVisualSpec, threadsOptions, linkedinFirstComment } from './spec.mjs'
-import { renderFeed, renderReel, renderStory, renderStoryFrames } from './render.mjs'
+import { titreDocument } from './formats.mjs'
+import { renderFeed, renderDocument, renderReel, renderStory, renderStoryFrames } from './render.mjs'
 import { appliquer } from './commentaires.mjs'
 import { resolvePhotos, readUsed, writeUsed } from './photos.mjs'
 import { regrouper, demandeStories, aAnnoncer, DEMANDES_FENETRE_H, DEMANDES_PAR_JOUR } from './demandes.mjs'
@@ -30,7 +31,7 @@ const HISTO = path.join(ROOT, 'data/social/historique.md')
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 const BUCKET = 'social-post-media'
-const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' }
+const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.pdf': 'application/pdf' }
 // Anti-doublon : le slug exact après la date du dossier (01/12/2026 : « lyon-fete-des-lumieres »
 // était pris pour « stories-lyon-fete-des-lumieres », déjà publiée, et le Reel n'est pas parti)
 const sameSlug = (url, slug) => String(url).includes(`/auto/`) && new RegExp(`/auto/\\d{4}-\\d{2}-\\d{2}-${slug.replace(/[^a-z0-9-]/gi, '')}/`).test(url)
@@ -111,6 +112,8 @@ async function publishOne(file) {
   const dir = `auto/${stamp}-${spec.slug}`
   let media
   let coverFile
+  // Facebook range les images d'un carrousel dans des cases carrées : version carrée, sans « Glisse »
+  let facebook = null
   if (spec.format === 'reel') {
     const r = await renderReel(spec, out, musiques)
     if (r.musique) { musiques[r.musique] = new Date().toISOString(); fs.writeFileSync(MUSIQUES_FILE, JSON.stringify(musiques, null, 2) + '\n') }
@@ -122,6 +125,10 @@ async function publishOne(file) {
     media = []
     for (const f of files) media.push(await upload(f, `${dir}/${path.basename(f)}`))
     coverFile = files[0]
+    if (files.length > 1) {
+      facebook = []
+      for (const f of await renderFeed(spec, out, { carre: true })) facebook.push(await upload(f, `${dir}/${path.basename(f)}`))
+    }
   }
   // Stories du post, publiées en même temps (sauf "story": false) : les écrans
   // de la routine (story.frames) puis l'annonce « Nouveau carrousel »
@@ -140,8 +147,8 @@ async function publishOne(file) {
     created_by: admin.id, body: c.facebook, media_urls: media, platforms: ['facebook', 'instagram'], scheduled_at: slot.toISOString(), status: 'scheduled',
   }) })
   await insertTargets([
-    { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null, options: c.fbComment ? { first_comment: c.fbComment } : null },
-    { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram, options: null },
+    { post_id: post.id, platform: 'facebook', status: 'pending', body_override: null, media_override: facebook, options: c.fbComment ? { first_comment: c.fbComment } : null },
+    { post_id: post.id, platform: 'instagram', status: 'pending', body_override: c.instagram, media_override: null, options: null },
   ])
   // YouTube (22/12/2026) : le Reel part aussi en Short sur la chaîne, si elle est connectée
   // En pause tant que Google n'a pas validé le projet (audit des services d'API YouTube) :
@@ -181,7 +188,11 @@ async function publishLinkedIn(file) {
   const out = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || '/tmp', 'social-'))
   const dir = `auto/${new Date().toISOString().slice(0, 10)}-${spec.slug}`
   const media = []
-  for (const f of await renderFeed(spec, out)) media.push(await upload(f, `${dir}/${path.basename(f)}`))
+  // Carrousel : les diapositives servent d'aperçu dans l'app, LinkedIn reçoit
+  // le document PDF (media_override). Plusieurs images feraient une mosaïque.
+  const carrousel = spec.format === 'carrousel'
+  for (const f of await renderFeed(spec, out, { carre: !carrousel })) media.push(await upload(f, `${dir}/${path.basename(f)}`))
+  const document = carrousel ? [await upload(await renderDocument(spec, out), `${dir}/document.pdf`)] : null
   const [admin] = await rest('profiles?select=id&role=eq.admin&limit=1')
   const upcoming = await rest(`social_posts?select=scheduled_at&status=eq.scheduled&platforms=cs.{linkedin}&scheduled_at=gte.${new Date().toISOString()}`)
   const slot = spec.maintenant ? new Date(Date.now() + 60000) : linkedinSlot(new Date(), upcoming.map(p => String(p.scheduled_at).slice(0, 10)))
@@ -190,7 +201,7 @@ async function publishLinkedIn(file) {
     created_by: admin.id, body, media_urls: media, platforms: ['linkedin'], scheduled_at: slot.toISOString(), status: 'scheduled',
   }) })
   const fc = linkedinFirstComment(spec)
-  await insertTargets([{ post_id: post.id, platform: 'linkedin', status: 'pending', body_override: null, options: fc ? { first_comment: fc } : null }])
+  await insertTargets([{ post_id: post.id, platform: 'linkedin', status: 'pending', body_override: null, media_override: document, options: { ...(fc ? { first_comment: fc } : {}), ...(document ? { document_title: titreDocument(spec) } : {}) } }])
   fs.rmSync(out, { recursive: true, force: true })
   return { slug: spec.slug, format: spec.format, slot: slot.toISOString(), images: media.length }
 }

@@ -3,7 +3,7 @@
 // 18 h, puis accepté le même post 5 minutes plus tard ; la story, elle, avait
 // été abandonnée dès le premier refus. Calculs purs, testés à côté.
 
-export interface ErreurMeta { message: string; status?: number; code?: number; transient?: boolean }
+export interface ErreurMeta { message: string; status?: number; code?: number; transient?: boolean; /** échec avant toute publication : nouvel essai sans risque */ rienEnLigne?: boolean }
 
 /** Essais en tout, le premier compris, et attente avant chacun des suivants (minutes). */
 const ATTENTES_MIN = [4, 14, 40]
@@ -17,6 +17,8 @@ export function erreurPassagere(e: ErreurMeta): boolean {
   // Accès expiré, permissions, quotas : réessayer ne sert à rien
   if ([4, 9, 10, 17, 32, 190, 368, 613].includes(code) || (code >= 200 && code < 300) || e.status === 401 || e.status === 403 || e.status === 429) return false
   if (e.transient || code === 1 || code === 2 || code === 9007 || (e.status ?? 0) >= 500) return true
+  // LinkedIn donne le code HTTP dans le texte : « … : 503 … »
+  if (/ : 5\d\d /.test(e.message)) return true
   return /^fatal\b|requested resource does not exist|media id is not available|unexpected error|unknown error|please (retry|try again)|temporarily|fetch failed|network|timeout|ECONN|socket/i.test(e.message)
 }
 
@@ -25,7 +27,7 @@ const REPRENABLES = ['instagram', 'instagram_story']
 
 /** Heure du prochain essai (ISO), ou null s'il faut s'arrêter et signaler l'échec. */
 export function prochainEssai(platform: string, err: ErreurMeta, essaisFaits: number, scheduledAt: string | null, now: number): string | null {
-  if (!REPRENABLES.includes(platform) || !scheduledAt || !erreurPassagere(err)) return null
+  if ((!REPRENABLES.includes(platform) && !err.rienEnLigne) || !scheduledAt || !erreurPassagere(err)) return null
   const attente = ATTENTES_MIN[essaisFaits - 1]
   if (!attente) return null
   const quand = now + attente * 60_000

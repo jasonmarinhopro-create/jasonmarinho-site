@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { SIZES, normalizeSlides, slideHtml, sceneDuration, storyHtml, storyFrameHtml, assertNoBlank } from './templates.mjs'
 import { ANCIENNES_MUSIQUES } from './spec.mjs'
+import { DOCUMENT, verifieImages, verifieDocument } from './formats.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const FPS = 30
@@ -68,6 +69,9 @@ async function load(page, srv, html) {
   srv.set(assertNoBlank(html))
   await page.goto(`${srv.base}/__slide`, { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
+  await page.evaluate(ajusteChiffre)
+  const coupe = await page.evaluate(horsCadre)
+  if (coupe.length) throw new Error(`Visuel refusé : texte ou logo coupé par le bord (${coupe.join(' ; ')})`)
   const bad = await page.evaluate(lowContrast)
   if (bad.length) throw new Error(`Visuel refusé : texte illisible sur son fond (${bad.join(' ; ')})`)
 }
@@ -110,10 +114,45 @@ export function lowContrast() {
   return out
 }
 
-/** Carrousel ou photo simple : une image par diapositive. */
-export async function renderFeed(spec, outDir) {
+/** Grand chiffre plus large que son bloc (« 23 000 € ») : police réduite jusqu'à tenir sur sa ligne. Exécuté dans la page. */
+export function ajusteChiffre() {
+  for (const el of document.querySelectorAll('.stat, .big')) {
+    const st = getComputedStyle(el.parentElement)
+    const place = el.parentElement.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight)
+    const zone = document.createRange()
+    zone.selectNodeContents(el)
+    for (let t = parseFloat(getComputedStyle(el).fontSize); t > 90 && zone.getBoundingClientRect().width > place; t -= 6) el.style.fontSize = `${t - 6}px`
+  }
+}
+
+/**
+ * Texte ou logo à moins de 36 px d'un bord de côté (la grille Instagram en
+ * coupe 34) ou de 20 px du haut ou du bas. Exécuté dans la page : pas d'import.
+ */
+export function horsCadre() {
+  const W = innerWidth, H = innerHeight, out = []
+  for (const el of document.querySelectorAll('.s *')) {
+    const texte = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+    if (!texte && !el.classList.contains('logo')) continue
+    const st = getComputedStyle(el)
+    if (st.visibility === 'hidden' || st.display === 'none') continue
+    const zone = document.createRange()
+    zone.selectNodeContents(el)
+    const r = texte ? zone.getBoundingClientRect() : el.getBoundingClientRect()
+    if (r.width && (r.left < 36 || r.right > W - 36 || r.top < 20 || r.bottom > H - 20)) out.push(texte ? `« ${el.textContent.trim().slice(0, 40)} »` : 'logo')
+  }
+  return out
+}
+
+/**
+ * Carrousel ou photo simple : une image par diapositive. `carre` : version
+ * carrée, sans « Glisse » (carrousel Facebook affiché en mosaïque, image
+ * seule LinkedIn).
+ */
+export async function renderFeed(spec0, outDir, { carre = false } = {}) {
+  const spec = carre ? { ...spec0, sansGlisse: true } : spec0
   const slides = normalizeSlides(spec)
-  const size = SIZES.feed
+  const size = carre ? SIZES.carre : SIZES.feed
   const srv = await serve()
   const browser = await launch()
   const page = await browser.newPage({ viewport: { width: size.w, height: size.h } })
@@ -122,12 +161,33 @@ export async function renderFeed(spec, outDir) {
     const list = spec.format === 'photo' ? [0] : slides.map((_, i) => i)
     for (const i of list) {
       await load(page, srv, slideHtml(spec, slides, i, size))
-      const f = path.join(outDir, `slide-${String(i + 1).padStart(2, '0')}.png`)
+      const f = path.join(outDir, `${carre ? 'carre' : 'slide'}-${String(i + 1).padStart(2, '0')}.png`)
       await page.screenshot({ path: f })
       files.push(f)
     }
   } finally { await browser.close(); srv.close() }
-  return files
+  return verifieImages(files, carre ? 'carre' : 'feed')
+}
+
+/** Carrousel LinkedIn : un PDF, une diapositive par page (c'est lui qu'on fait glisser sur LinkedIn), rendu en double définition. */
+export async function renderDocument(spec, outDir) {
+  const slides = normalizeSlides(spec)
+  const size = SIZES.feed
+  const srv = await serve()
+  const browser = await launch()
+  const pdf = path.join(outDir, 'document.pdf')
+  try {
+    const page = await browser.newPage({ viewport: { width: size.w, height: size.h }, deviceScaleFactor: 2 })
+    const images = []
+    for (let i = 0; i < slides.length; i++) {
+      await load(page, srv, slideHtml(spec, slides, i, size))
+      images.push((await page.screenshot({ type: 'jpeg', quality: 93 })).toString('base64'))
+    }
+    await page.setContent(`<!doctype html><style>@page{size:${DOCUMENT.w}px ${DOCUMENT.h}px;margin:0}*{margin:0}img{display:block;width:${DOCUMENT.w}px;height:${DOCUMENT.h}px;break-after:page}img:last-child{break-after:auto}</style>${images.map(b => `<img src="data:image/jpeg;base64,${b}">`).join('')}`, { waitUntil: 'load' })
+    await page.pdf({ path: pdf, width: `${DOCUMENT.w}px`, height: `${DOCUMENT.h}px`, printBackground: true, preferCSSPageSize: true })
+  } finally { await browser.close(); srv.close() }
+  verifieDocument(fs.readFileSync(pdf), slides.length)
+  return pdf
 }
 
 /** Reel : scènes animées (texte qui apparaît, barres de progression, lent zoom de la photo). */
@@ -181,6 +241,7 @@ export async function renderReel(spec, outDir, utilisees = {}) {
   const cover = path.join(outDir, 'cover.jpg')
   fs.copyFileSync(path.join(frames, `${String(Math.min(n - 1, Math.round(1.8 * FPS))).padStart(5, '0')}.jpg`), cover)
   fs.rmSync(frames, { recursive: true, force: true })
+  verifieImages([cover], 'vertical')
   return { mp4, cover, seconds: sec, musique: piste ? path.basename(piste, '.m4a') : null }
 }
 
@@ -194,7 +255,7 @@ export async function renderStory(spec, coverFile, outDir) {
     await load(page, srv, storyHtml(spec, '/__cover'))
     await page.screenshot({ path: f })
   } finally { await browser.close(); srv.close() }
-  return f
+  return verifieImages([f], 'vertical')[0]
 }
 
 /** Écrans d'une série de stories (chiffre, astuce, question…) : story-01.png, story-02.png… */
@@ -211,7 +272,7 @@ export async function renderStoryFrames(spec, frames, outDir) {
       files.push(f)
     }
   } finally { await browser.close(); srv.close() }
-  return files
+  return verifieImages(files, 'vertical')
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -222,6 +283,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(JSON.stringify(await renderStoryFrames(spec, spec.frames, outDir)))
   } else {
     const res = spec.format === 'reel' ? await renderReel(spec, outDir) : await renderFeed(spec, outDir)
+    if (spec.reseau === 'linkedin') {
+      console.log(JSON.stringify({ res, envoi: spec.format === 'carrousel' ? await renderDocument(spec, outDir) : await renderFeed(spec, outDir, { carre: true }) }))
+      process.exit(0)
+    }
+    if (spec.format === 'carrousel') console.log(JSON.stringify({ facebook: await renderFeed(spec, outDir, { carre: true }) }))
     const frames = spec.story?.frames?.length ? await renderStoryFrames(spec, spec.story.frames, outDir) : []
     const story = spec.story === false ? null : await renderStory(spec, spec.format === 'reel' ? res.cover : res[0], outDir)
     console.log(JSON.stringify({ res, frames, story }))

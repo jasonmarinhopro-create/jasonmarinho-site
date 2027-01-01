@@ -29,6 +29,13 @@ describe('reprise des publications Instagram', () => {
   })
 })
 
+it('LinkedIn : nouvel essai seulement si rien n’a pu être publié', () => {
+  const e = { message: 'LinkedIn : envoi du document refusé : 503 ' }
+  expect(prochainEssai('linkedin', { ...e, rienEnLigne: true }, 1, prevu, t('17:00:10'))).not.toBeNull()
+  expect(prochainEssai('linkedin', e, 1, prevu, t('17:00:10'))).toBeNull()
+  expect(prochainEssai('linkedin', { message: 'LinkedIn POST /documents : 403 ', rienEnLigne: true }, 1, prevu, t('17:00:10'))).toBeNull()
+})
+
 describe('suite donnée à chaque cible', () => {
   const now = t('17:05:00')
   it('cas du 01/01 : le post attend son nouvel essai, la story attend le post, puis part', () => {
