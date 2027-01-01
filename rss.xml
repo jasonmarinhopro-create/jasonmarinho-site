@@ -6,7 +6,15 @@
     <atom:link href="https://guidhote.fr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Conseils pratiques pour hôtes et conciergeries LCD : revenus, visibilité, réservation directe, fiscalité, expérience voyageur. Par Jason Marinho, expert LCD et co-fondateur de Driing.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Voyageurs d&apos;affaires en LCD : 6 règles pour remplir tes nuits de semaine</title>
+      <link>https://guidhote.fr/blog/voyageurs-affaires-lcd-6-regles-remplir-semaine-lundi-vendredi</link>
+      <guid isPermaLink="true">https://guidhote.fr/blog/voyageurs-affaires-lcd-6-regles-remplir-semaine-lundi-vendredi</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 GMT</pubDate>
+      <description>Remplir tes nuits du lundi au jeudi avec des salariés en déplacement : bureau, wifi, arrivée tardive, durée minimum et ménage. 6 règles terrain.</description>
+      <category>Revenus</category>
+    </item>
     <item>
       <title>Ménage LCD : 6 réflexes quand tu découvres un dégât pendant un turnover, pour protéger ton équipe</title>
       <link>https://guidhote.fr/blog/menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe</link>
@@ -398,14 +406,6 @@
       <pubDate>Wed, 30 Sep 2026 08:00:00 GMT</pubDate>
       <description>Flux iCal, calendrier central, battement entre séjours, synchronisation à la main : 6 règles pour éviter la double réservation entre Airbnb et Booking.</description>
       <category>Automatisation</category>
-    </item>
-    <item>
-      <title>Adaptateurs de prises et chargeurs USB en LCD : 7 essentiels à fournir à tes voyageurs étrangers en 2026</title>
-      <link>https://guidhote.fr/blog/adaptateurs-prises-usb-lcd-voyageurs-etrangers-2026</link>
-      <guid isPermaLink="true">https://guidhote.fr/blog/adaptateurs-prises-usb-lcd-voyageurs-etrangers-2026</guid>
-      <pubDate>Mon, 28 Sep 2026 08:00:00 GMT</pubDate>
-      <description>Prises internationales, USB-C, multiprise, chargeur sans fil : 7 essentiels pour équiper ta location courte durée et rassurer tes voyageurs étrangers.</description>
-      <category>Expérience</category>
     </item>
   </channel>
 </rss>
