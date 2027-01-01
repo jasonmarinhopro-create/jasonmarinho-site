@@ -4,21 +4,22 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2027-01-01 10:39 UTC.
+Mis à jour le 2027-01-01 17:41 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
 
 - reel (9) : 33.6 vus, 2.8 réactions, 0 visites
-- carrousel (8) : 8.5 vus, 2.9 réactions, 0 visites
+- carrousel (9) : 8.1 vus, 2.8 réactions, 0 visites
 - photo (3) : 12.7 vus, 2.7 réactions, 0 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 (récent) | carrousel | degats-reveillon-5-gestes | ? | 0 | 0 | ? | ? | ? | 0 | Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors t |
 | 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | 5 | 3 | 0 | 0 | 0 | 60 | 0 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
 | 2026-12-28 (récent) | carrousel | annonce-2027-5-retouches | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement |
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 6 | 2 | 0 | 0 | 0 | 33.3 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
-| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
+| 2026-12-25 | carrousel | nice-carnaval-2027 | 5 | 2 | 0 | 0 | 0 | 40 | 0 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 | reel | menage-trois-logements-samedi | 3 | 2 | 0 | 0 | 0 | 66.7 | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 | carrousel | remise-semaine-3-pieges | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 | reel | hotel-devis-shooting-5-postes | 67 | 2 | 0 | 0 | 0 | 3 | 0 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
@@ -44,16 +45,17 @@ Posts de plus de 7 jours, en moyenne :
 Posts de plus de 7 jours, en moyenne :
 
 - reel (9) : ? vus, 0.1 réactions, 1.4 visites
-- carrousel (8) : ? vus, 0.6 réactions, 1 visites
+- carrousel (9) : ? vus, 0.7 réactions, 1.1 visites
 - photo (3) : ? vus, 0 réactions, 2 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 (récent) | carrousel | degats-reveillon-5-gestes | ? | 0 | 0 | ? | ? | ? | 1 | Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors t |
 | 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | ? | 0 | 1 | ? | ? | ? | 1 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
 | 2026-12-29 (récent) | guide | 100-euros-airbnb | ? | 1 | 1 | ? | ? | ? | 3 | Tu affiches 100 € la nuit sur Airbnb. Il t'en reste combien, à la fin ? |
 | 2026-12-28 (récent) | carrousel | annonce-2027-5-retouches | ? | 1 | 1 | ? | ? | ? | 1 | Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement |
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | ? | 0 | 1 | ? | ? | ? | 1 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
-| 2026-12-25 (récent) | carrousel | nice-carnaval-2027 | ? | 0 | 1 | ? | ? | ? | 2 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
+| 2026-12-25 | carrousel | nice-carnaval-2027 | ? | 0 | 1 | ? | ? | ? | 2 | Location courte durée à Nice : le Carnaval 2027 a lieu du 9 au 28 février, et c' |
 | 2026-12-23 | reel | menage-trois-logements-samedi | ? | 0 | 1 | ? | ? | ? | 0 | Ménage Airbnb : trois logements à rendre le même samedi, ça se prépare avant de  |
 | 2026-12-21 | carrousel | remise-semaine-3-pieges | ? | 1 | 0 | ? | ? | ? | 1 | Beaucoup d'hôtes activent une remise à la semaine par habitude, sans calculer. |
 | 2026-12-20 | reel | hotel-devis-shooting-5-postes | ? | 0 | 0 | ? | ? | ? | 2 | Deux devis pour le même hôtel, et rien de comparable ? C'est souvent normal. |
@@ -73,7 +75,6 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-11-23 | photo | calendrier-fetes-ouvert | ? | 0 | 0 | ? | ? | ? | 3 | Ton 24, ton 25 et ton 31 décembre sont vraiment ouverts à la réservation ? |
 | 2026-11-22 | reel | depannage-demandes-viennent-a-toi | ? | 0 | 0 | ? | ? | ? | 2 | Une fuite à 15 h, des voyageurs à 17 h : l’hôte n’a pas le temps de chercher un  |
 | 2026-11-20 | carrousel | superhost-4-criteres | ? | 0 | 0 | ? | ? | ? | 1 | Le badge Superhost se joue sur quatre critères, vérifiés tous les trois mois. Il |
-| 2026-11-18 | reel | annecy-hiver-lac-ski | ? | 0 | 0 | ? | ? | ? | 2 | Ton logement est à Annecy ? Entre le lac et les stations, l’hiver se prépare mai |
 ## Threads
 
 Posts de plus de 7 jours, en moyenne :
@@ -139,11 +140,11 @@ Posts de plus de 7 jours, en moyenne :
 | 2026-12-29 | attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027 | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
-- instagram · autres liens (bio, liens suivis) : 115
-- facebook · autres liens (bio, liens suivis) : 107
-- instagram · messages privés : 79
-- facebook · groupes : 38
-- facebook · posts : 35
+- instagram · autres liens (bio, liens suivis) : 113
+- facebook · autres liens (bio, liens suivis) : 109
+- instagram · messages privés : 78
+- facebook · groupes : 39
+- facebook · posts : 36
 - facebook · messages privés : 4
 - youtube · posts : 4
 - youtube · autres liens (bio, liens suivis) : 3
