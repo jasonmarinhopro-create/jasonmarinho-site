@@ -85,8 +85,13 @@ jobs:
         # Inutiles quand la file ne contient que des réponses aux commentaires
         if: (contains(steps.t.outputs.taches, 'queue') && hashFiles('data/social-queue/2*.json') != '') || steps.d.outputs.demandes > 0
         run: |
-          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
-          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          # Téléchargement parfois figé (02/01/2027, 16 min) : coupé au bout de 4 min, puis nouvel essai
+          essai() { for i in 1 2 3; do timeout -k 10 240 "$@" >/dev/null && return 0; echo "Nouvel essai ($i) : $1"; sleep 5; done; return 1; }
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null
+          essai npm i playwright@1.47.2
+          essai npx playwright install --with-deps chromium
+          essai sudo apt-get -qq update
+          essai sudo apt-get -qq install -y ffmpeg
 
       - name: Programmer les publications de la file
         if: contains(steps.t.outputs.taches, 'queue')
