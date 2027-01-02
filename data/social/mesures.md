@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2027-01-02 01:11 UTC.
+Mis à jour le 2027-01-02 09:12 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -15,7 +15,7 @@ Posts de plus de 7 jours, en moyenne :
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2027-01-01 (récent) | carrousel | degats-reveillon-5-gestes | 2 | 1 | 0 | 0 | 0 | 50 | 0 | Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors t |
+| 2027-01-01 (récent) | carrousel | degats-reveillon-5-gestes | 3 | 1 | 0 | 0 | 0 | 33.3 | 0 | Dégâts dans ton Airbnb après le réveillon : avant de sortir l'aspirateur, sors t |
 | 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | 5 | 3 | 0 | 0 | 0 | 60 | 0 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
 | 2026-12-28 (récent) | carrousel | annonce-2027-5-retouches | 4 | 3 | 0 | 0 | 0 | 75 | 0 | Annonce Airbnb : avant janvier, vérifie que la tienne décrit encore ton logement |
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 6 | 2 | 0 | 0 | 0 | 33.3 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
@@ -112,38 +112,38 @@ Posts de plus de 7 jours, en moyenne :
 Posts de plus de 7 jours, en moyenne :
 
 - reel (2) : 1 vus, 0.5 réactions, 1 visites
-- guide (1) : 5 vus, 2 réactions, 2 visites
+- guide (1) : 6 vus, 2 réactions, 2 visites
 
 | Date | Format | Sujet | Vus | J'aime | Com. | Gardés | Partages | Taux | Visites | Accroche |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-30 (récent) | reel | depannage-contrat-entretien-conciergerie | 1 | 1 | 0 | ? | ? | 100 | 0 | Plombier, électricien, chauffagiste ou serrurier : une conciergerie Airbnb peut  |
 | 2026-12-27 (récent) | reel | gel-plombier-avant-le-froid | 191 | 1 | 0 | ? | ? | 0.5 | 0 | Plombier pour ton Airbnb : le soir où un tuyau gelé lâche, c'est le pire moment  |
-| 2026-12-23 | guide | 100-euros-airbnb | 5 | 2 | 0 | ? | ? | 40 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
+| 2026-12-23 | guide | 100-euros-airbnb | 6 | 2 | 0 | ? | ? | 33.3 | 2 | 100 € la nuit sur Airbnb : combien il te reste vraiment ? |
 | 2026-12-23 | reel | menage-trois-logements-samedi | 1 | 1 | 0 | ? | ? | 100 | 2 | Ménage Airbnb : trois logements à rendre le même samedi, la méthode |
 | 2026-12-22 | reel | megeve-saison-ski | ? | 0 | 0 | ? | ? | ? | 0 | Ton logement est à Megève ? La saison de ski commence. |
 ## Pinterest
 
 | Créée | Article | Vues | Enregistrements | Clics | Visites |
 |---|---|---|---|---|---|
-| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 9 | 0 | 0 | 0 |
-| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 8 | 0 | 0 | 0 |
+| 2026-12-22 | cloture-comptable-lcd-2026-7-actions-avant-31-decembre | 27 | 0 | 3 | 0 |
+| 2026-12-22 | reveillon-31-decembre-lcd-7-regles-cadrer-soiree-logement | 20 | 0 | 0 | 0 |
+| 2026-12-31 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 8 | 0 | 1 | 0 |
 | 2026-12-22 | synchronisation-ical-lcd-6-regles-eviter-double-reservation-airbnb-booking | 3 | 0 | 0 | 0 |
 | 2026-12-22 | gel-degat-des-eaux-lcd-6-reflexes-vague-de-froid | 3 | 0 | 0 | 1 |
+| 2026-12-23 | domiciliation-entreprise-paris-cfe | 2 | 0 | 0 | 0 |
 | 2026-12-25 | panne-chauffage-lcd-hiver-procedure-6-etapes-sauver-arrivee | 2 | 0 | 0 | 0 |
 | 2026-12-31 | creux-janvier-lcd-7-regles-sauver-taux-occupation-apres-fetes | 2 | 0 | 0 | 0 |
-| 2026-12-31 | annonce-airbnb-2027-6-retouches-avant-janvier-demarrer-fort | 2 | 0 | 0 | 0 |
-| 2026-12-23 | domiciliation-entreprise-paris-cfe | 2 | 0 | 0 | 0 |
 | 2026-12-30 | annonce-airbnb-sans-reservation-7-causes | 0 | 0 | 0 | 0 |
-| 2026-12-29 | (autre lien) | 0 | 0 | 0 | 0 |
 | 2026-12-31 | menage-lcd-degat-decouvert-turnover-6-reflexes-proteger-equipe | 0 | 0 | 0 | 0 |
 | 2026-12-29 | attestations-fiscales-airbnb-booking-6-documents-janvier-declaration-2027 | 0 | 0 | 0 | 0 |
+| 2026-12-31 | (autre lien) | 0 | 0 | 0 | 0 |
 | 2026-12-28 | depart-tardif-lcd-6-regles-accepter-late-check-out-sans-bloquer-menage | 0 | 0 | 0 | 0 |
 ## D’où viennent les visites (45 jours)
 
 - instagram · autres liens (bio, liens suivis) : 110
-- facebook · autres liens (bio, liens suivis) : 103
+- facebook · autres liens (bio, liens suivis) : 102
 - instagram · messages privés : 74
-- facebook · groupes : 39
+- facebook · groupes : 38
 - facebook · posts : 36
 - facebook · messages privés : 4
 - youtube · posts : 4
