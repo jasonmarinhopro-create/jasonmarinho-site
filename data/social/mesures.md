@@ -4,7 +4,7 @@ Réécrit par le workflow « Réseaux sociaux » (ne pas modifier à la main). M
 Vus : personnes touchées, ou affichages si le réseau ne donne que cela. « ? » : le réseau ne donne pas ce chiffre (à ne pas lire comme zéro).
 Taux : j'aime, commentaires, enregistrements et partages pour 100 vus. Visites : arrivées sur le site par le lien suivi du post.
 Les posts de moins de 7 jours montent encore : ne pas les juger.
-Mis à jour le 2027-01-02 00:03 UTC.
+Mis à jour le 2027-01-02 01:11 UTC.
 ## Instagram
 
 Posts de plus de 7 jours, en moyenne :
@@ -142,7 +142,7 @@ Posts de plus de 7 jours, en moyenne :
 
 - instagram · autres liens (bio, liens suivis) : 110
 - facebook · autres liens (bio, liens suivis) : 103
-- instagram · messages privés : 78
+- instagram · messages privés : 74
 - facebook · groupes : 39
 - facebook · posts : 36
 - facebook · messages privés : 4
